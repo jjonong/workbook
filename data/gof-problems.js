@@ -78,7 +78,7 @@ WGF.problems = [
    "어떤 클래스의 인스턴스가 반드시 1개만 존재하는 것"
   ],
   "ans": 3,
-  "exp": "Singleton은 '지정한 클래스의 인스턴스가 반드시 1개만 존재한다'는 것을 보장하고, 그 사실을 프로그램 상에서 표현하는 패턴이에요. ②는 Prototype, ③은 Flyweight 이야기예요."
+  "exp": "Singleton은 '지정한 클래스의 인스턴스가 반드시 1개만 존재한다'는 것을 보장하고, 그 사실을 프로그램 상에서 표현하는 패턴이에요. ①은 Prototype, ③은 Flyweight 이야기예요."
  },
  {
   "n": 2,
@@ -153,7 +153,7 @@ WGF.problems = [
    "static 메서드가 아니면 반환형을 Singleton으로 쓸 수 없기 때문에"
   ],
   "ans": 2,
-  "exp": "바깥에서는 <code>new</code>를 못 하니 인스턴스가 없어요. 인스턴스 없이 부를 수 있는 건 static 메서드뿐이라 <code>Singleton.getInstance()</code>처럼 클래스 이름으로 불러요. (④ private 생성자는 같은 클래스 안이면 static이든 아니든 부를 수 있어요.)"
+  "exp": "바깥에서는 <code>new</code>를 못 하니 인스턴스가 없어요. 인스턴스 없이 부를 수 있는 건 static 메서드뿐이라 <code>Singleton.getInstance()</code>처럼 클래스 이름으로 불러요. (② private 생성자는 같은 클래스 안이면 static이든 아니든 부를 수 있어요.)"
  },
  {
   "n": 7,
@@ -260,7 +260,7 @@ WGF.problems = [
    "<code>Singleton.getInstance().hello();</code>"
   ],
   "ans": 2,
-  "exp": "enum의 요소는 상수로서 인스턴스의 유일성을 보장받아요. 유일한 인스턴스에는 <code>Singleton.INSTANCE</code>로 접근해요. enum은 <code>new</code>로 만들 수 없고, hello는 static이 아니라 ④도 안 돼요.",
+  "exp": "enum의 요소는 상수로서 인스턴스의 유일성을 보장받아요. 유일한 인스턴스에는 <code>Singleton.INSTANCE</code>로 접근해요. enum은 <code>new</code>로 만들 수 없고, hello는 static이 아니라 ①도 안 돼요.",
   "code": "enum Singleton {\n    INSTANCE;\n    public void hello() {\n        System.out.println(\"hello is called.\");\n    }\n}"
  },
  {
@@ -512,7 +512,7 @@ WGF.problems = [
    "종류가 너무 많아 클래스로 정리할 수 없는 경우"
   ],
   "ans": 1,
-  "exp": "①은 Singleton의 동기예요. Prototype의 세 경우는 (1) 종류가 너무 많아 클래스로 정리할 수 없을 때 (2) 클래스로부터 생성이 어려울 때 (3) 프레임워크와 생성할 인스턴스를 분리하고 싶을 때예요."
+  "exp": "②는 Singleton의 동기예요. Prototype의 세 경우는 (1) 종류가 너무 많아 클래스로 정리할 수 없을 때 (2) 클래스로부터 생성이 어려울 때 (3) 프레임워크와 생성할 인스턴스를 분리하고 싶을 때예요."
  },
  {
   "n": 30,
@@ -714,7 +714,7 @@ WGF.problems = [
    "private 필드는 복사하지 않는다"
   ],
   "ans": 1,
-  "exp": "필드 대 필드의 복사(field-for-field copy)를 <b>얕은 복사(shallow copy)</b>라고 해요. 필드에 배열이 있으면 배열에 대한 <b>참조만</b> 복사되고 요소는 하나하나 복사되지 않아요. ④처럼 복사본 자체가 원본과 같은 객체가 되지는 않아요."
+  "exp": "필드 대 필드의 복사(field-for-field copy)를 <b>얕은 복사(shallow copy)</b>라고 해요. 필드에 배열이 있으면 배열에 대한 <b>참조만</b> 복사되고 요소는 하나하나 복사되지 않아요. ③처럼 복사본 자체가 원본과 같은 객체가 되지는 않아요."
  },
  {
   "n": 43,
@@ -837,7 +837,7 @@ WGF.problems = [
    "Command 패턴의 명령을 복제하고 싶을 때 Prototype을 쓸 수 있다"
   ],
   "ans": 1,
-  "exp": "①은 Flyweight에 대한 설명을 섞어 놓은 틀린 말이에요. Memento는 스냅샷·undo를 위해 현재 상태를 저장하는 패턴이에요."
+  "exp": "②는 Flyweight에 대한 설명을 섞어 놓은 틀린 말이에요. Memento는 스냅샷·undo를 위해 현재 상태를 저장하는 패턴이에요."
  },
  {
   "n": 51,
@@ -1451,7 +1451,7 @@ WGF.problems = [
    "관찰 대상의 상태가 변하면 관찰자에게 알려 준다"
   ],
   "ans": 3,
-  "exp": "observer는 ‘관찰자’라는 뜻이에요. 관찰 대상의 상태가 변화하면 관찰자에게 알리므로, <b>상태 변화에 따른 처리</b>를 기술할 때 효과적이에요. ②는 Memento, ③은 Flyweight, ④는 Prototype이에요."
+  "exp": "observer는 ‘관찰자’라는 뜻이에요. 관찰 대상의 상태가 변화하면 관찰자에게 알리므로, <b>상태 변화에 따른 처리</b>를 기술할 때 효과적이에요. ③은 Memento, ②는 Flyweight, ①은 Prototype이에요."
  },
  {
   "n": 91,
@@ -1512,7 +1512,7 @@ WGF.problems = [
    "<code>private Map&lt;String,Observer&gt; observers = new HashMap&lt;&gt;();</code>"
   ],
   "ans": 0,
-  "exp": "observers는 NumberGenerator를 관찰하는 Observer들을 저장하는 필드예요. 형은 <code>List&lt;Observer&gt;</code>(인터페이스), 실제 객체는 <code>ArrayList</code>(구현 클래스)예요. 📝 수업 필기: ‘구현체(ArrayList) 저장, List’. Observer는 인터페이스라 ②처럼 new할 수 없어요."
+  "exp": "observers는 NumberGenerator를 관찰하는 Observer들을 저장하는 필드예요. 형은 <code>List&lt;Observer&gt;</code>(인터페이스), 실제 객체는 <code>ArrayList</code>(구현 클래스)예요. 📝 수업 필기: ‘구현체(ArrayList) 저장, List’. Observer는 인터페이스라 ③처럼 new할 수 없어요."
  },
  {
   "n": 95,
@@ -2462,7 +2462,7 @@ WGF.problems = [
    "Kane을 사용합니다."
   ],
   "ans": 1,
-  "exp": "use는 <code>System.out.println(this + \"을 사용합니다.\");</code>예요. <code>this</code>를 문자열과 더하면 toString()이 불려서 <code>[IDCard:Kane]</code>이 돼요. ②는 생성자, ③은 IDCardFactory의 registerProduct가 출력하는 문장이에요."
+  "exp": "use는 <code>System.out.println(this + \"을 사용합니다.\");</code>예요. <code>this</code>를 문자열과 더하면 toString()이 불려서 <code>[IDCard:Kane]</code>이 돼요. ③은 생성자, ①은 IDCardFactory의 registerProduct가 출력하는 문장이에요."
  },
  {
   "n": 157,
@@ -2858,12 +2858,12 @@ WGF.problems = [
   "q": "앞 문제와 같은 construct에 <b>TextBuilder</b>를 넘기고 getTextResult()를 출력하면 결과는? (빈 줄은 ∅, 줄바꿈은 / 로 표시)",
   "choices": [
    "==… / Menu / ∅ / Drink / ∅ / - Tea / - Coffee / ∅ / ==…",
-   "<h1>Menu</h1> / <p>Drink</p> / <li>Tea</li> / <li>Coffee</li>",
+   "&lt;h1&gt;Menu&lt;/h1&gt; / &lt;p&gt;Drink&lt;/p&gt; / &lt;li&gt;Tea&lt;/li&gt; / &lt;li&gt;Coffee&lt;/li&gt;",
    "==… / [Menu] / ■Drink /  ·Tea /  ·Coffee / ==… / ∅ / ∅ / ∅",
    "==… / [Menu] / ∅ / ■Drink / ∅ /  ·Tea /  ·Coffee / ∅ / ==…"
   ],
   "ans": 3,
-  "exp": "makeTitle은 ‘=’ 줄 다음에 <code>[제목]</code>과 빈 줄, makeString은 <code>■문자열</code>과 빈 줄, makeItems는 항목마다 <code> ·항목</code>을 쓰고 마지막에 빈 줄, close는 ‘=’ 줄을 덧붙여요(Java 21로 실행해 확인). ④는 HTMLBuilder 쪽 모양이에요."
+  "exp": "makeTitle은 ‘=’ 줄 다음에 <code>[제목]</code>과 빈 줄, makeString은 <code>■문자열</code>과 빈 줄, makeItems는 항목마다 <code> ·항목</code>을 쓰고 마지막에 빈 줄, close는 ‘=’ 줄을 덧붙여요(Java 21로 실행해 확인). ②는 HTMLBuilder 쪽 모양이에요."
  },
  {
   "n": 183,
@@ -3275,7 +3275,7 @@ WGF.problems = [
    "상위 클래스의 기본 기능에 새 기능을 덧붙이려고"
   ],
   "ans": 3,
-  "exp": "Something에 새로운 기능(메서드)을 추가하고 싶을 때 하위 클래스 SomethingGood을 만들어요. 상위 클래스는 기본 기능을 가지고, 하위 클래스에서 새로운 기능을 추가해요. ②는 ‘구현의 클래스 계층’ 이야기예요."
+  "exp": "Something에 새로운 기능(메서드)을 추가하고 싶을 때 하위 클래스 SomethingGood을 만들어요. 상위 클래스는 기본 기능을 가지고, 하위 클래스에서 새로운 기능을 추가해요. ③은 ‘구현의 클래스 계층’ 이야기예요."
  },
  {
   "n": 210,
@@ -3459,7 +3459,7 @@ WGF.problems = [
    "|Hello, Universe.| / |Hello, Universe.| / +----------------+ / +----------------+"
   ],
   "ans": 1,
-  "exp": "open(위 테두리) → print 두 번 → close(아래 테두리) 순서예요. \"Hello, Universe.\"는 16글자라 ‘-’가 16개예요. ④는 15개라 틀려요(Java 21로 실행해 확인).",
+  "exp": "open(위 테두리) → print 두 번 → close(아래 테두리) 순서예요. \"Hello, Universe.\"는 16글자라 ‘-’가 16개예요. ①은 15개라 틀려요(Java 21로 실행해 확인).",
   "code": "CountDisplay d3 = new CountDisplay(new StringDisplayImpl(\"Hello, Universe.\"));\nd3.multiDisplay(2);"
  },
  {
@@ -3565,7 +3565,7 @@ WGF.problems = [
    "Template Method에서는 구현의 클래스 계층을 이용한다"
   ],
   "ans": 1,
-  "exp": "①은 <b>Bridge</b>에 대한 설명이에요. Adapter 패턴은 기능은 비슷하지만 인터페이스(API)가 다른 클래스끼리 결합하는 패턴이에요. 나머지는 교안 관련 패턴 그대로예요."
+  "exp": "②는 <b>Bridge</b>에 대한 설명이에요. Adapter 패턴은 기능은 비슷하지만 인터페이스(API)가 다른 클래스끼리 결합하는 패턴이에요. 나머지는 교안 관련 패턴 그대로예요."
  },
  {
   "n": 229,
@@ -4012,7 +4012,7 @@ WGF.problems = [
    "Abstract Factory는 알고리즘만 바꾸고, Strategy는 공장·부품·제품을 바꾼다"
   ],
   "ans": 0,
-  "exp": "교안: ConcreteStrategy 역은 Flyweight로 공유할 수 있어요. Strategy는 알고리즘을 완전히 전환하고, Abstract Factory는 구체적인 공장·부품·제품을 완전히 전환해요(②는 반대로 썼어요)."
+  "exp": "교안: ConcreteStrategy 역은 Flyweight로 공유할 수 있어요. Strategy는 알고리즘을 완전히 전환하고, Abstract Factory는 구체적인 공장·부품·제품을 완전히 전환해요(④는 반대로 썼어요)."
  },
  {
   "n": 258,
