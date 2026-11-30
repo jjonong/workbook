@@ -1,5 +1,5 @@
-// 디자인 패턴 실습 문제 (207문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
-// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Observer · 6 Memento · 7 Flyweight · 8 종합), lv: 1 기초 · 2 응용 · 3 심화
+// 디자인 패턴 실습 문제 (270문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Bridge · 6 Strategy · 7 Observer · 8 Memento · 9 Flyweight · 10 종합), lv: 1 기초 · 2 응용 · 3 심화
 // t: 'mc' 객관식(ans = 정답 보기 번호, 0부터) · 'self' 서술·코드(answer = 모범 답안, kw = 핵심 키워드)
 var WGF = window.WGF = window.WGF || {};
 WGF.chapters = [
@@ -29,24 +29,36 @@ WGF.chapters = [
  },
  {
   "no": 5,
+  "title": "Part 9 Bridge: 기능 계층과 구현 계층을 나눈다",
+  "short": "Bridge",
+  "part": "P9"
+ },
+ {
+  "no": 6,
+  "title": "Part 10 Strategy: 알고리즘을 모두 바꾼다",
+  "short": "Strategy",
+  "part": "P10"
+ },
+ {
+  "no": 7,
   "title": "Part 17 Observer: 상태 변화를 알려 준다",
   "short": "Observer",
   "part": "P17"
  },
  {
-  "no": 6,
+  "no": 8,
   "title": "Part 18 Memento: 상태를 저장한다",
   "short": "Memento",
   "part": "P18"
  },
  {
-  "no": 7,
+  "no": 9,
   "title": "Part 20 Flyweight: 같은 것은 공유해서 낭비를 없앤다",
   "short": "Flyweight",
   "part": "P20"
  },
  {
-  "no": 8,
+  "no": 10,
   "title": "종합: 패턴 비교하기",
   "short": "패턴 비교",
   "part": "종합"
@@ -874,7 +886,7 @@ WGF.problems = [
  },
  {
   "n": 54,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "flyweight라는 이름의 뜻과 이 패턴이 말하는 ‘무게’를 바르게 짝지은 것은?",
@@ -889,7 +901,7 @@ WGF.problems = [
  },
  {
   "n": 55,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴에서 사용하는 기법을 한 줄로 요약한 것은?",
@@ -904,7 +916,7 @@ WGF.problems = [
  },
  {
   "n": 56,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 네 클래스와 설명을 바르게 짝지은 것은?",
@@ -919,7 +931,7 @@ WGF.problems = [
  },
  {
   "n": 57,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -934,7 +946,7 @@ WGF.problems = [
  },
  {
   "n": 58,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "BigCharFactory에서 이미 만든 BigChar를 관리하는 <code>pool</code> 필드의 선언으로 알맞은 것은?",
@@ -949,7 +961,7 @@ WGF.problems = [
  },
  {
   "n": 59,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "다음 <code>getBigChar</code>의 동작 설명으로 옳은 것은?",
@@ -965,7 +977,7 @@ WGF.problems = [
  },
  {
   "n": 60,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "BigCharFactory 자체를 Singleton 패턴으로 구현한 이유는?",
@@ -980,7 +992,7 @@ WGF.problems = [
  },
  {
   "n": 61,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제를 바탕으로 다음 코드를 실행했을 때 출력은? (BigChar는 생성자에서 created를 1 늘려요. 줄바꿈은 / 로 표시)",
@@ -996,7 +1008,7 @@ WGF.problems = [
  },
  {
   "n": 62,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제의 코드 뒤에 다음을 이어서 실행하면 마지막에 출력되는 <code>BigChar.created</code> 값은?",
@@ -1012,7 +1024,7 @@ WGF.problems = [
  },
  {
   "n": 63,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "BigString 생성자의 for문을 다음처럼 바꾸면 어떻게 되나요?",
@@ -1028,7 +1040,7 @@ WGF.problems = [
  },
  {
   "n": 64,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "BigChar 생성자가 인수로 <code>'3'</code>을 받았을 때 읽는 파일 이름과, 파일이 없을 때 fontdata에 들어가는 값은?",
@@ -1043,7 +1055,7 @@ WGF.problems = [
  },
  {
   "n": 65,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "intrinsic한 정보와 extrinsic한 정보에 대한 설명으로 옳은 것은?",
@@ -1058,7 +1070,7 @@ WGF.problems = [
  },
  {
   "n": 66,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제에서 <b>extrinsic</b>한 정보에 해당하는 것은?",
@@ -1073,7 +1085,7 @@ WGF.problems = [
  },
  {
   "n": 67,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "공유하고 있는 BigChar('3')의 fontdata를 프로그램 실행 중에 바꾸면 어떻게 되나요?",
@@ -1088,7 +1100,7 @@ WGF.problems = [
  },
  {
   "n": 68,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "‘색이 있는 큰 문자열’을 만들려고 해요. ‘색’ 정보를 둘 곳에 대한 설명으로 옳은 것은?",
@@ -1103,7 +1115,7 @@ WGF.problems = [
  },
  {
   "n": 69,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "‘관리되는 인스턴스는 가비지 컬렉션되지 않는다’는 말이 나오는 이유는?",
@@ -1118,7 +1130,7 @@ WGF.problems = [
  },
  {
   "n": 70,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "pool로 관리되는 BigChar를 가비지 컬렉션 대상으로 만들려면 어떻게 해야 하나요?",
@@ -1133,7 +1145,7 @@ WGF.problems = [
  },
  {
   "n": 71,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘메모리 이외의 리소스’에서 인스턴스 공유로 줄일 수 있다고 든 리소스가 <b>아닌</b> 것은?",
@@ -1148,7 +1160,7 @@ WGF.problems = [
  },
  {
   "n": 72,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안에서 <b>static Factory Method</b>의 예로 든 메서드를 모두 고른 것은?",
@@ -1163,7 +1175,7 @@ WGF.problems = [
  },
  {
   "n": 73,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시) 자바 표준 라이브러리 안의 Flyweight를 떠올려 보세요.",
@@ -1179,7 +1191,7 @@ WGF.problems = [
  },
  {
   "n": 74,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight의 관련 패턴 설명으로 옳은 것은?",
@@ -1194,7 +1206,7 @@ WGF.problems = [
  },
  {
   "n": 75,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "교안 ‘주의’에서 설명한 GoF 책의 역할과의 관계로 옳은 것은?",
@@ -1209,7 +1221,7 @@ WGF.problems = [
  },
  {
   "n": 76,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-1] BigString 클래스에 다음 생성자를 추가하세요. <code>shared</code>가 true면 BigChar를 공유하고, false면 공유하지 않아요.",
@@ -1225,7 +1237,7 @@ WGF.problems = [
  },
  {
   "n": 77,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-2] 문제 20-1의 BigString으로 BigChar를 공유할 때와 공유하지 않을 때의 <b>메모리 소비량</b>을 비교하는 Main을 작성하세요. 참고: <code>Runtime.getRuntime().gc()</code>로 가비지 컬렉션을 요청한 뒤 <code>totalMemory() - freeMemory()</code>를 재요.",
@@ -1242,7 +1254,7 @@ WGF.problems = [
  },
  {
   "n": 78,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 20-3] BigCharFactory의 <code>getBigChar</code>는 <code>synchronized</code> 메서드예요. synchronized로 만든 경우와 그렇지 않은 경우의 차이는 무엇일까요?",
@@ -1259,7 +1271,7 @@ WGF.problems = [
  },
  {
   "n": 79,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight를 적용하면 좋은 경우로 가장 알맞은 것은?",
@@ -1274,7 +1286,7 @@ WGF.problems = [
  },
  {
   "n": 80,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "GoF 분류에서 세 패턴을 바르게 나눈 것은?",
@@ -1289,7 +1301,7 @@ WGF.problems = [
  },
  {
   "n": 81,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“프로그램 전체에서 쓰는 <b>현재 시스템 설정</b> 객체가 둘 이상 생기면 설정 값이 어긋나는 버그가 생긴다.”",
@@ -1304,7 +1316,7 @@ WGF.problems = [
  },
  {
   "n": 82,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그래픽 편집기에서 사용자가 마우스로 그린 도형과 <b>똑같은 도형</b>을 하나 더 만들고 싶다.”",
@@ -1319,7 +1331,7 @@ WGF.problems = [
  },
  {
   "n": 83,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“문서 편집기에서 수십만 개의 글자를 화면에 그리는데, 같은 글자의 글꼴 모양 데이터를 글자마다 따로 들고 있어 메모리가 부족하다.”",
@@ -1334,7 +1346,7 @@ WGF.problems = [
  },
  {
   "n": 84,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "세 패턴에서 ‘인스턴스가 몇 개 생기는가’를 바르게 정리한 것은?",
@@ -1349,7 +1361,7 @@ WGF.problems = [
  },
  {
   "n": 85,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "세 패턴에 대한 설명으로 <b>틀린</b> 것은?",
@@ -1364,7 +1376,7 @@ WGF.problems = [
  },
  {
   "n": 86,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제 하나 안에 함께 쓰인 패턴을 모두 고른 것은?",
@@ -1379,7 +1391,7 @@ WGF.problems = [
  },
  {
   "n": 87,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "self",
   "q": "스터디 발표용으로 세 패턴을 각각 <b>한 문장</b>으로 설명하고, 교안 예제에서 그 패턴의 핵심이 되는 코드 한 줄을 쓰세요.",
@@ -1396,7 +1408,7 @@ WGF.problems = [
  },
  {
   "n": 88,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "도형 편집기를 만들어요. <code>Shape</code>(Cloneable, <code>Shape copy()</code> 메서드 보유)를 원형으로 등록·복제하는 <code>ShapeRegistry</code>를 만드세요. 조건: ① ShapeRegistry는 프로그램에 <b>하나만</b> 존재(Singleton) ② <code>register(String name, Shape s)</code>로 원형 등록 ③ <code>create(String name)</code>은 등록된 원형의 <b>복사본</b>을 반환(Prototype).",
@@ -1413,7 +1425,7 @@ WGF.problems = [
  },
  {
   "n": 89,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "다음 중 Flyweight로 공유하면 <b>위험한</b> 정보는?",
@@ -1428,7 +1440,7 @@ WGF.problems = [
  },
  {
   "n": 90,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1443,7 +1455,7 @@ WGF.problems = [
  },
  {
   "n": 91,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 프로그램(표 17-1)의 클래스와 설명을 바르게 짝지은 것은?",
@@ -1458,7 +1470,7 @@ WGF.problems = [
  },
  {
   "n": 92,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "교안의 <code>Observer</code> 인터페이스가 선언하는 메서드는?",
@@ -1474,7 +1486,7 @@ WGF.problems = [
  },
  {
   "n": 93,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안의 Observer 인터페이스와 <code>java.util.Observer</code>의 관계로 옳은 것은?",
@@ -1489,7 +1501,7 @@ WGF.problems = [
  },
  {
   "n": 94,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "NumberGenerator의 <code>observers</code> 필드 선언으로 알맞은 것은?",
@@ -1504,7 +1516,7 @@ WGF.problems = [
  },
  {
   "n": 95,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator의 <code>notifyObservers</code>가 하는 일로 알맞은 것은?",
@@ -1520,7 +1532,7 @@ WGF.problems = [
  },
  {
   "n": 96,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator에서 <code>getNumber</code>와 <code>execute</code>가 추상 메서드인 이유는?",
@@ -1535,7 +1547,7 @@ WGF.problems = [
  },
  {
   "n": 97,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "RandomNumberGenerator의 <code>execute</code>가 하는 일로 알맞은 것은?",
@@ -1551,7 +1563,7 @@ WGF.problems = [
  },
  {
   "n": 98,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "GraphObserver의 update에 <code>getNumber()</code>가 3인 NumberGenerator가 넘어오면 출력은?",
@@ -1567,7 +1579,7 @@ WGF.problems = [
  },
  {
   "n": 99,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "DigitObserver와 GraphObserver의 update 안에 있는 <code>Thread.sleep(100)</code>의 역할은?",
@@ -1582,7 +1594,7 @@ WGF.problems = [
  },
  {
   "n": 100,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -1597,7 +1609,7 @@ WGF.problems = [
  },
  {
   "n": 101,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴의 클래스 다이어그램(그림 17-3)에서 Subject 역이 가진 메서드로 <b>알맞지 않은</b> 것은?",
@@ -1612,7 +1624,7 @@ WGF.problems = [
  },
  {
   "n": 102,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. FixedGenerator는 execute에서 3, 1을 차례로 number에 넣고 그때마다 notifyObservers를 불러요.)",
@@ -1628,7 +1640,7 @@ WGF.problems = [
  },
  {
   "n": 103,
-  "ch": 5,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제에 이어 다음 코드를 실행하면 출력은? (줄바꿈은 / 로 표시)",
@@ -1644,7 +1656,7 @@ WGF.problems = [
  },
  {
   "n": 104,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Observer의 순서’에서 말하는, ConcreteObserver를 설계할 때 지켜야 할 것은?",
@@ -1659,7 +1671,7 @@ WGF.problems = [
  },
  {
   "n": 105,
-  "ch": 5,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’에서 경고하는 상황은?",
@@ -1674,7 +1686,7 @@ WGF.problems = [
  },
  {
   "n": 106,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "update 메서드의 인수 형태 (1)~(3)에 대한 설명으로 옳은 것은?",
@@ -1690,7 +1702,7 @@ WGF.problems = [
  },
  {
   "n": 107,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "‘관찰’하기보다 ‘전달’받기를 기다린다는 말과 관계있는 Observer 패턴의 다른 이름은?",
@@ -1705,7 +1717,7 @@ WGF.problems = [
  },
  {
   "n": 108,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "MVC 구조와 Observer 패턴의 관계로 옳은 것은?",
@@ -1720,7 +1732,7 @@ WGF.problems = [
  },
  {
   "n": 109,
-  "ch": 5,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘여기에도 교환 가능성이 등장한다’의 요점으로 알맞은 것은?",
@@ -1735,7 +1747,7 @@ WGF.problems = [
  },
  {
   "n": 110,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴과 Mediator 패턴을 비교한 설명으로 옳은 것은?",
@@ -1750,7 +1762,7 @@ WGF.problems = [
  },
  {
   "n": 111,
-  "ch": 5,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "IncrementalNumberGenerator(문제 17-1 방식)를 다음처럼 쓰면 출력은? (줄바꿈은 / 로 표시. 종료하는 수는 포함하지 않아요.)",
@@ -1766,7 +1778,7 @@ WGF.problems = [
  },
  {
   "n": 112,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-1] NumberGenerator를 확장해 수가 점점 증가하는 <code>IncrementalNumberGenerator</code>를 만드세요. 생성자 인수는 ① 시작하는 수 ② 종료하는 수(포함하지 않음) ③ 증갓값이에요. <code>new IncrementalNumberGenerator(10, 50, 5)</code>면 10, 15, …, 45가 차례로 관찰자에게 통지돼야 해요.",
@@ -1784,7 +1796,7 @@ WGF.problems = [
  },
  {
   "n": 113,
-  "ch": 5,
+  "ch": 7,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-2] 예제 프로그램에 추가하는 형태로 새로운 ConcreteObserver 역을 자유롭게 만들고, Main을 바꿔 활용하세요. (예: 수가 짝수인지 홀수인지 표시하는 Observer)",
@@ -1799,7 +1811,7 @@ WGF.problems = [
  },
  {
   "n": 114,
-  "ch": 5,
+  "ch": 7,
   "lv": 3,
   "t": "self",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’처럼, Observer가 update 안에서 Subject의 상태를 바꾸는 바람에 통지가 끝없이 반복되는 문제를 막는 방법을 한 가지 이상 쓰세요.",
@@ -1815,7 +1827,7 @@ WGF.problems = [
  },
  {
   "n": 115,
-  "ch": 5,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "교안 Main(리스트 17-6)에서 관찰자를 등록하는 메서드와 수 생성을 시작하는 메서드를 차례로 고른 것은?",
@@ -1830,7 +1842,7 @@ WGF.problems = [
  },
  {
   "n": 116,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1845,7 +1857,7 @@ WGF.problems = [
  },
  {
   "n": 117,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "memento라는 낱말의 뜻으로 알맞은 것은?",
@@ -1860,7 +1872,7 @@ WGF.problems = [
  },
  {
   "n": 118,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "교안이 말하는 ‘캡슐화의 파괴’란?",
@@ -1875,7 +1887,7 @@ WGF.problems = [
  },
  {
   "n": 119,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "교안에서 Memento 패턴으로 할 수 있는 일로 든 것이 <b>아닌</b> 것은?",
@@ -1890,7 +1902,7 @@ WGF.problems = [
  },
  {
   "n": 120,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 ‘과일 모으기 주사위 게임’의 규칙으로 옳지 <b>않은</b> 것은?",
@@ -1905,7 +1917,7 @@ WGF.problems = [
  },
  {
   "n": 121,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 bet에서 주사위 눈에 따른 변화로 옳은 것은?",
@@ -1920,7 +1932,7 @@ WGF.problems = [
  },
  {
   "n": 122,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 클래스 배치로 옳은 것은?",
@@ -1935,7 +1947,7 @@ WGF.problems = [
  },
  {
   "n": 123,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Memento 클래스의 필드와 메서드 중 <code>public</code>이 붙은 것은?",
@@ -1950,7 +1962,7 @@ WGF.problems = [
  },
  {
   "n": 124,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "game 패키지 밖에 있는 Main에서 다음 코드를 쓰면 어떻게 되나요?",
@@ -1966,7 +1978,7 @@ WGF.problems = [
  },
  {
   "n": 125,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "자바의 네 가지 접근 제한자(표 18-2)를 바르게 설명한 것은?",
@@ -1981,7 +1993,7 @@ WGF.problems = [
  },
  {
   "n": 126,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 <code>getFruits()</code>가 <code>return new ArrayList&lt;&gt;(fruits);</code>처럼 새 리스트를 만들어 반환하는 이유로 가장 알맞은 것은?",
@@ -1996,7 +2008,7 @@ WGF.problems = [
  },
  {
   "n": 127,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 createMemento에서 과일에 대해 하는 일은?",
@@ -2012,7 +2024,7 @@ WGF.problems = [
  },
  {
   "n": 128,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. 테스트를 위해 bet에 주사위 눈과 받을 과일을 직접 넣도록 바꾼 Gamer예요.)",
@@ -2028,7 +2040,7 @@ WGF.problems = [
  },
  {
   "n": 129,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "mc",
   "q": "교안 Main의 Memento 취급 규칙을 따르는 다음 코드의 출력은? (줄바꿈은 / 로 표시. 주사위 눈 1은 +100, 2는 절반이에요.)",
@@ -2044,7 +2056,7 @@ WGF.problems = [
  },
  {
   "n": 130,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -2059,7 +2071,7 @@ WGF.problems = [
  },
  {
   "n": 131,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Memento 역이 가진 두 종류의 인터페이스(API)에 대한 설명으로 옳은 것은?",
@@ -2074,7 +2086,7 @@ WGF.problems = [
  },
  {
   "n": 132,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제의 Memento 메서드를 wide와 narrow로 바르게 나눈 것은?",
@@ -2089,7 +2101,7 @@ WGF.problems = [
  },
  {
   "n": 133,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "public이 붙은 getMoney를 ‘좁은’ 인터페이스라고 부르는 까닭은?",
@@ -2104,7 +2116,7 @@ WGF.problems = [
  },
  {
   "n": 134,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Caretaker 역(Main)이 Memento에 대해 할 수 있는 일로 옳은 것은?",
@@ -2119,7 +2131,7 @@ WGF.problems = [
  },
  {
   "n": 135,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Memento 패턴의 클래스 다이어그램(그림 18-4)에 대한 설명으로 옳은 것은?",
@@ -2134,7 +2146,7 @@ WGF.problems = [
  },
  {
   "n": 136,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Caretaker 역할과 Originator 역할을 나누는 이유’로 가장 알맞은 것은?",
@@ -2149,7 +2161,7 @@ WGF.problems = [
  },
  {
   "n": 137,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Memento를 몇 개 가질까?’와 ‘Memento의 유효기한은?’에 대한 설명으로 옳은 것은?",
@@ -2164,7 +2176,7 @@ WGF.problems = [
  },
  {
   "n": 138,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 관련 패턴 설명으로 옳은 것은?",
@@ -2179,7 +2191,7 @@ WGF.problems = [
  },
  {
   "n": 139,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "mc",
   "q": "<code>java.io.Serializable</code> 직렬화로 Memento를 파일에 저장하는 것에 대한 교안의 주의로 옳은 것은?",
@@ -2194,7 +2206,7 @@ WGF.problems = [
  },
  {
   "n": 140,
-  "ch": 6,
+  "ch": 8,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 18-1] Caretaker 역은 좁은 인터페이스(API)를 통해서만 Memento 역을 조작할 수 있어요. Caretaker 역이 Memento 역을 자유롭게 조작할 수 있다면 어떤 단점이 있을까요?",
@@ -2210,7 +2222,7 @@ WGF.problems = [
  },
  {
   "n": 141,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-2] 예제에서는 소지금과 과일만이 상태를 결정하는 정보였어요. 그러나 저장해야 할 정보가 많으면 Memento 인스턴스를 저장하려고 큰 메모리 공간과 디스크 공간이 필요해요. 이 문제를 해결할 방법을 생각해 보세요.",
@@ -2225,7 +2237,7 @@ WGF.problems = [
  },
  {
   "n": 142,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-3] Memento 클래스에 <code>int number;</code> 필드를 추가해요. 다음 제어를 하려면 어떻게 구현하면 될까요?<br>· Memento 클래스는 number의 값을 얻거나 변경할 수 있다<br>· Gamer 클래스는 number의 값을 얻을 수 있지만 변경할 수는 없다<br>· Main 클래스는 number의 값을 얻을 수도 변경할 수도 없다",
@@ -2241,7 +2253,7 @@ WGF.problems = [
  },
  {
   "n": 143,
-  "ch": 6,
+  "ch": 8,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-4] Memento를 파일에 저장해 봅시다. Memento의 클래스 메서드로 다음 두 가지를 구현하세요. 직렬화(Serializable)는 쓰지 말고, Memento가 가진 정보를 줄 바꿈으로 구분한 문자열로 저장해요.<br>· <code>boolean saveToFile(String filename, Memento memento)</code>: 성공하면 true, 실패하면 false<br>· <code>Memento loadFromFile(String filename)</code>: 읽기에 실패하면 null",
@@ -2258,7 +2270,7 @@ WGF.problems = [
  },
  {
   "n": 144,
-  "ch": 6,
+  "ch": 8,
   "lv": 1,
   "t": "mc",
   "q": "Main(Caretaker)에서 Memento 인스턴스가 필요할 때 하는 방법으로 옳은 것은?",
@@ -2273,7 +2285,7 @@ WGF.problems = [
  },
  {
   "n": 145,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그림판에서 사용자가 실수하면 Ctrl+Z로 몇 단계든 이전 상태로 되돌리고 싶다. 단, 그림 객체의 내부 필드를 바깥에 공개하고 싶지는 않다.”",
@@ -2288,7 +2300,7 @@ WGF.problems = [
  },
  {
   "n": 146,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주가 데이터가 바뀔 때마다 표, 꺾은선 그래프, 알림 창이 모두 함께 갱신되어야 한다. 앞으로 표시 방법은 더 늘어날 수 있다.”",
@@ -2303,7 +2315,7 @@ WGF.problems = [
  },
  {
   "n": 147,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "‘상태’를 다루는 방식에 대한 비교로 <b>틀린</b> 것은?",
@@ -2318,7 +2330,7 @@ WGF.problems = [
  },
  {
   "n": 148,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안 다섯 패턴의 등장인물을 바르게 짝지은 것은?",
@@ -3162,7 +3174,7 @@ WGF.problems = [
  },
  {
   "n": 203,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주문서를 화면용 HTML, 이메일용 텍스트, 인쇄용 PDF로 만들어야 한다. 주문서에 들어갈 내용과 순서는 같고 표현 형식만 다르다.”",
@@ -3177,7 +3189,7 @@ WGF.problems = [
  },
  {
   "n": 204,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“결제 프레임워크는 ‘결제 수단을 만들고 → 검증·등록한다’는 절차를 고정하고, 카드·계좌이체 등 실제 결제 수단 클래스는 앞으로 계속 늘어난다. 프레임워크 코드는 고치고 싶지 않다.”",
@@ -3192,7 +3204,7 @@ WGF.problems = [
  },
  {
   "n": 205,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "Factory Method와 Builder의 비교로 옳은 것은?",
@@ -3207,7 +3219,7 @@ WGF.problems = [
  },
  {
   "n": 206,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안 일곱 패턴 중 GoF 분류가 <b>생성 패턴</b>인 것을 모두 고른 것은?",
@@ -3222,7 +3234,7 @@ WGF.problems = [
  },
  {
   "n": 207,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "‘교체 가능성’이 드러난 장면으로 짝이 <b>맞지 않는</b> 것은?",
@@ -3234,5 +3246,973 @@ WGF.problems = [
   ],
   "ans": 3,
   "exp": "Singleton의 getInstance는 <b>항상 같은 인스턴스</b>를 돌려줘요. 나머지는 모두 ‘구체 클래스가 아니라 추상 클래스·인터페이스에 의존하므로 구체 클래스를 갈아 끼워도 그대로 동작한다’는 같은 원리예요."
+ },
+ {
+  "n": 208,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Bridge 패턴이 다리를 놓아 연결하는 두 장소는?",
+  "choices": [
+   "프레임워크 패키지와 이름 없는 패키지",
+   "인터페이스와 그것을 구현한 익명 클래스",
+   "상위 클래스와 하위 클래스의 생성자",
+   "기능의 클래스 계층과 구현의 클래스 계층"
+  ],
+  "ans": 3,
+  "exp": "bridge는 ‘다리’라는 뜻이에요. 현실의 다리가 강 양쪽을 연결하듯, Bridge 패턴은 <b>기능의 클래스 계층</b>과 <b>구현의 클래스 계층</b>을 연결해요. 교안 부제도 ‘기능 계층과 구현 계층을 나눈다’예요."
+ },
+ {
+  "n": 209,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "‘기능의 클래스 계층’을 만드는 목적으로 알맞은 것은?",
+  "choices": [
+   "인스턴스를 하나만 만들도록 생성자를 막아 두려고",
+   "같은 인스턴스를 여러 곳에서 공유해 메모리를 아끼려고",
+   "상위의 추상 메서드를 하위 클래스에서 구현하려고",
+   "상위 클래스의 기본 기능에 새 기능을 덧붙이려고"
+  ],
+  "ans": 3,
+  "exp": "Something에 새로운 기능(메서드)을 추가하고 싶을 때 하위 클래스 SomethingGood을 만들어요. 상위 클래스는 기본 기능을 가지고, 하위 클래스에서 새로운 기능을 추가해요. ②는 ‘구현의 클래스 계층’ 이야기예요."
+ },
+ {
+  "n": 210,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "‘구현의 클래스 계층’에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "상위는 기본 기능을 갖고, 하위는 새 메서드를 덧붙인다",
+   "하위가 상위의 메서드를 지우고 새 이름으로 바꿔 쓴다",
+   "상위는 추상 메서드로 API를 정하고, 하위가 구현한다",
+   "상위와 하위가 같은 메서드를 각자 따로 새로 정의한다"
+  ],
+  "ans": 2,
+  "exp": "Template Method(Part 3)에서 본 역할 분담이에요. 상위 클래스(AbstractClass)는 추상 메서드로 인터페이스(API)를 규정하고, 하위 클래스(ConcreteClass)는 구상 메서드로 그 API를 구현해요. 새 메서드를 늘리려는 게 아니라 <b>역할 분담</b>을 위한 계층이에요."
+ },
+ {
+  "n": 211,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "하위 클래스를 만들 때 스스로에게 던져야 할 질문으로 교안이 강조한 것은?",
+  "choices": [
+   "‘나는 기능을 추가하려 하는가, 구현하려 하는가?’",
+   "‘이 클래스를 복사해서 써도 되는가, 공유해야 하는가?’",
+   "‘이 클래스의 상태를 저장했다가 되돌려야 하는가?’",
+   "‘이 클래스의 인스턴스는 하나만 있어야 하는가?’"
+  ],
+  "ans": 0,
+  "exp": "클래스 계층이 하나라면 기능 계층과 구현 계층이 한 구조 안에 혼재하게 돼요. 그러면 계층이 복잡해지고 하위 클래스를 어디에 만들어야 할지 망설여져요. 그래서 두 계층을 <b>독립된 두 클래스 계층으로 나누고</b>, 그 사이에 다리를 놓아요. 📝 필기: ‘어떻게 구분하나? 기능 vs 구현’"
+ },
+ {
+  "n": 212,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "교안 예제의 클래스를 ‘다리의 어느 쪽인가’로 바르게 나눈 것은?",
+  "choices": [
+   "기능: Display, DisplayImpl · 구현: CountDisplay, StringDisplayImpl",
+   "기능: Display, CountDisplay · 구현: DisplayImpl, StringDisplayImpl",
+   "기능: CountDisplay, StringDisplayImpl · 구현: Display, DisplayImpl",
+   "기능: DisplayImpl, StringDisplayImpl · 구현: Display, CountDisplay"
+  ],
+  "ans": 1,
+  "exp": "표 9-1이에요. Display(‘표시한다’)와 CountDisplay(‘지정 횟수만큼 표시한다’ 기능 추가)가 기능의 클래스 계층, DisplayImpl(‘표시한다’)과 StringDisplayImpl(‘문자열로 표시한다’)이 구현의 클래스 계층이에요. Main은 동작 테스트용이에요."
+ },
+ {
+  "n": 213,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Display 클래스에서 두 클래스 계층의 ‘다리’ 역할을 하는 것은?",
+  "choices": [
+   "Display의 하위 클래스 CountDisplay",
+   "private DisplayImpl impl 필드",
+   "open, print, close 세 메서드",
+   "public final void display() 메서드"
+  ],
+  "ans": 1,
+  "exp": "impl은 implementation(구현)의 줄임말이에요. 생성자로 받은 ‘구현’ 인스턴스가 impl 필드에 저장되고, 이후 처리에 쓰여요. <b>이 필드가 두 클래스 계층의 다리</b>가 돼요. 📝 세미나 필기: ‘IV에 저장’, ‘밖에서 안으로’(주입).",
+  "code": "public class Display {\n    private DisplayImpl impl;\n    public Display(DisplayImpl impl) {\n        this.impl = impl;\n    }\n    ...\n}"
+ },
+ {
+  "n": 214,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Display의 open, print, close가 하는 일로 옳은 것은?",
+  "choices": [
+   "각각 DisplayImpl을 새로 new해서 표시를 맡긴 뒤 버린다",
+   "각각 impl의 rawOpen, rawPrint, rawClose를 부른다",
+   "각각 하위 클래스 CountDisplay의 메서드를 차례로 부른다",
+   "각각 테두리, 문자열, 테두리를 System.out으로 직접 찍는다"
+  ],
+  "ans": 1,
+  "exp": "open은 표시의 전처리, print는 표시 그 자체, close는 표시의 후처리예요. 이 메서드들을 실현하려고 impl 필드의 구현 메서드를 써요. 즉 Display의 API가 DisplayImpl의 API로 <b>변환</b>돼요. 교안은 이것을 ‘일을 하라고 했더니 모두 impl에 떠넘기고 있다’, 즉 <b>위임</b>이라고 해요."
+ },
+ {
+  "n": 215,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Display의 display()에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "impl 필드를 새 인스턴스로 바꿔 끼운 뒤 표시하는 static 메서드다",
+   "open·print·close로 ‘표시한다’를 실현하는 final 메서드다",
+   "DisplayImpl에 선언된 추상 메서드라 하위가 꼭 구현해야 한다",
+   "CountDisplay에서 오버라이드해 multiDisplay로 바꿔 쓰는 메서드다"
+  ],
+  "ans": 1,
+  "exp": "<code>public final void display() { open(); print(); close(); }</code>예요. final이라 하위 클래스에서 오버라이드할 수 없어요(‘display() in … cannot override display() in Display’, Java 21로 확인). 📝 세미나 슬라이드: Display의 open·print·close·display 부분이 <b>Template Method</b>로 표시되어 있어요."
+ },
+ {
+  "n": 216,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "CountDisplay의 multiDisplay가 사용하는 메서드는?",
+  "choices": [
+   "Main 클래스에 정의된 display 메서드",
+   "StringDisplayImpl의 private 메서드 printLine",
+   "DisplayImpl의 rawOpen, rawPrint, rawClose",
+   "Display에서 상속받은 open, print, close"
+  ],
+  "ans": 3,
+  "exp": "CountDisplay는 Display에 ‘지정 횟수만큼 표시한다’는 기능을 추가했어요. 상속받은 open, print, close만 써서 multiDisplay를 만들었으므로 <b>구현 쪽(raw…)을 직접 부르지 않아요</b>. 그래서 어떤 구현이 오든 그대로 동작해요.",
+  "code": "public void multiDisplay(int times) {\n    open();\n    for (int i = 0; i < times; i++) {\n        print();\n    }\n    close();\n}"
+ },
+ {
+  "n": 217,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "DisplayImpl의 rawOpen, rawPrint, rawClose는 Display의 어느 메서드에 대응하나요?",
+  "choices": [
+   "Display의 어느 메서드와도 대응하지 않는다",
+   "각각 multiDisplay의 세 단계에 대응한다",
+   "셋 모두 display 하나에 대응한다",
+   "각각 open, print, close에 대응한다"
+  ],
+  "ans": 3,
+  "exp": "DisplayImpl은 구현의 클래스 계층 최상위에 있는 추상 클래스예요. rawOpen, rawPrint, rawClose는 Display의 open, print, close에 각각 대응하며, 전처리·표시·후처리를 실행해요."
+ },
+ {
+  "n": 218,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "StringDisplayImpl의 printLine이 width 필드를 쓰는 이유는?",
+  "choices": [
+   "문자열 길이만큼 ‘-’를 찍어 테두리 폭을 문자열에 맞추려고",
+   "printLine을 부른 횟수를 세어서 표시 횟수를 제한하려고",
+   "문자열을 width 글자씩 잘라서 여러 줄로 나눠 찍으려고",
+   "화면 가로 크기를 알아내서 줄을 가운데로 정렬하려고"
+  ],
+  "ans": 0,
+  "exp": "생성자에서 <code>this.width = string.length();</code>로 저장해 두고, printLine에서 ‘+’ 다음에 width개의 ‘-’, 마지막에 ‘+’를 찍어요. 교안 각주: 여기서는 간단히 하려고 한 문자가 화면에서 한 열을 차지한다고 가정했어요."
+ },
+ {
+  "n": 219,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
+  "choices": [
+   "+--+",
+   "+--+ / |Hi| / +--+",
+   "아무것도 출력되지 않는다",
+   "+--+ / +--+"
+  ],
+  "ans": 3,
+  "exp": "multiDisplay(0)이면 for문이 한 번도 돌지 않아 print()가 불리지 않아요. 그래도 open()과 close()는 불리므로 테두리 두 줄만 나와요(Java 21로 실행해 확인).",
+  "code": "new CountDisplay(new StringDisplayImpl(\"Hi\")).multiDisplay(0);"
+ },
+ {
+  "n": 220,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 Main(리스트 9-5)에서 <code>d3.multiDisplay(5)</code>는 되지만 <code>d2.multiDisplay(5)</code>는 안 되는 이유는?",
+  "choices": [
+   "d2에 넘긴 StringDisplayImpl이 multiDisplay를 모르기 때문에",
+   "multiDisplay는 static 메서드라 인스턴스로 부를 수 없어서",
+   "d2가 가리키는 인스턴스가 CountDisplay가 아니기 때문에",
+   "d2의 변수 타입이 Display라서 multiDisplay가 보이지 않기 때문에"
+  ],
+  "ans": 3,
+  "exp": "d2도 실제로는 CountDisplay 인스턴스지만 변수 타입이 <code>Display</code>예요. 컴파일러는 변수 타입으로 부를 수 있는 메서드를 정하므로 d2로는 display만 쓸 수 있어요. d3은 <code>CountDisplay</code>형 변수라 multiDisplay도 부를 수 있어요.",
+  "code": "Display d1 = new Display(new StringDisplayImpl(\"Hello, Korea.\"));\nDisplay d2 = new CountDisplay(new StringDisplayImpl(\"Hello, World.\"));\nCountDisplay d3 = new CountDisplay(new StringDisplayImpl(\"Hello, Universe.\"));"
+ },
+ {
+  "n": 221,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
+  "choices": [
+   "+---------------+ / |Hello, Universe.| / |Hello, Universe.| / +---------------+",
+   "+----------------+ / |Hello, Universe.| / |Hello, Universe.| / +----------------+",
+   "+----------------+ / |Hello, Universe.| / +----------------+ / |Hello, Universe.|",
+   "|Hello, Universe.| / |Hello, Universe.| / +----------------+ / +----------------+"
+  ],
+  "ans": 1,
+  "exp": "open(위 테두리) → print 두 번 → close(아래 테두리) 순서예요. \"Hello, Universe.\"는 16글자라 ‘-’가 16개예요. ④는 15개라 틀려요(Java 21로 실행해 확인).",
+  "code": "CountDisplay d3 = new CountDisplay(new StringDisplayImpl(\"Hello, Universe.\"));\nd3.multiDisplay(2);"
+ },
+ {
+  "n": 222,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Bridge 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "Abstraction=CountDisplay · RefinedAbstraction=Display · Implementor=StringDisplayImpl · ConcreteImplementor=DisplayImpl",
+   "Abstraction=DisplayImpl · RefinedAbstraction=StringDisplayImpl · Implementor=Display · ConcreteImplementor=CountDisplay",
+   "Abstraction=Display · RefinedAbstraction=CountDisplay · Implementor=DisplayImpl · ConcreteImplementor=StringDisplayImpl",
+   "Abstraction=Display · RefinedAbstraction=DisplayImpl · Implementor=CountDisplay · ConcreteImplementor=StringDisplayImpl"
+  ],
+  "ans": 2,
+  "exp": "<b>Abstraction(추상화)</b>는 기능 계층 최상위로 Implementor의 메서드로 기본 기능만 기술해요. <b>RefinedAbstraction(개선된 추상화)</b>은 기능을 추가해요. <b>Implementor(구현자)</b>는 구현 계층 최상위로 Abstraction의 API를 구현할 메서드를 규정하고, <b>ConcreteImplementor(구체적인 구현자)</b>가 그것을 구현해요."
+ },
+ {
+  "n": 223,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Bridge 패턴의 클래스 다이어그램(그림 9-3)에서 두 계층을 중개하는 것은?",
+  "choices": [
+   "Implementor의 static 메서드",
+   "ConcreteImplementor의 추상 메서드",
+   "Abstraction의 impl 필드",
+   "RefinedAbstraction의 생성자"
+  ],
+  "ans": 2,
+  "exp": "왼쪽 두 개(Abstraction, RefinedAbstraction)가 기능의 클래스 계층, 오른쪽 두 개(Implementor, ConcreteImplementor)가 구현의 클래스 계층이에요. 이 두 계층을 <b>impl 필드</b>가 중개해요."
+ },
+ {
+  "n": 224,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 ‘분리해 두면 확장이 편해진다’에서 기능을 추가할 때 일어나는 일로 옳은 것은?",
+  "choices": [
+   "구현 계층의 모든 클래스에 새 기능 메서드를 추가해야 한다",
+   "구현 계층은 그대로 두고, 새 기능을 모든 구현에서 쓴다",
+   "기능 계층과 구현 계층을 하나의 클래스 계층으로 합쳐야 한다",
+   "새 기능은 기존 구현 중 하나에서만 쓸 수 있고 나머지는 못 쓴다"
+  ],
+  "ans": 1,
+  "exp": "기능을 추가하고 싶으면 기능의 클래스 계층에 클래스를 추가해요. 이때 구현의 클래스 계층은 전혀 수정할 필요가 없어요. 게다가 <b>새로 추가한 기능은 ‘모든 구현’에서 이용할 수 있어요</b>(교안에 ★ 표시)."
+ },
+ {
+  "n": 225,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "실행 환경(A·B·C 버전 OS)에 따라 달라지는 부분을 Bridge로 다룰 때 옳은 설계는?",
+  "choices": [
+   "환경마다 기능 계층 전체를 복사해 A·B·C용 클래스를 따로 만든다",
+   "환경마다 Main을 따로 만들고 나머지 클래스는 하나로 합쳐 둔다",
+   "환경 의존 부분을 구현 계층에 두고, 환경마다 구현을 만든다",
+   "환경에 의존하는 부분을 기능 계층의 최상위 클래스에 모두 넣는다"
+  ],
+  "ans": 2,
+  "exp": "실행 환경에 공통된 API를 Implementor로 정하고, A·B·C 버전 세 개의 ConcreteImplementor를 만들어요. 그러면 기능의 클래스 계층 쪽에서 아무리 기능을 추가해도 세 가지 실행 환경에 동시에 대응할 수 있어요."
+ },
+ {
+  "n": 226,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 ‘상속은 강한 결합이고 위임은 약한 결합이다’의 내용으로 옳은 것은?",
+  "choices": [
+   "위임은 소스 코드를 다시 쓰지 않으면 연결 대상을 바꿀 수 없다",
+   "상속은 소스를 고쳐야 바뀌고, 위임은 인스턴스를 넘길 때 연결된다",
+   "상속과 위임은 결합의 세기가 같아서 아무 쪽이나 골라 써도 된다",
+   "상속은 실행 중에 부모를 바꿀 수 있어서 위임보다 느슨하게 결합된다"
+  ],
+  "ans": 1,
+  "exp": "<code>class SomethingGood extends Something</code>은 소스를 다시 쓰지 않는 한 바꿀 수 없어요(강한 결합). 반면 Display는 인스턴스를 만드는 단계에서 인수로 넘어온 것과 연결돼요(약한 결합). 그래서 필요에 따라 관계를 척척 바꾸고 싶을 때는 상속이 아니라 <b>위임</b>을 써요."
+ },
+ {
+  "n": 227,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "StringDisplayImpl 말고 다른 ConcreteImplementor로 구현을 바꾸려면 어디를 고쳐야 하나요?",
+  "choices": [
+   "CountDisplay의 multiDisplay 안에서 새 구현을 직접 new한다",
+   "Display 클래스의 impl 필드 선언과 생성자를 고쳐야 한다",
+   "DisplayImpl에 새 추상 메서드를 추가하고 모든 하위를 고친다",
+   "Main 클래스뿐이다(Display나 DisplayImpl은 건드리지 않는다)"
+  ],
+  "ans": 3,
+  "exp": "다른 ConcreteImplementor의 인스턴스를 Display나 CountDisplay에 넘겨 주면 구현이 확실하게 전환돼요. 수정한 것은 Main뿐이고, Display나 DisplayImpl 등의 소스는 전혀 건드릴 필요가 없어요. 이것이 의존성 주입(p.140)의 한 예예요."
+ },
+ {
+  "n": 228,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Bridge의 관련 패턴 설명으로 <b>틀린</b> 것은?",
+  "choices": [
+   "ConcreteImplementor를 환경에 맞게 만들 때 Abstract Factory를 쓰기도 한다",
+   "Adapter는 기능 계층과 구현 계층을 분리한 뒤 결합하는 패턴이다",
+   "Adapter는 기능은 비슷하지만 API가 다른 클래스끼리 결합한다",
+   "Template Method에서는 구현의 클래스 계층을 이용한다"
+  ],
+  "ans": 1,
+  "exp": "①은 <b>Bridge</b>에 대한 설명이에요. Adapter 패턴은 기능은 비슷하지만 인터페이스(API)가 다른 클래스끼리 결합하는 패턴이에요. 나머지는 교안 관련 패턴 그대로예요."
+ },
+ {
+  "n": 229,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "📝 세미나 슬라이드 ‘Bridge – 상속 & 주입을 동시에’의 의미로 가장 알맞은 것은?",
+  "choices": [
+   "기능은 상속(extends)으로 늘리고, 구현은 생성자 주입으로 받는다",
+   "주입받은 impl을 다시 상속해서 하위 클래스를 실행 중에 만들어 낸다",
+   "Display와 DisplayImpl이 서로를 상속하면서 생성자로도 주입받는다",
+   "모든 클래스가 상속만 쓰고, 주입은 Main에서 단 한 번만 일어난다"
+  ],
+  "ans": 0,
+  "exp": "슬라이드에서 Display–CountDisplay 쪽(노란 상자)은 <b>상속</b>, Display–DisplayImpl 쪽(파란 상자)은 <b>주입(포함)</b>으로 표시돼요. 필기에는 상속 쪽에 ‘Template Method’, 주입 쪽에 ‘Strategy’라고 적혀 있어요. 즉 Bridge = Template Method식 기능 확장 + Strategy식 구현 주입이에요."
+ },
+ {
+  "n": 230,
+  "ch": 5,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 9-1] 예제 프로그램에 클래스를 추가하여 ‘랜덤 횟수만큼 표시하는 처리’를 실현하세요. 이때 어떤 클래스를 확장할지 생각해 봅시다. (힌트: 표시 메서드는 <code>void randomDisplay(int times)</code>이고, 0 이상 times 미만인 경우에만 랜덤으로 표시한다고 가정해요.)",
+  "answer": "// '표시하는 방법(기능)'을 늘리는 것이므로 기능의 클래스 계층에 추가한다.\n// multiDisplay를 재사용하려고 CountDisplay를 확장한다.\nimport java.util.Random;\n\npublic class RandomCountDisplay extends CountDisplay {\n    private Random random = new Random();\n\n    public RandomCountDisplay(DisplayImpl impl) {\n        super(impl);\n    }\n\n    public void randomDisplay(int times) {\n        multiDisplay(random.nextInt(times));   // 0 이상 times 미만\n    }\n}\n\n// Main\nRandomCountDisplay d = new RandomCountDisplay(new StringDisplayImpl(\"Hello, Korea.\"));\nd.randomDisplay(10);",
+  "kw": [
+   "기능의 클래스 계층",
+   "extends CountDisplay",
+   "randomDisplay",
+   "nextInt(times)",
+   "multiDisplay"
+  ],
+  "exp": "랜덤 횟수 표시는 ‘무엇을 표시하느냐(구현)’가 아니라 ‘어떻게 표시하느냐(기능)’의 문제라서 <b>기능 계층</b>에 넣어요. CountDisplay의 multiDisplay를 그대로 쓰면 코드가 짧아져요. 구현 계층(DisplayImpl 쪽)은 하나도 고치지 않았고, 새 기능은 모든 구현에서 쓸 수 있어요."
+ },
+ {
+  "n": 231,
+  "ch": 5,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 9-2] 예제 프로그램에 클래스를 추가하여 ‘텍스트 파일 내용을 표시하는 처리’를 실현하세요. 이때 어떤 클래스를 확장할지 생각해 봅시다.",
+  "answer": "// '무엇을 어떻게 출력하느냐'가 바뀌므로 구현의 클래스 계층에 추가한다.\nimport java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.List;\n\npublic class FileDisplayImpl extends DisplayImpl {\n    private String filename;\n\n    public FileDisplayImpl(String filename) {\n        this.filename = filename;\n    }\n\n    @Override\n    public void rawOpen() {\n        System.out.println(\"=-=-=-=-=-= \" + filename + \" =-=-=-=-=-=\");\n    }\n\n    @Override\n    public void rawPrint() {\n        try {\n            List<String> lines = Files.readAllLines(Path.of(filename));\n            for (String line : lines) {\n                System.out.println(\"> \" + line);\n            }\n        } catch (IOException e) {\n            e.printStackTrace();\n        }\n    }\n\n    @Override\n    public void rawClose() {\n        System.out.println(\"=-=-=-=-=-= \");\n    }\n}\n\n// Main: 기능 계층은 그대로 쓴다\nCountDisplay d = new CountDisplay(new FileDisplayImpl(\"star.txt\"));\nd.multiDisplay(3);",
+  "kw": [
+   "구현의 클래스 계층",
+   "extends DisplayImpl",
+   "rawOpen",
+   "rawPrint",
+   "rawClose",
+   "파일"
+  ],
+  "exp": "파일 내용을 출력하는 건 ‘표시의 실제 구현’이 바뀌는 것이라 <b>구현 계층</b>(DisplayImpl의 하위)에 넣어요. 그러면 Display·CountDisplay의 display, multiDisplay를 그대로 쓸 수 있어요. 9-1과 비교하면 ‘기능 vs 구현’의 구분이 잘 보여요."
+ },
+ {
+  "n": 232,
+  "ch": 5,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 9-3] 아래 그림 9-4·9-5 같은 모양을 표시하는 클래스를 예제 프로그램에 추가하려고 해요. 이 모양은 ‘시작 문자 → 장식 문자 여러 번 → 끝 문자와 줄 바꿈’을 한 줄로 해서 여러 줄 반복하고, 반복할 때마다 장식 문자 개수가 늘어나요. 기능 계층과 구현 계층 중 어디에 넣어야 할까요? Bridge 패턴에 맞게 설계해 보세요.",
+  "answer": "// 두 계층 모두에 하나씩 추가한다.\n// ① 구현 계층: '문자를 사용한 표시'  → CharDisplayImpl\npublic class CharDisplayImpl extends DisplayImpl {\n    private char head, body, foot;\n\n    public CharDisplayImpl(char head, char body, char foot) {\n        this.head = head;\n        this.body = body;\n        this.foot = foot;\n    }\n\n    @Override public void rawOpen()  { System.out.print(head); }\n    @Override public void rawPrint() { System.out.print(body); }\n    @Override public void rawClose() { System.out.println(foot); }\n}\n\n// ② 기능 계층: '점점 늘려 가며 표시'  → IncreaseDisplay\npublic class IncreaseDisplay extends CountDisplay {\n    private int step;                       // 늘어나는 수\n\n    public IncreaseDisplay(DisplayImpl impl, int step) {\n        super(impl);\n        this.step = step;\n    }\n\n    public void increaseDisplay(int level) {\n        int count = 0;\n        for (int i = 0; i < level; i++) {\n            multiDisplay(count);            // 한 줄 = open, print×count, close\n            count += step;\n        }\n    }\n}\n\n// Main\nnew IncreaseDisplay(new CharDisplayImpl('<', '*', '>'), 1).increaseDisplay(4);  // 그림 9-4\nnew IncreaseDisplay(new CharDisplayImpl('|', '#', '-'), 2).increaseDisplay(6);  // 그림 9-5",
+  "kw": [
+   "CharDisplayImpl",
+   "extends DisplayImpl",
+   "IncreaseDisplay",
+   "extends CountDisplay",
+   "multiDisplay",
+   "step"
+  ],
+  "exp": "‘문자를 이용한 표시’는 구현, ‘점점 늘려 가며 표시’는 기능이라 <b>둘로 나눠 각 계층에 하나씩</b> 넣어요. CharDisplayImpl의 rawClose에서만 줄을 바꾸고 multiDisplay(count)를 부르면 한 줄이 돼요. 그림 9-4(<code>&lt;&gt;</code>, <code>&lt;*&gt;</code>, …)와 9-5(<code>|-</code>, <code>|##-</code>, …)가 그대로 나오는 것을 Java 21로 확인했어요. 이렇게 나눠 두면 IncreaseDisplay를 StringDisplayImpl과도 조합할 수 있어요.",
+  "code": "그림 9-4 모양 예 1      그림 9-5 모양 예 2\n<>                     |-\n<*>                    |##-\n<**>                   |####-\n<***>                  |######-\n                       |########-\n                       |##########-"
+ },
+ {
+  "n": 233,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "문제 9-3 해답의 IncreaseDisplay를 다음처럼 쓰면 출력은? (줄바꿈은 / 로 표시)",
+  "choices": [
+   "<***> / <**> / <*> / <>",
+   "<> / <*> / <**> / <***>",
+   "<*> / <**> / <***> / <****>",
+   "<> / <**> / <****> / <******>"
+  ],
+  "ans": 1,
+  "exp": "count는 0에서 시작해 step(1)씩 늘어요. multiDisplay(count)는 rawOpen(‘&lt;’) → rawPrint(‘*’)×count → rawClose(‘&gt;’와 줄 바꿈)를 하므로 0개, 1개, 2개, 3개의 ‘*’가 찍혀요(Java 21로 실행해 확인).",
+  "code": "new IncreaseDisplay(new CharDisplayImpl('<', '*', '>'), 1).increaseDisplay(4);"
+ },
+ {
+  "n": 234,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "Strategy 패턴을 가장 잘 설명한 것은?",
+  "choices": [
+   "복잡한 인스턴스를 부분부터 단계적으로 조립해 만들어 간다",
+   "알고리즘(전략)을 통째로 바꿔 끼워 같은 문제를 푼다",
+   "기능의 클래스 계층과 구현의 클래스 계층을 나눠 연결한다",
+   "상태가 바뀌면 등록된 관찰자 모두에게 변화를 알려 준다"
+  ],
+  "ans": 1,
+  "exp": "strategy는 ‘전략’이라는 뜻이에요. 프로그래밍에서는 ‘알고리즘’이라고 생각해도 좋아요. 구현한 알고리즘을 <b>보조리 교환</b>할 수 있어서, 스위치를 전환하듯 알고리즘을 바꿔 같은 문제를 다른 방법으로 해결하기 쉽게 해 줘요. 교안 부제: ‘알고리즘을 모두 바꾼다’."
+ },
+ {
+  "n": 235,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "교안 예제 ‘가위바위보’의 두 전략을 바르게 짝지은 것은?",
+  "choices": [
+   "Winning: 이기면 다음에도 같은 손 · Prob: 직전 손에서 확률로 계산",
+   "Winning: 항상 바위만 낸다 · Prob: 가위·바위·보를 차례대로 돌려 낸다",
+   "Winning: 상대의 손을 미리 본다 · Prob: 상대와 똑같은 손을 따라 낸다",
+   "Winning: 직전 손에서 확률로 계산 · Prob: 이기면 다음에도 같은 손"
+  ],
+  "ans": 0,
+  "exp": "하나는 이기면 다음에도 같은 손을 내는 다소 어리석은 방법(WinningStrategy), 다른 하나는 직전 손에서 다음 손을 확률적으로 계산하는 방법(ProbStrategy)이에요."
+ },
+ {
+  "n": 236,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "Hand가 enum형인 이유로 교안이 설명한 것은?",
+  "choices": [
+   "Strategy를 구현해 전략 역할까지 함께 맡으려고",
+   "손의 이름과 값을 실행 중에 마음대로 바꾸려고",
+   "인스턴스를 new로 원하는 만큼 자유롭게 만들려고",
+   "가위·바위·보처럼 열거된 상수를 표현하기 위해"
+  ],
+  "ans": 3,
+  "exp": "Hand는 가위, 바위, 보를 각각 SCISSORS, ROCK, PAPER라는 enum 상수로 나타내요. 각 인스턴스에는 ‘손 이름’ name과 ‘손의 값’ handvalue 필드가 있어요(바위 0, 가위 1, 보 2)."
+ },
+ {
+  "n": 237,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Hand의 <code>getHand(int handvalue)</code>에 대해 교안이 말한 것으로 옳은 것은?",
+  "choices": [
+   "부를 때마다 새 Hand 인스턴스를 new로 만든다",
+   "Strategy 인터페이스의 nextHand를 구현한 것이다",
+   "Prototype처럼 저장해 둔 손을 복사해서 돌려준다",
+   "Singleton의 일종이자 static Factory Method다"
+  ],
+  "ans": 3,
+  "exp": "enum 상수 ROCK, SCISSORS, PAPER의 인스턴스는 배열 hands에 저장되고, getHand에 값(0, 1, 2)을 주면 대응하는 인스턴스가 반환돼요. 각 손은 하나뿐이라 <b>Singleton의 일종</b>이고, 인스턴스를 얻는 static 메서드라 <b>static Factory Method</b>예요. 📝 필기의 ‘어떻게 쓰였을까? ①②’에 대한 답이에요.",
+  "code": "private static Hand[] hands = { ROCK, SCISSORS, PAPER };\n\npublic static Hand getHand(int handvalue) {\n    return hands[handvalue];\n}"
+ },
+ {
+  "n": 238,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Hand의 fight에서 <code>(this.handvalue + 1) % 3 == h.handvalue</code>가 true인 경우는?",
+  "choices": [
+   "this가 h보다 강할 때(바위→가위, 가위→보, 보→바위)",
+   "this가 h보다 약할 때(바위→보, 가위→바위, 보→가위)",
+   "this와 h 중 어느 하나가 null일 때",
+   "this와 h가 같은 손이라서 무승부일 때"
+  ],
+  "ans": 0,
+  "exp": "손의 값은 바위 0, 가위 1, 보 2예요. 1을 더해 3으로 나눈 나머지는 0→1, 1→2, 2→0이 돼요. 즉 바위(0)의 ‘다음’은 가위(1), 가위의 다음은 보, 보의 다음은 바위로, <b>내가 이기는 손</b>이에요. this를 생략한 <code>(handvalue + 1) % 3 == h.handvalue</code>도 같은 뜻이에요."
+ },
+ {
+  "n": 239,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은?",
+  "choices": [
+   "true true false 보",
+   "true true true PAPER",
+   "false true true 바위",
+   "true false false 보"
+  ],
+  "ans": 0,
+  "exp": "바위(0)+1=1이 가위라 ROCK이 SCISSORS보다 강해요. 보(2)는 가위(1)에 지므로 isWeakerThan은 true. 같은 손은 무승부라 false예요. getHand(2)는 PAPER이고, toString이 name을 돌려줘서 ‘보’가 출력돼요(Java 21로 실행해 확인).",
+  "code": "System.out.println(\n    Hand.ROCK.isStrongerThan(Hand.SCISSORS) + \" \" +\n    Hand.PAPER.isWeakerThan(Hand.SCISSORS) + \" \" +\n    Hand.ROCK.isStrongerThan(Hand.ROCK) + \" \" +\n    Hand.getHand(2));"
+ },
+ {
+  "n": 240,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Hand에 대해 교안이 말한 것으로 옳은 것은? (📝 필기: ‘그렇다면 일반 클래스로 해도 될 듯?’)",
+  "choices": [
+   "다른 클래스에서 쓰이지만 Strategy 패턴의 등장인물에는 포함되지 않는다",
+   "Strategy 패턴의 ConcreteStrategy 역을 맡는 클래스다",
+   "Strategy 패턴의 Context 역을 맡는 클래스다",
+   "Strategy 인터페이스를 구현해야만 동작하는 클래스다"
+  ],
+  "ans": 0,
+  "exp": "Hand는 Player, WinningStrategy, ProbStrategy에서 쓰이지만 Strategy 패턴의 등장인물에는 포함되지 않아요. 가위바위보의 ‘손’이라는 <b>데이터</b>일 뿐이에요. 일반 클래스로도 만들 수 있지만, 그러면 손이 세 개뿐이라는 보장(this == h 비교 등)을 직접 지켜야 해요."
+ },
+ {
+  "n": 241,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "Strategy 인터페이스(리스트 10-2)에 선언된 두 메서드의 역할로 옳은 것은?",
+  "choices": [
+   "nextHand: 다음에 낼 손을 얻는다 · study: 직전 손으로 이겼는지 학습한다",
+   "nextHand: 손의 강약을 판정한다 · study: 다음 손을 무작위로 바꾼다",
+   "nextHand: 상대의 다음 손을 맞힌다 · study: 승패 횟수를 화면에 출력한다",
+   "nextHand: 게임을 1만 번 반복한다 · study: 난수 시드를 새로 정한다"
+  ],
+  "ans": 0,
+  "exp": "nextHand는 ‘다음에 낼 손을 얻기 위한’ 메서드예요. study는 ‘직전에 낸 손으로 이겼는지 졌는지’를 학습하는 메서드로, 이기면 study(true), 지면 study(false)로 호출돼요. 구현 클래스는 이것으로 내부 상태를 바꾸고 다음 nextHand의 재료로 써요.",
+  "code": "public interface Strategy {\n    public abstract Hand nextHand();\n    public abstract void study(boolean win);\n}"
+ },
+ {
+  "n": 242,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "WinningStrategy의 nextHand가 하는 일로 옳은 것은?",
+  "choices": [
+   "직전에 이겼으면 prevHand를 그대로, 졌으면 난수로 새 손을 정한다",
+   "직전에 이겼으면 난수로 새 손을, 졌으면 prevHand를 그대로 낸다",
+   "직전 상대의 손을 이기는 손을 계산해서 다음 손으로 낸다",
+   "항상 난수로 새 손을 정하고, 이겼는지는 전혀 신경 쓰지 않는다"
+  ],
+  "ans": 0,
+  "exp": "<code>if (!won) { prevHand = Hand.getHand(random.nextInt(3)); } return prevHand;</code>예요. won 필드는 이전 승부 결과, prevHand는 이전 승부에서 낸 손이에요. 이기면 같은 손을 내는 ‘어리석은 전략’이에요."
+ },
+ {
+  "n": 243,
+  "ch": 6,
+  "lv": 3,
+  "t": "mc",
+  "q": "WinningStrategy와 같은 규칙(이기면 같은 손, 지면 새 손)인 Copycat을 만들었어요. ‘새 손’은 난수 대신 바위→가위→보 순서로 돌려요. 승부 결과가 차례로 [짐, 이김, 이김, 짐, 짐]이면 낸 손은?",
+  "choices": [
+   "바위 바위 가위 가위 보",
+   "바위 가위 가위 가위 보",
+   "바위 가위 보 바위 가위",
+   "바위 가위 가위 보 바위"
+  ],
+  "ans": 1,
+  "exp": "1번: 처음이라 새 손(바위), 짐 → 2번: 새 손(가위), 이김 → 3번: 같은 손(가위), 이김 → 4번: 같은 손(가위), 짐 → 5번: 새 손(보). <b>이긴 다음 판</b>에만 같은 손을 내요(Java 21로 실행해 확인).",
+  "code": "class Copycat implements Strategy {\n    private boolean won = false;\n    private Hand prev = Hand.ROCK;\n    private int k = 0;\n    public Hand nextHand() {\n        if (!won) prev = Hand.getHand(k++ % 3);\n        return prev;\n    }\n    public void study(boolean win) { won = win; }\n}"
+ },
+ {
+  "n": 244,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "ProbStrategy의 history 필드에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "history[상대의 손][나의 손]으로, 비긴 횟수만 세어서 저장해 둔다",
+   "history[승][패]로, 이긴 횟수와 진 횟수를 2칸에 나눠 저장한다",
+   "history[직전에 낸 손][이번에 낼 손]으로, 값이 클수록 과거 승률이 높다",
+   "history[이번 판 번호][낸 손]으로, 지금까지 낸 손을 순서대로 기록한다"
+  ],
+  "ans": 2,
+  "exp": "history는 과거 승패를 반영한 확률 계산용 2차원 int 배열이에요. 예를 들어 history[0][0], [0][1], [0][2]는 직전에 바위를 냈을 때 다음에 바위·가위·보를 낸 경우의 과거 승수예요. 처음에는 모두 1로 시작해요."
+ },
+ {
+  "n": 245,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "직전에 바위를 냈고 history[0]이 {3, 5, 7}일 때 ProbStrategy가 다음 손을 정하는 방법은?",
+  "choices": [
+   "가장 큰 값 7을 가진 보만 항상 내고, 나머지 손은 내지 않는다",
+   "0 이상 3 미만 난수로 바위·가위·보 중 하나를 같은 확률로 낸다",
+   "0 이상 15 미만 난수가 3 미만이면 바위, 8 미만이면 가위, 나머지는 보",
+   "3·5·7을 모두 더한 15번째 손을 내고 history를 처음 값으로 되돌린다"
+  ],
+  "ans": 2,
+  "exp": "바위·가위·보를 내는 비율을 3:5:7로 해요. getSum으로 3+5+7=15를 구하고 0 이상 15 미만 난수를 얻어서, 0~2면 바위(3/15), 3~7이면 가위(5/15), 8~14면 보(7/15)예요. ⚠️ 이 전략은 상대의 가위바위보 방법에 일종의 패턴이 있다는 것이 전제예요."
+ },
+ {
+  "n": 246,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "ProbStrategy의 study가 하는 일로 옳은 것은?",
+  "choices": [
+   "이기면 다음 손을 바위로 고정하고, 지면 보로 고정한다",
+   "이기면 이번 손의 칸을, 지면 나머지 두 손의 칸을 1씩 늘린다",
+   "이기면 history 전체를 1로 되돌리고, 지면 아무것도 하지 않는다",
+   "이기거나 지거나 상관없이 이번 손의 칸만 항상 1씩 줄인다"
+  ],
+  "ans": 1,
+  "exp": "<code>if (win) history[prev][current]++; else { history[prev][(current + 1) % 3]++; history[prev][(current + 2) % 3]++; }</code>예요. 이긴 손은 더 자주 내도록, 졌을 때는 다른 두 손을 더 자주 내도록 확률을 고쳐요."
+ },
+ {
+  "n": 247,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "Player 클래스의 nextHand에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "wincount가 많을수록 강한 손을 골라서 돌려준다",
+   "상대 Player의 nextHand를 불러 같은 손을 따라 낸다",
+   "strategy.nextHand()에 맡기고 그 반환값을 돌려준다",
+   "Hand.getHand에 난수를 넣어 직접 다음 손을 정한다"
+  ],
+  "ans": 2,
+  "exp": "실제로 다음 손을 결정하는 것은 자신의 ‘전략’이에요. 전략의 nextHand 반환값이 그대로 Player의 nextHand 반환값이 돼요. 자신이 해야 할 처리를 Strategy에 맡기고 있는 것, 즉 <b>위임</b>이에요."
+ },
+ {
+  "n": 248,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Player가 strategy 필드를 통해 study를 호출하는 경우는?",
+  "choices": [
+   "toString에서 승패를 출력하면서 study를 한 번씩 부른다",
+   "nextHand를 부를 때마다 항상 study(false)를 먼저 부른다",
+   "win, lose, even 세 메서드 모두에서 study(true)를 부른다",
+   "win에서 study(true), lose에서 study(false), even은 안 부른다"
+  ],
+  "ans": 3,
+  "exp": "이기거나(win) 지는(lose) 한 승부 결과를 다음 승부에 활용하려고 study를 호출해 전략의 내부 상태를 바꿔요. 무승부(even)는 gamecount만 늘려요. wincount, losecount, gamecount는 플레이어의 승수를 기록해요."
+ },
+ {
+  "n": 249,
+  "ch": 6,
+  "lv": 3,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은? (Fixed는 정해 둔 손을 차례로 내고, study가 불리면 ‘study(true)’처럼 출력하는 Strategy예요. 줄바꿈은 / 로 표시)",
+  "choices": [
+   "바위 보 바위 / [A:3 games, 1 win, 1 lose]",
+   "study(true) / study(false) / 바위 보 바위 / [A:3 games, 1 win, 1 lose]",
+   "study(true) / study(false) / 바위 보 보 / [A:2 games, 1 win, 1 lose]",
+   "study(true) / study(false) / study(false) / 바위 보 바위 / [A:3 games, 1 win, 2 lose]"
+  ],
+  "ans": 1,
+  "exp": "win → study(true), lose → study(false), even은 study를 부르지 않아요. 손은 ROCK, PAPER를 번갈아 내서 바위·보·바위예요. 게임은 3판, 1승 1패예요(Java 21로 실행해 확인).",
+  "code": "Player p = new Player(\"A\", new Fixed(Hand.ROCK, Hand.PAPER));\nHand h1 = p.nextHand(); p.win();\nHand h2 = p.nextHand(); p.lose();\nHand h3 = p.nextHand(); p.even();\nSystem.out.println(h1 + \" \" + h2 + \" \" + h3);\nSystem.out.println(p);"
+ },
+ {
+  "n": 250,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 Main 실행 결과의 두 번째 줄이 <code>Winner:[LEE:1 games, 0 win, 0 lose]</code>예요. LEE가 이겼는데 ‘0 win’인 이유는?",
+  "choices": [
+   "Winner를 출력한 뒤에 win()을 부르므로, 이번 판이 반영되기 전 기록이 찍힌다",
+   "toString이 wincount 대신 losecount를 잘못 출력하고 있기 때문이다",
+   "첫 판은 무조건 승수에 넣지 않는다는 규칙이 Player에 있기 때문이다",
+   "LEE의 ProbStrategy가 study를 아직 한 번도 부르지 않았기 때문이다"
+  ],
+  "ans": 0,
+  "exp": "<code>System.out.println(\"Winner:\" + player2); player1.lose(); player2.win();</code> 순서라서, 출력할 때는 아직 이번 판이 반영되지 않았어요. ‘1 games’는 앞의 무승부(Even...) 한 판이에요. <code>\"Winner:\" + player2</code>는 <code>\"Winner:\" + player2.toString()</code>과 같아요(Java 21로 실행해 확인)."
+ },
+ {
+  "n": 251,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 Main을 <code>java Main 314 15</code>로 여러 번 실행하면 결과는?",
+  "choices": [
+   "매번 똑같이 KIM 3167승 3490패가 다시 나온다",
+   "두 플레이어의 승수가 항상 정확히 같도록 맞춰진다",
+   "실행할 때마다 승패가 달라져 같은 결과가 안 나온다",
+   "시드를 주면 난수를 안 쓰므로 1만 판 모두 비긴다"
+  ],
+  "ans": 0,
+  "exp": "314와 15는 난수의 <b>시드</b>예요. <code>new Random(seed)</code>는 같은 시드면 같은 난수열을 만들어서, 실행할 때마다 똑같은 대전이 재현돼요. 교안 그림 10-2의 결과도 실제로 Java 21로 실행해서 그대로 나오는 것을 확인했어요."
+ },
+ {
+  "n": 252,
+  "ch": 6,
+  "lv": 1,
+  "t": "mc",
+  "q": "Strategy 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "Strategy=Strategy · ConcreteStrategy=Winning·ProbStrategy · Context=Player",
+   "Strategy=Hand · ConcreteStrategy=Player · Context=Strategy 인터페이스",
+   "Strategy=Player · ConcreteStrategy=Hand · Context=Winning·ProbStrategy",
+   "Strategy=Main · ConcreteStrategy=Strategy · Context=Hand 열거형(enum)"
+  ],
+  "ans": 0,
+  "exp": "<b>Strategy(전략)</b>는 전략을 이용하기 위한 API를 결정하고, <b>ConcreteStrategy(구체적인 전략)</b>는 그 API를 실제로 구현해요(작전·방안·방법·알고리즘). <b>Context(문맥)</b>는 ConcreteStrategy 인스턴스를 가지고 있다가 필요에 따라 이용해요(어디까지나 호출하는 것은 Strategy의 API)."
+ },
+ {
+  "n": 253,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 ‘일부러 Strategy 역할을 만들 필요가 있을까?’의 답으로 옳은 것은?",
+  "choices": [
+   "알고리즘을 분리하면 Context 클래스를 반드시 매번 고쳐야 한다",
+   "Strategy 역할을 만들면 실행 중에는 알고리즘을 절대 못 바꾼다",
+   "API만 지키면 알고리즘을 바꿀 때 ConcreteStrategy만 고친다",
+   "메서드 안에 알고리즘을 녹여 쓰는 편이 늘 빠르고 고치기 쉽다"
+  ],
+  "ans": 2,
+  "exp": "알고리즘 부분을 다른 부분과 의도적으로 분리하고, 알고리즘의 API만 규정해 위임으로 이용해요. 복잡해 보이지만, 알고리즘을 개량해 더 빠르게 만들고 싶을 때 Strategy의 API를 바꾸지 않도록 주의하고 ConcreteStrategy만 수정하면 돼요. 게다가 위임이라는 약한 결합이라 알고리즘을 쉽게 전환할 수 있어요."
+ },
+ {
+  "n": 254,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 ‘실행 중 교체도 가능’에서 든 예로 옳은 것은?",
+  "choices": [
+   "메모리 크기와 상관없이 언제나 가장 빠른 전략 하나만 계속 쓴다",
+   "메모리가 적으면 프로그램을 끝내고, 많으면 Strategy 없이 실행",
+   "메모리가 적으면 느린 대신 절약하는 전략, 많으면 빠른 전략",
+   "실행 중에는 못 바꾸므로 컴파일할 때 전략 하나를 미리 정한다"
+  ],
+  "ans": 2,
+  "exp": "프로그램 동작 중에 ConcreteStrategy를 전환할 수 있어요. 또 한쪽 알고리즘을 다른 쪽의 ‘검산’에 쓸 수도 있어요. 예: 디버그 버전에서 ‘버그가 있을지도 모르는 빠른 알고리즘’과 ‘느리지만 확실한 알고리즘’을 준비해 전자를 후자로 검산해요. 사용자와 대전하는 게임에서는 사고 루틴 레벨을 쉽게 바꿀 수 있어요."
+ },
+ {
+  "n": 255,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안 ‘다양한 난수 생성기’ 설명으로 옳은 것은?",
+  "choices": [
+   "세 생성기 모두 보안 용도로 써도 똑같이 안전하다",
+   "SecureRandom은 암호학적으로 강해 보안 용도로 쓴다",
+   "java.util.Random이 보안 용도로 가장 안전한 생성기다",
+   "ThreadLocalRandom은 멀티스레드에서 느려 보안 전용이다"
+  ],
+  "ans": 1,
+  "exp": "java.util.Random은 선형합동법을 쓰며 스레드 세이프하지만 ThreadLocalRandom 쪽이 고성능이에요. ThreadLocalRandom은 멀티스레드에서 고성능이고요. 이 둘은 <b>보안 용도로 쓰면 안 돼요</b>. SecureRandom은 암호학적으로 강한 난수 생성기라 보안 용도로 쓰고, 스레드 세이프해요."
+ },
+ {
+  "n": 256,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Strategy와 State 패턴의 차이로 옳은 것은?",
+  "choices": [
+   "Strategy는 필요 없으면 전략을 안 바꿔도 되지만, State는 상태가 변하면 반드시 바뀐다",
+   "두 패턴은 위임을 쓰지 않으며 클래스 간 관계도 전혀 비슷하지 않다",
+   "State 패턴은 ‘알고리즘’을, Strategy 패턴은 ‘상태’를 클래스로 표현한다",
+   "Strategy는 상태가 변할 때마다 위임 대상을 반드시 바꿔야 하고, State는 바꾸지 않는다"
+  ],
+  "ans": 0,
+  "exp": "둘 다 위임하는 곳을 전환하고 클래스 관계도 매우 비슷하지만 목적이 달라요. Strategy는 ‘알고리즘’을 표현하는 클래스를 ConcreteStrategy로 하고, 필요 없으면 바꾸지 않아도 돼요. State는 ‘상태’를 표현하는 클래스를 ConcreteState로 하고, 상태가 변할 때마다 위임 대상이 반드시 바뀌어요."
+ },
+ {
+  "n": 257,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "Strategy의 관련 패턴 설명으로 옳은 것은?",
+  "choices": [
+   "ConcreteStrategy는 Flyweight로 여러 곳에서 공유할 수도 있다",
+   "Strategy 패턴은 Flyweight 패턴과 함께 쓸 수 없다",
+   "State 패턴과 Strategy 패턴은 목적이 완전히 같다",
+   "Abstract Factory는 알고리즘만 바꾸고, Strategy는 공장·부품·제품을 바꾼다"
+  ],
+  "ans": 0,
+  "exp": "교안: ConcreteStrategy 역은 Flyweight로 공유할 수 있어요. Strategy는 알고리즘을 완전히 전환하고, Abstract Factory는 구체적인 공장·부품·제품을 완전히 전환해요(②는 반대로 썼어요)."
+ },
+ {
+  "n": 258,
+  "ch": 6,
+  "lv": 3,
+  "t": "mc",
+  "q": "📝 세미나 ‘Strategy – 주입 받아서 완성’에서 TreeMap이 Comparator를 생성자로 받아 필드(IV)에 저장하는 이유로 필기에 적힌 것은?",
+  "choices": [
+   "IV에 넣으면 Comparator가 static이 되어 모든 TreeMap이 공유한다",
+   "IV에 넣어야 Comparator를 매번 새로 만들 수 있어서 메모리를 아낀다",
+   "IV에 넣지 않으면 TreeMap이 Map 인터페이스를 구현할 수 없다",
+   "IV에 넣는 것은 계속 쓰겠다는 의미이고, IV는 일관성을 지키기 위함이다"
+  ],
+  "ans": 3,
+  "exp": "Comparator는 ‘비교 기준’, 즉 정렬 전략이에요. 요소를 넣을 때마다 반복적으로 비교해 저장할 위치를 찾으므로, 한 번 정한 기준을 <b>계속 같은 기준으로</b> 써야 트리가 망가지지 않아요(일관성). 그래서 final 인스턴스 변수에 담아 둬요.",
+  "code": "public class MyTreeMap implements Map {\n    private final Comparator comparator;\n\n    public MyTreeMap(Comparator comparator) {\n        this.comparator = comparator;     // 주입\n    }\n}\n// 매번 다른 Comparator를 주입 가능\nMyTreeMap map = new MyTreeMap(Comparator.naturalOrder());"
+ },
+ {
+  "n": 259,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
+  "choices": [
+   "[1, 4, 5, 7, 9] / [1, 4, 5, 7, 9]",
+   "[7, 4, 9, 1, 5] / [5, 1, 9, 4, 7]",
+   "[9, 7, 5, 4, 1] / [1, 4, 5, 7, 9]",
+   "[1, 4, 5, 7, 9] / [9, 7, 5, 4, 1]"
+  ],
+  "ans": 3,
+  "exp": "TreeSet은 넣는 순서와 상관없이 <b>비교 기준</b>에 따라 정렬해 저장해요(📝 세미나: 7, 4, 9, 1, 5를 반복적인 비교로 저장할 위치를 찾음). 기본은 오름차순, 생성자로 <code>Comparator.reverseOrder()</code>를 주입하면 내림차순이에요(Java 21로 실행해 확인).",
+  "code": "TreeSet<Integer> a = new TreeSet<>();\nTreeSet<Integer> b = new TreeSet<>(Comparator.reverseOrder());\nfor (int x : new int[]{7, 4, 9, 1, 5}) { a.add(x); b.add(x); }\nSystem.out.println(a);\nSystem.out.println(b);"
+ },
+ {
+  "n": 260,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "[교안 문제 10-2] Hand의 fight에서 무승부를 <code>this.handvalue == h.handvalue</code>가 아니라 <code>this == h</code>로 판정해도 잘 동작하는 이유는?",
+  "choices": [
+   "Hand의 equals를 오버라이드해서 ==가 equals를 대신 부르기 때문이다",
+   "enum 상수는 손마다 인스턴스가 하나뿐이라 같은 손이면 같은 인스턴스다",
+   "handvalue가 static 필드라서 모든 Hand가 같은 값을 갖기 때문이다",
+   "== 연산자가 enum에서는 자동으로 handvalue끼리 비교해 주기 때문이다"
+  ],
+  "ans": 1,
+  "exp": "ROCK, SCISSORS, PAPER는 각각 인스턴스가 하나만 존재해요(Singleton의 일종). getHand도 새로 만들지 않고 배열에 있는 그 인스턴스를 돌려줘요. 그래서 handvalue가 같으면 <b>반드시 같은 인스턴스</b>이고, 참조 비교 ==로 충분해요. <code>Hand.getHand(0) == Hand.ROCK</code>은 true예요(Java 21로 확인)."
+ },
+ {
+  "n": 261,
+  "ch": 6,
+  "lv": 2,
+  "t": "mc",
+  "q": "[교안 문제 10-3] WinningStrategy의 won 필드를 <code>private boolean won;</code>으로 써도 <code>= false</code>를 붙였을 때와 똑같이 동작한 이유는?",
+  "choices": [
+   "nextHand가 처음 불릴 때 won에 false를 대입하도록 컴파일되어서",
+   "Random 생성자가 won 필드를 자동으로 false로 바꿔 주기 때문에",
+   "boolean 변수는 지역 변수든 필드든 항상 false로 시작하기 때문에",
+   "필드는 기본값으로 초기화되고, boolean의 기본값이 false라서"
+  ],
+  "ans": 3,
+  "exp": "필드(인스턴스 변수)는 명시적으로 초기화하지 않으면 기본값(boolean은 false, int는 0, 참조형은 null)으로 초기화돼요. ⚠️ 지역 변수는 다르게 기본값이 없어서, 초기화하지 않고 쓰면 ‘variable … might not have been initialized’ 컴파일 에러가 나요(Java 21로 확인)."
+ },
+ {
+  "n": 262,
+  "ch": 6,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 10-1] 무작위로 다음 손을 내는 <code>RandomStrategy</code> 클래스를 만드세요.",
+  "answer": "import java.util.Random;\n\npublic class RandomStrategy implements Strategy {\n    private Random random;\n\n    public RandomStrategy(int seed) {\n        random = new Random(seed);\n    }\n\n    @Override\n    public Hand nextHand() {\n        return Hand.getHand(random.nextInt(3));\n    }\n\n    @Override\n    public void study(boolean win) {\n        // 무작위라 학습할 것이 없다 (아무것도 하지 않음)\n    }\n}\n\n// Main: 전략만 바꿔 끼운다\nPlayer player1 = new Player(\"KIM\", new RandomStrategy(seed1));",
+  "kw": [
+   "implements Strategy",
+   "nextHand",
+   "study",
+   "Random",
+   "getHand"
+  ],
+  "exp": "Strategy 인터페이스의 두 메서드만 구현하면 돼요. 무작위 전략은 승패와 상관없으니 study는 비워 둬요. Player와 Hand는 하나도 고치지 않고 생성할 때 넘기는 전략만 바꿔요. 이것이 ‘알고리즘을 모두 바꾼다’예요."
+ },
+ {
+  "n": 263,
+  "ch": 6,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 10-4] 리스트 10-7은 <code>List&lt;String&gt;</code>을 사전순으로 ‘작은 순서’와 ‘큰 순서’로 정렬해 표시하는 프로그램이에요. <code>/* 미구현 */</code> 부분을 완성하세요. (힌트: <code>java.util.Comparator</code>의 compare 메서드와 <code>String</code>의 compareTo 메서드)",
+  "answer": "import java.util.*;\n\nclass Main {\n    public static void main(String[] args) {\n        List<String> list = Arrays.asList(\"D\", \"B\", \"C\", \"E\", \"A\");\n\n        // 사전순으로 작은 순서\n        list.sort(new Comparator<String>() {\n            @Override\n            public int compare(String a, String b) {\n                return a.compareTo(b);\n            }\n        });\n        System.out.println(list);          // [A, B, C, D, E]\n\n        // 사전순으로 큰 순서\n        list.sort(new Comparator<String>() {\n            @Override\n            public int compare(String a, String b) {\n                return b.compareTo(a);\n            }\n        });\n        System.out.println(list);          // [E, D, C, B, A]\n    }\n}\n\n// 람다로 쓰면: list.sort((a, b) -> a.compareTo(b));  /  list.sort((a, b) -> b.compareTo(a));\n// 라이브러리로: list.sort(Comparator.naturalOrder()); / list.sort(Comparator.reverseOrder());",
+  "kw": [
+   "Comparator",
+   "compare",
+   "compareTo",
+   "b.compareTo(a)",
+   "sort"
+  ],
+  "exp": "sort(c)에 넘기는 비교기 c가 순서 관계를 결정하는 ‘전략’이에요. compare는 앞이 작으면 음수, 같으면 0, 크면 양수를 돌려줘야 해요. 인수 순서만 바꾸면(<code>b.compareTo(a)</code>) 큰 순서가 돼요. 출력은 그림 10-4와 똑같이 나와요(Java 21로 확인).",
+  "code": "List<String> list = Arrays.asList(\"D\", \"B\", \"C\", \"E\", \"A\");\n// 사전순으로 작은 순서\nlist.sort( /* 미구현 */ );\nSystem.out.println(list);\n// 사전순으로 큰 순서\nlist.sort( /* 미구현 */ );\nSystem.out.println(list);"
+ },
+ {
+  "n": 264,
+  "ch": 6,
+  "lv": 3,
+  "t": "mc",
+  "q": "다음 코드의 출력으로 알맞은 것은?",
+  "choices": [
+   "[pear, fig, banana, kiwi]",
+   "[fig, pear, kiwi, banana]",
+   "[fig, kiwi, pear, banana]",
+   "[banana, fig, kiwi, pear]"
+  ],
+  "ans": 1,
+  "exp": "<code>Comparator.comparing(String::length)</code>는 ‘길이’를 비교 기준으로 하는 전략이에요. 길이가 같은 pear와 kiwi(4글자)는 원래 순서(pear가 앞)를 유지해요. List.sort는 <b>안정 정렬</b>이에요(Java 21로 실행해 확인).",
+  "code": "List<String> w = Arrays.asList(\"pear\", \"fig\", \"banana\", \"kiwi\");\nw.sort(Comparator.comparing(String::length));\nSystem.out.println(w);"
+ },
+ {
+  "n": 265,
+  "ch": 10,
+  "lv": 1,
+  "t": "mc",
+  "q": "📝 세미나 슬라이드 ‘분리’에서 설계의 세 가지 분리 기준으로 든 것은?",
+  "choices": [
+   "관심사(SRP) · 가변과 불변(OCP) · 중복 코드",
+   "상속 · 다형성 · 캡슐화(객체지향의 3요소)",
+   "생성 패턴 · 구조 패턴 · 행위 패턴(GoF 분류)",
+   "public · protected · default · private"
+  ],
+  "ans": 0,
+  "exp": "슬라이드의 세 항목이에요. 1. 관심사(SRP, 단일 책임 원칙) 2. 가변과 불변(OCP) 3. 중복 코드. 필기: ‘모든 설계에서 가장 중요한 것’, ‘잘 나누고 잘 붙이는 것이 설계다’ → 신뢰·확장·유지보수."
+ },
+ {
+  "n": 266,
+  "ch": 10,
+  "lv": 2,
+  "t": "mc",
+  "q": "📝 세미나 필기에서 ‘관심사(SRP)’ 분리에 대해 적은 것으로 알맞은 것은?",
+  "choices": [
+   "하는 일이 다르면 분리한다. 메서드 하나는 일 하나만 한다",
+   "클래스 하나에 가능한 많은 일을 모아 둬야 관리하기 쉽다",
+   "관심사는 런타임에만 정해지므로 설계할 때는 고려하지 않는다",
+   "같은 일을 하는 메서드는 반드시 다른 클래스에 나눠 둔다"
+  ],
+  "ans": 0,
+  "exp": "SRP(Single Responsibility Principle, 단일 책임 원칙)는 ‘하나의 클래스·메서드는 하나의 책임만’이에요. 필기에 ‘하는 일이 다르면 분리’, ‘메서드 1개가 1개 일 해야’, 예시로 sort 메서드가 적혀 있어요."
+ },
+ {
+  "n": 267,
+  "ch": 10,
+  "lv": 2,
+  "t": "mc",
+  "q": "📝 세미나 ‘변하는 것의 분리 – Strategy’ 그림이 말하는 것은?",
+  "choices": [
+   "불변 부분을 빼내 두고, 가변 부분만 남겨 상속으로 합친다",
+   "가변과 불변을 한 클래스에 그대로 두고 if문으로만 나눈다",
+   "가변 부분을 빼내 두고, 필요할 때 주입으로 다시 합친다",
+   "가변 부분은 지우고 불변 부분만 남겨 클래스를 단순하게 한다"
+  ],
+  "ans": 2,
+  "exp": "필기: ‘가변을 빼내고 필요할 때 주입으로 합침’, 주입 = ‘포함’ 관계. 이것이 OCP(개방-폐쇄 원칙)예요. 바뀌는 부분(전략)은 확장에 열려 있고, 바뀌지 않는 부분(Player, TreeMap 등)은 수정에 닫혀 있어요."
+ },
+ {
+  "n": 268,
+  "ch": 10,
+  "lv": 2,
+  "t": "mc",
+  "q": "Bridge와 Strategy를 비교한 설명으로 옳은 것은?",
+  "choices": [
+   "Strategy는 상속만 쓰고 주입은 쓰지 않으며, Bridge는 주입만 쓰고 상속은 쓰지 않는다",
+   "둘 다 주입(위임)으로 바뀌는 부분을 분리하고, Bridge는 기능 쪽 상속 계층까지 따로 둔다",
+   "둘 다 인스턴스를 하나만 만들도록 보장하는 생성 패턴이라 목적이 같다",
+   "Bridge는 알고리즘을 실행 중에 바꿀 수 없고, Strategy만 바꿀 수 있다"
+  ],
+  "ans": 1,
+  "exp": "Player–Strategy, Display–DisplayImpl 모두 생성자로 받은 객체에 일을 위임해요. Bridge는 여기에 더해 Display–CountDisplay처럼 <b>기능을 늘리는 상속 계층</b>을 두어 두 계층을 독립적으로 확장해요. 📝 세미나: ‘Bridge – 상속 & 주입을 동시에’."
+ },
+ {
+  "n": 269,
+  "ch": 10,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 상황에 가장 알맞은 패턴은?<br>“지도 앱의 길 찾기에서 ‘최단 거리’, ‘최소 환승’, ‘도보 우선’ 방식을 사용자가 고르면 바로 바꿔서 계산해야 한다.”",
+  "choices": [
+   "Memento",
+   "Flyweight",
+   "Strategy",
+   "Singleton"
+  ],
+  "ans": 2,
+  "exp": "같은 문제(길 찾기)를 푸는 알고리즘을 ConcreteStrategy로 두고, Context(길 찾기 화면)는 Strategy의 API만 불러요. 실행 중에도 전략을 바꿔 끼울 수 있어요."
+ },
+ {
+  "n": 270,
+  "ch": 10,
+  "lv": 3,
+  "t": "mc",
+  "q": "다음 상황에 가장 알맞은 패턴은?<br>“리모컨(기본 리모컨, 음성 리모컨…)과 기기(TV, 에어컨…)가 계속 늘어난다. 모든 조합마다 클래스를 만들면 리모컨 수 × 기기 수만큼 클래스가 필요하다.”",
+  "choices": [
+   "Prototype",
+   "Factory Method",
+   "Bridge",
+   "Observer"
+  ],
+  "ans": 2,
+  "exp": "리모컨 쪽을 기능의 클래스 계층(Abstraction), 기기 쪽을 구현의 클래스 계층(Implementor)으로 나누고 리모컨이 기기를 필드로 가지면(impl), ‘리모컨 수 + 기기 수’만큼만 클래스가 필요해요."
  }
 ];

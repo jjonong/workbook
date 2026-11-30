@@ -1,4 +1,4 @@
-// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.cheat = String.raw`
 <h1 id="gc-0">디자인 패턴 핵심 정리</h1>
@@ -201,7 +201,114 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-5">Observer</h1>
+<h1 id="gc-ch-5">Bridge</h1>
+<h2 id="gc-br1">Bridge 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>정의</td><td><strong>기능의 클래스 계층</strong>과 <strong>구현의 클래스 계층</strong>을 분리하고 다리를 놓는다</td><td>p.172</td></tr>
+<tr><td>이름 뜻</td><td>bridge = 다리</td><td></td></tr>
+<tr><td>기능의 클래스 계층</td><td>상위는 기본 기능, 하위가 새 기능(메서드)을 추가. Something → SomethingGood → SomethingBetter</td><td>계층은 너무 깊지 않게</td></tr>
+<tr><td>구현의 클래스 계층</td><td>상위는 추상 메서드로 API 규정, 하위가 구현. AbstractClass → ConcreteClass</td><td>Template Method의 역할 분담</td></tr>
+<tr><td>자신의 의도 확인</td><td>‘기능을 추가하려 하는가? 구현하려 하는가?’</td><td>📝 기능 vs 구현</td></tr>
+<tr><td>혼재의 문제</td><td>한 계층에 섞이면 복잡해지고 하위 클래스를 어디에 만들지 망설여짐 → 두 계층으로 나누고 다리를 놓음</td><td>p.174</td></tr>
+<tr><td>Display</td><td><code>private DisplayImpl impl;</code> + 생성자로 받음. open·print·close는 impl.raw…()에 위임</td><td>리스트 9-1</td></tr>
+<tr><td>impl 필드</td><td>Display의 ‘구현’ 인스턴스. <strong>두 계층의 다리</strong>(impl = implementation)</td><td>📝 IV에 저장</td></tr>
+<tr><td>open / print / close</td><td>표시의 전처리 / 표시 그 자체 / 표시의 후처리</td><td></td></tr>
+<tr><td>display</td><td><code>public final void display() { open(); print(); close(); }</code></td><td>Template Method</td></tr>
+<tr><td>CountDisplay</td><td><code>extends Display</code>, <code>super(impl)</code>, <code>multiDisplay(int times)</code> 추가</td><td>리스트 9-2</td></tr>
+<tr><td>DisplayImpl</td><td>추상 클래스: rawOpen, rawPrint, rawClose (open·print·close에 각각 대응)</td><td>리스트 9-3</td></tr>
+<tr><td>StringDisplayImpl</td><td>rawOpen·rawClose = printLine(+---+), rawPrint = <code>"|" + string + "|"</code>, width = 문자열 길이</td><td>리스트 9-4</td></tr>
+<tr><td>Main</td><td><code>Display d2 = new CountDisplay(new StringDisplayImpl("Hello, World."));</code></td><td>리스트 9-5</td></tr>
+<tr><td>d2.multiDisplay?</td><td>변수 타입이 Display라 못 부름. d3(CountDisplay형)만 가능</td><td></td></tr>
+<tr><td>Abstraction 역</td><td>기능 계층 최상위. Implementor 메서드로 기본 기능만 기술, Implementor를 가짐 → <code>Display</code></td><td>p.180</td></tr>
+<tr><td>RefinedAbstraction 역</td><td>Abstraction에 기능 추가 → <code>CountDisplay</code></td><td></td></tr>
+<tr><td>Implementor 역</td><td>구현 계층 최상위. Abstraction의 API를 구현할 메서드 규정 → <code>DisplayImpl</code></td><td></td></tr>
+<tr><td>ConcreteImplementor 역</td><td>Implementor의 API를 구체적으로 구현 → <code>StringDisplayImpl</code></td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-br2">Bridge 설계 힌트</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>분리하면 확장이 편하다</td><td>기능 추가 시 구현 계층은 수정 불필요, 새 기능은 <strong>모든 구현</strong>에서 이용 가능</td><td>p.181 ★</td></tr>
+<tr><td>실행 환경 대응</td><td>환경 공통 API = Implementor, A·B·C 버전 = ConcreteImplementor 3개</td><td></td></tr>
+<tr><td>조합 수</td><td>기능 m × 구현 n → 상속만이면 m×n개, Bridge면 m+n개</td><td>💡</td></tr>
+<tr><td>상속</td><td><code>class SomethingGood extends Something</code> — 소스를 다시 쓰지 않는 한 못 바꿈 → <strong>강한 결합</strong></td><td></td></tr>
+<tr><td>위임</td><td>‘일을 하라’고 했더니 모두 impl에 떠넘김. 인스턴스를 넘기는 시점에 연결 → <strong>약한 결합</strong></td><td>p.182</td></tr>
+<tr><td>구현 전환</td><td>다른 ConcreteImplementor를 넘기면 끝. 고칠 곳은 Main뿐(의존성 주입)</td><td></td></tr>
+<tr><td>📝 세미나</td><td>Bridge = 상속(기능 쪽, Template Method) &amp; 주입(구현 쪽, Strategy)을 동시에</td><td>코드는 별로 중요치 X</td></tr>
+<tr><td>문제 9-1</td><td>랜덤 횟수 표시 = 기능 → CountDisplay 확장, <code>randomDisplay(int times)</code></td><td></td></tr>
+<tr><td>문제 9-2</td><td>텍스트 파일 표시 = 구현 → DisplayImpl 확장, FileDisplayImpl</td><td></td></tr>
+<tr><td>문제 9-3</td><td>문자 표시(CharDisplayImpl) = 구현 + 점점 늘리기(IncreaseDisplay) = 기능 → 둘로 나눔</td><td>그림 9-4·9-5</td></tr>
+<tr><td>관련 패턴</td><td>Template Method(구현 계층 이용) · Abstract Factory(ConcreteImplementor 구축) · Adapter(API 다른 클래스 결합)</td><td>p.182</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-6">Strategy</h1>
+<h2 id="gc-st1">Strategy 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>정의</td><td>구현한 <strong>알고리즘(전략)을 보조리 교환</strong>해 같은 문제를 다른 방법으로 해결</td><td>p.186</td></tr>
+<tr><td>이름 뜻</td><td>strategy = 전략(작전, 방안, 방법) ≈ 알고리즘</td><td></td></tr>
+<tr><td>📝 세미나</td><td>가변을 빼내고(분리) 필요할 때 <strong>주입</strong>으로 합침. 주입 = ‘포함’ 관계</td><td>변하는 것의 분리 #2</td></tr>
+<tr><td>두 전략</td><td>WinningStrategy(이기면 같은 손) · ProbStrategy(직전 손에서 확률 계산)</td><td></td></tr>
+<tr><td>Hand</td><td>enum: ROCK("바위",0), SCISSORS("가위",1), PAPER("보",2), 필드 name·handvalue</td><td>리스트 10-1</td></tr>
+<tr><td>getHand</td><td><code>return hands[handvalue];</code> → Singleton의 일종 + static Factory Method</td><td>📝 어떻게 쓰였을까?</td></tr>
+<tr><td>fight</td><td>같으면 0, <code>(this.handvalue + 1) % 3 == h.handvalue</code>면 1(this 승), 아니면 -1</td><td></td></tr>
+<tr><td>강약 규칙</td><td>바위(0)→가위(1)→보(2)→바위: ‘다음 값’을 이긴다</td><td></td></tr>
+<tr><td>isStrongerThan / isWeakerThan</td><td>fight(h) == 1 / fight(h) == -1</td><td></td></tr>
+<tr><td>Hand는 등장인물?</td><td>Player·전략들이 쓰지만 Strategy 패턴의 등장인물은 <strong>아님</strong></td><td>📝 일반 클래스도 가능</td></tr>
+<tr><td>Strategy 인터페이스</td><td><code>Hand nextHand();</code> 다음 손 · <code>void study(boolean win);</code> 승패 학습</td><td>리스트 10-2</td></tr>
+<tr><td>WinningStrategy</td><td><code>if (!won) prevHand = Hand.getHand(random.nextInt(3)); return prevHand;</code> study: <code>won = win;</code></td><td>어리석은 전략</td></tr>
+<tr><td>ProbStrategy history</td><td><code>history[직전 손][이번 손]</code>, 처음엔 모두 1. 값이 클수록 과거 승률 높음</td><td>리스트 10-4</td></tr>
+<tr><td>ProbStrategy nextHand</td><td>getSum만큼 난수 → 3:5:7이면 0~2 바위, 3~7 가위, 8~14 보</td><td></td></tr>
+<tr><td>ProbStrategy study</td><td>이기면 이번 손 칸++, 지면 나머지 두 손 칸++</td><td>상대에 패턴이 있다는 전제</td></tr>
+<tr><td>Player</td><td>이름과 전략으로 생성. nextHand → <code>strategy.nextHand()</code>(위임)</td><td>리스트 10-5</td></tr>
+<tr><td>win / lose / even</td><td>study(true)+wincount / study(false)+losecount / gamecount만</td><td></td></tr>
+<tr><td>Main</td><td>KIM=WinningStrategy(seed1), LEE=ProbStrategy(seed2), 10,000회 대전</td><td>리스트 10-6</td></tr>
+<tr><td>314 15 결과</td><td>KIM 3167승 3490패, LEE 3490승 3167패(같은 시드면 항상 같은 결과)</td><td>Java로 재현 확인</td></tr>
+<tr><td>Winner 출력 시점</td><td>출력한 뒤 win()을 부르므로 이번 판 반영 전 기록이 찍힘</td><td></td></tr>
+<tr><td>Strategy 역</td><td>전략을 이용하기 위한 API 결정 → <code>Strategy</code></td><td>p.197</td></tr>
+<tr><td>ConcreteStrategy 역</td><td>Strategy API를 실제로 구현(작전·방안·방법·알고리즘) → <code>WinningStrategy</code>, <code>ProbStrategy</code></td><td></td></tr>
+<tr><td>Context 역</td><td>ConcreteStrategy 인스턴스를 가지고 필요에 따라 이용(호출은 Strategy API) → <code>Player</code></td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-st2">Strategy 설계 힌트</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>일부러 분리하는 이유</td><td>알고리즘 개량 시 API를 지키고 ConcreteStrategy만 수정. 위임(약한 결합)이라 전환 쉬움</td><td>p.198</td></tr>
+<tr><td>게임 사고 루틴</td><td>사용자 선택에 맞게 난이도(사고 루틴 레벨)를 손쉽게 전환</td><td></td></tr>
+<tr><td>실행 중 교체</td><td>SlowButLessMemoryStrategy ↔ FastButMoreMemoryStrategy</td><td></td></tr>
+<tr><td>검산</td><td>빠르지만 버그가 있을지 모르는 알고리즘을 느리지만 확실한 알고리즘으로 검산</td><td></td></tr>
+<tr><td>java.util.Random</td><td>선형합동법. 스레드 세이프. 보안 용도 ✗</td><td>p.199</td></tr>
+<tr><td>ThreadLocalRandom</td><td>멀티스레드에서 고성능. 보안 용도 ✗</td><td></td></tr>
+<tr><td>SecureRandom</td><td>암호학적으로 강함. 보안 용도 ○, 스레드 세이프</td><td></td></tr>
+<tr><td>Comparator</td><td>비교 기준 = 정렬 전략. TreeMap·TreeSet·List.sort에 주입</td><td>📝 세미나</td></tr>
+<tr><td>IV에 저장</td><td>‘IV에 넣음 = 계속 쓰겠다는 의미’, ‘IV = 일관성’ → <code>private final Comparator comparator;</code></td><td>📝</td></tr>
+<tr><td>TreeSet + reverseOrder</td><td>7,4,9,1,5 → <code>[9, 7, 5, 4, 1]</code>(기본은 [1, 4, 5, 7, 9])</td><td></td></tr>
+<tr><td>문제 10-1</td><td>RandomStrategy: nextHand = <code>Hand.getHand(random.nextInt(3))</code>, study는 빈 메서드</td><td></td></tr>
+<tr><td>문제 10-2</td><td><code>this == h</code>로 충분: enum 상수는 손마다 인스턴스 하나</td><td></td></tr>
+<tr><td>문제 10-3</td><td>필드는 기본값(boolean=false)으로 초기화. 지역 변수는 초기화 안 하면 컴파일 에러</td><td></td></tr>
+<tr><td>문제 10-4</td><td><code>list.sort((a, b) -&gt; a.compareTo(b))</code> / <code>(a, b) -&gt; b.compareTo(a)</code></td><td>그림 10-4</td></tr>
+<tr><td>관련 패턴</td><td>Flyweight(ConcreteStrategy 공유) · Abstract Factory(공장·부품·제품 전환) · State(상태마다 반드시 전환)</td><td>p.199</td></tr>
+<tr><td>Strategy vs State</td><td>Strategy: 필요 없으면 안 바꿔도 됨 / State: 상태가 변할 때마다 위임 대상이 반드시 바뀜</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-7">Observer</h1>
 <h2 id="gc-o1">Observer 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -252,7 +359,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-6">Memento</h1>
+<h1 id="gc-ch-8">Memento</h1>
 <h2 id="gc-m1">Memento 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -306,7 +413,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-7">Flyweight</h1>
+<h1 id="gc-ch-9">Flyweight</h1>
 <h2 id="gc-5">Flyweight 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -353,7 +460,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-8">패턴 비교</h1>
+<h1 id="gc-ch-10">패턴 비교</h1>
 <h2 id="gc-7">한 줄 비교</h2>
 <div class="tw"><table>
 <thead>
@@ -399,6 +506,22 @@ WGF.cheat = String.raw`
 <tr><td>결과 얻기</td><td><code>create()</code>의 반환값(Product)</td><td>ConcreteBuilder의 getResult(getTextResult, getHTMLResult)</td></tr>
 <tr><td>모르는 것</td><td>framework는 idcard 패키지를 모름</td><td>Director는 Builder의 하위 클래스를 모름</td></tr>
 <tr><td>비유</td><td>붕어빵 틀</td><td>건축 감독과 시공사</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-10">Bridge · Strategy 비교</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>Bridge</th><th>Strategy</th></tr>
+</thead>
+<tbody>
+<tr><td>핵심 동작</td><td>기능 계층과 구현 계층을 나누고 impl 필드로 다리를 놓음</td><td>알고리즘을 분리하고 strategy 필드로 갈아 끼움</td></tr>
+<tr><td>핵심 코드</td><td><code>impl.rawOpen()</code> · <code>impl.rawPrint()</code> · <code>impl.rawClose()</code></td><td><code>strategy.nextHand()</code> · <code>strategy.study(win)</code></td></tr>
+<tr><td>연결 방식</td><td>상속(기능 쪽) + 주입(구현 쪽)</td><td>주입(위임)</td></tr>
+<tr><td>등장인물</td><td>Abstraction · RefinedAbstraction · Implementor · ConcreteImplementor</td><td>Strategy · ConcreteStrategy · Context</td></tr>
+<tr><td>확장하는 곳</td><td>기능 계층·구현 계층 양쪽 독립적으로</td><td>ConcreteStrategy만 추가</td></tr>
+<tr><td>GoF 분류</td><td>구조 패턴</td><td>행위 패턴</td></tr>
+<tr><td>비유</td><td>리모컨과 TV</td><td>머리에 꽂는 플러그</td></tr>
 </tbody>
 </table></div>
 `;
