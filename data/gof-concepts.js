@@ -1,8 +1,8 @@
-// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.concepts = String.raw`
-<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Observer · Memento · Flyweight</h1>
-<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
+<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Bridge · Strategy · Observer · Memento · Flyweight</h1>
+<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 9 Bridge</strong>, <strong>Part 10 Strategy</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
 <blockquote>
 <p>📌 <strong>표시 안내</strong></p>
 <ul>
@@ -60,6 +60,21 @@ WGF.concepts = String.raw`
 </tbody>
 </table></div>
 <p>💡 한 줄 비유: Factory Method는 <strong>붕어빵 틀</strong>(굽는 방법은 틀이 정하고, 무엇을 넣을지는 가게마다), Builder는 <strong>건축 감독과 시공사</strong>(감독이 순서를 지휘하고, 시공사마다 다른 자재로 짓기)예요.</p>
+<p>Bridge·Strategy는 <strong>“바뀌는 부분을 어떻게 떼어 내고 다시 붙일까”</strong>를 다뤄요. 둘 다 <strong>위임(주입)</strong>으로 약하게 결합해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th></th><th>Bridge (Part 9)</th><th>Strategy (Part 10)</th></tr>
+</thead>
+<tbody>
+<tr><td>부제</td><td>기능 계층과 구현 계층을 나눈다</td><td>알고리즘을 모두 바꾼다</td></tr>
+<tr><td>핵심 동작</td><td>Display(기능)가 <code>impl</code> 필드로 DisplayImpl(구현)을 가지고 open·print·close를 <code>impl.raw…()</code>에 위임</td><td>Player(Context)가 <code>strategy</code> 필드로 Strategy를 가지고 <code>nextHand</code>·<code>study</code>를 위임</td></tr>
+<tr><td>핵심 아이디어</td><td>두 계층을 분리하면 <strong>각각 독립적으로 확장</strong>, 새 기능은 모든 구현에서 사용</td><td>알고리즘을 의도적으로 분리 → 개량·비교·<strong>실행 중 교체</strong>가 쉬움</td></tr>
+<tr><td>등장인물</td><td>Abstraction · RefinedAbstraction · Implementor · ConcreteImplementor</td><td>Strategy · ConcreteStrategy · Context</td></tr>
+<tr><td>교안 예제</td><td>Display, CountDisplay, DisplayImpl, StringDisplayImpl, Main</td><td>Hand, Strategy, WinningStrategy, ProbStrategy, Player, Main</td></tr>
+<tr><td>GoF 분류</td><td>구조 패턴</td><td>행위 패턴</td></tr>
+</tbody>
+</table></div>
+<p>💡 한 줄 비유: Bridge는 <strong>리모컨과 TV</strong>(리모컨 기능을 늘려도, TV 제조사를 바꿔도 서로 영향 없음), Strategy는 <strong>머리에 꽂는 플러그</strong>(같은 머리에 다른 전략을 갈아 끼움)예요. 📝 세미나: Bridge = 상속(Template Method) + 주입(Strategy).</p>
 <hr />
 
 <h1 id="g-ch-1">Part 4. Factory Method: 하위 클래스에서 인스턴스를 만든다</h1>
@@ -1061,7 +1076,663 @@ HTML파일 Greeting.html이 작성되었습니다.</code></pre>
 <blockquote><p>⭐ 정리: 구조를 가진 인스턴스를 구축해 가는 Builder 패턴을 배웠어요. 구축 과정에 관한 자세한 내용은 Director 역에 의해 감추어져요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-5">Part 17. Observer: 상태 변화를 알려 준다</h1>
+<h1 id="g-ch-5">Part 9. Bridge: 기능 계층과 구현 계층을 나눈다</h1>
+<h2 id="g-br1">9.1 Bridge 패턴이란 ⭐ <small>p.172</small></h2>
+<p>bridge는 <strong>‘다리’</strong>라는 뜻이에요. 현실의 다리가 강 양쪽을 연결하듯, Bridge 패턴도 두 장소를 연결해요. 그 두 장소는 <strong>‘기능의 클래스 계층’</strong>과 <strong>‘구현의 클래스 계층’</strong>이에요. 강 양쪽 땅을 이해하지 않으면 다리의 의의도 이해할 수 없으니, 두 계층부터 볼게요.</p>
+
+<h3>새로운 ‘기능’을 추가하고 싶을 때 → 기능의 클래스 계층</h3>
+<pre><code>Something
+ └ SomethingGood
+    └ SomethingBetter</code></pre>
+<p>어떤 클래스 Something에 새 기능(메서드)을 추가하고 싶으면 하위 클래스 SomethingGood을 만들어요. SomethingGood에 기능을 더 추가하고 싶으면 SomethingBetter를 만들어 계층이 한층 더 깊어져요.</p>
+<ul>
+<li>상위 클래스는 <strong>기본적인 기능</strong>을 가지고 있다.</li>
+<li>하위 클래스에서 <strong>새로운 기능을 추가</strong>한다.</li>
+</ul>
+<p>⚠️ 일반적으로 클래스 계층을 너무 깊게 하지 않는 편이 좋아요.</p>
+
+<h3>새로운 ‘구현’을 추가하고 싶을 때 → 구현의 클래스 계층</h3>
+<pre><code>AbstractClass
+ ├ ConcreteClass
+ └ AnotherConcreteClass</code></pre>
+<p>Template Method 패턴(Part 3)에서 배운 역할 분담이에요. 상위 클래스는 일련의 메서드를 추상 메서드로 선언해 인터페이스(API)를 규정하고, 하위 클래스는 그 추상 메서드를 실제로 구현해요. 이런 역할 분담 덕분에 <strong>부품으로서의 가치(교체 가능성)</strong>가 높은 클래스를 만들 수 있어요. 여기서 계층은 기능을 추가하려는 게 아니에요.</p>
+<ul>
+<li>상위 클래스는 추상 메서드로 인터페이스(API)를 <strong>규정</strong>한다.</li>
+<li>하위 클래스는 구상 메서드로 그 인터페이스(API)를 <strong>구현</strong>한다.</li>
+</ul>
+
+<h3>클래스 계층의 혼재와 분리 ⭐</h3>
+<p>하위 클래스를 만들 때는 자신의 의도를 확인해야 해요. <strong>‘나는 기능을 추가하려고 하는가? 아니면 구현하려고 하는가?’</strong> 📝 필기: ‘어떻게 구분하나? 기능 vs 구현’</p>
+<p>클래스 계층이 하나라면 기능 계층과 구현 계층이 하나의 계층 구조 안에 혼재하게 되고, 하위 클래스를 어디에 만들면 좋을지 망설여져요. 그래서 두 계층을 <strong>두 개의 독립된 클래스 계층으로 나눠요</strong>. 단순히 나누기만 하면 흩어지므로, 그 사이에 <strong>다리</strong>를 놓아요. 이 다리를 놓아 주는 패턴이 Bridge예요.</p>
+
+<h2 id="g-br2">9.2 예제 프로그램: ‘무언가를 표시하기’ <small>p.174~179</small></h2>
+<div class="tw"><table>
+<thead>
+<tr><th>다리의 어느 쪽?</th><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td>기능의 클래스 계층</td><td><code>Display</code></td><td>‘표시한다’ 클래스</td></tr>
+<tr><td>기능의 클래스 계층</td><td><code>CountDisplay</code></td><td>‘지정 횟수만큼 표시한다’ 기능을 추가한 클래스</td></tr>
+<tr><td>구현의 클래스 계층</td><td><code>DisplayImpl</code></td><td>‘표시한다’ 클래스</td></tr>
+<tr><td>구현의 클래스 계층</td><td><code>StringDisplayImpl</code></td><td>‘문자열을 사용해서 표시한다’ 클래스</td></tr>
+<tr><td></td><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>┌───────────┐  ◇────▶  ┌─────────────┐
+│  Display  │          │ DisplayImpl │ (추상)
+│ impl      │          │ rawOpen     │
+│ open      │          │ rawPrint    │
+│ print     │          │ rawClose    │
+│ close     │          └──────△──────┘
+│ display   │                 │
+└─────△─────┘                 │
+      │                ┌──────┴────────────┐
+┌─────┴────────┐       │ StringDisplayImpl │
+│ CountDisplay │       │ rawOpen rawPrint  │
+│ multiDisplay │       │ rawClose          │
+└──────────────┘       └───────────────────┘
+  기능의 클래스 계층         구현의 클래스 계층</code></pre>
+<h3>기능의 클래스 계층: Display 클래스 (리스트 9-1)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Display {
+    <span class="hl-kw">private</span> DisplayImpl impl;
+
+    <span class="hl-kw">public</span> Display(DisplayImpl impl) {
+        <span class="hl-kw">this</span>.impl = impl;
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> open() {
+        impl.rawOpen();
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> print() {
+        impl.rawPrint();
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> close() {
+        impl.rawClose();
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">final</span> <span class="hl-kw">void</span> display() {
+        open();
+        print();
+        close();
+    }
+}</code></pre>
+<ul>
+<li>Display는 추상적인 <strong>‘무엇인가를 표시하는 것’</strong>이에요. 기능의 클래스 계층 최상위 클래스예요.</li>
+<li>⭐ <code>impl</code> 필드는 Display의 <strong>‘구현’</strong>을 나타내는 인스턴스예요(impl = implementation의 줄임말). 생성자에서 구현 클래스의 인스턴스를 전달받아 impl 필드에 저장하고 이후 처리에 써요. <strong>이 필드가 두 클래스 계층의 ‘다리’</strong>가 돼요. 📝</li>
+<li><code>open</code>, <code>print</code>, <code>close</code>는 Display가 제공하는 인터페이스(API)로, 표시를 실행하는 절차예요. open은 <strong>표시의 전처리</strong>, print는 <strong>표시 그 자체</strong>, close는 <strong>표시의 후처리</strong>예요.</li>
+<li>이 메서드를 실현하려고 impl 필드의 구현 메서드를 이용해요. 여기서 Display의 API가 DisplayImpl의 API로 <strong>변환</strong>돼요.</li>
+<li><code>display</code>는 open, print, close라는 Display의 API를 이용해 ‘표시한다’는 처리를 실현해요. final이라 하위 클래스에서 오버라이드할 수 없어요(Java로 확인).</li>
+</ul>
+
+<h3>기능의 클래스 계층: CountDisplay 클래스 (리스트 9-2)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> CountDisplay <span class="hl-kw">extends</span> Display {
+    <span class="hl-kw">public</span> CountDisplay(DisplayImpl impl) {
+        <span class="hl-kw">super</span>(impl);
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> multiDisplay(<span class="hl-kw">int</span> times) {
+        open();
+        <span class="hl-kw">for</span> (<span class="hl-kw">int</span> i = <span class="hl-num">0</span>; i &lt; times; i++) {
+            print();
+        }
+        close();
+    }
+}</code></pre>
+<p>Display에 기능을 추가한 것이 CountDisplay예요. Display에는 ‘표시하는’ 기능밖에 없었는데 CountDisplay에서는 <strong>‘지정 횟수만큼 표시하는’</strong> 기능(<code>multiDisplay</code>)을 추가했어요. 상속받은 open, print, close만 써서 만들었어요. 여기까지가 ‘기능의 클래스 계층’이에요.</p>
+
+<h3>구현의 클래스 계층: DisplayImpl 클래스 (리스트 9-3)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> DisplayImpl {
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> rawOpen();
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> rawPrint();
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> rawClose();
+}</code></pre>
+<p>구현의 클래스 계층 최상위에 있는 추상 클래스예요. rawOpen, rawPrint, rawClose는 Display의 open, print, close에 <strong>각각 대응</strong>하며 전처리, 표시, 후처리를 실행해요.</p>
+
+<h3>구현의 클래스 계층: StringDisplayImpl 클래스 (리스트 9-4)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> StringDisplayImpl <span class="hl-kw">extends</span> DisplayImpl {
+    <span class="hl-kw">private</span> String string;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> width;
+
+    <span class="hl-kw">public</span> StringDisplayImpl(String string) {
+        <span class="hl-kw">this</span>.string = string;
+        <span class="hl-kw">this</span>.width = string.length();
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> rawOpen() {
+        printLine();
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> rawPrint() {
+        System.out.println(<span class="hl-str">"|"</span> + string + <span class="hl-str">"|"</span>);
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> rawClose() {
+        printLine();
+    }
+
+    <span class="hl-kw">private</span> <span class="hl-kw">void</span> printLine() {
+        System.out.print(<span class="hl-str">"+"</span>);
+        <span class="hl-kw">for</span> (<span class="hl-kw">int</span> i = <span class="hl-num">0</span>; i &lt; width; i++) {
+            System.out.print(<span class="hl-str">"-"</span>);
+        }
+        System.out.println(<span class="hl-str">"+"</span>);
+    }
+}</code></pre>
+<p>드디어 진정한 ‘구현’이에요. 문자열을 표시하는 클래스인데, 그냥 표시하는 게 아니라 DisplayImpl의 하위 클래스로서 rawOpen, rawPrint, rawClose를 사용해 표시해요. 테두리 폭은 문자열 길이(width)에 맞춰요(교안 각주: 한 문자가 화면에서 한 열을 차지한다고 가정).</p>
+
+<h3>Main 클래스 (리스트 9-5)와 실행 결과</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Main {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        Display d1 = <span class="hl-kw">new</span> Display(<span class="hl-kw">new</span> StringDisplayImpl(<span class="hl-str">"Hello, Korea."</span>));
+        Display d2 = <span class="hl-kw">new</span> CountDisplay(<span class="hl-kw">new</span> StringDisplayImpl(<span class="hl-str">"Hello, World."</span>));
+        CountDisplay d3 = <span class="hl-kw">new</span> CountDisplay(<span class="hl-kw">new</span> StringDisplayImpl(<span class="hl-str">"Hello, Universe."</span>));
+        d1.display();
+        d2.display();
+        d3.display();
+        d3.multiDisplay(<span class="hl-num">5</span>);
+    }
+}</code></pre><pre><code>+-------------+          ← d1.display()가 표시
+|Hello, Korea.|
++-------------+
++-------------+          ← d2.display()가 표시
+|Hello, World.|
++-------------+
++----------------+       ← d3.display()가 표시
+|Hello, Universe.|
++----------------+
++----------------+       ← d3.multiDisplay(5)가 표시
+|Hello, Universe.|
+|Hello, Universe.|
+|Hello, Universe.|
+|Hello, Universe.|
+|Hello, Universe.|
++----------------+</code></pre>
+<p>d1에는 Display, d2와 d3에는 CountDisplay 인스턴스를 넣었고, 모두 StringDisplayImpl 인스턴스가 구현을 맡았어요. d1, d2, d3 모두 Display의 인스턴스이므로 display를 호출할 수 있어요. d3은 CountDisplay형 변수라 multiDisplay도 호출할 수 있어요. 💡 d2도 실제로는 CountDisplay지만 변수 타입이 Display라 multiDisplay는 부를 수 없어요. (Java로 실행해 그림 9-2와 같은 결과를 확인했어요.)</p>
+
+<h2 id="g-br3">9.3 Bridge 패턴의 등장인물 ⭐ <small>p.180</small></h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>교안 예제</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Abstraction</strong>(추상화)</td><td>‘기능의 클래스 계층’의 최상위 클래스. Implementor의 메서드를 사용해 <strong>기본 기능만</strong> 기술. 이 인스턴스는 Implementor 역을 가짐</td><td><code>Display</code></td></tr>
+<tr><td><strong>RefinedAbstraction</strong>(개선된 추상화)</td><td>Abstraction에 기능을 추가</td><td><code>CountDisplay</code></td></tr>
+<tr><td><strong>Implementor</strong>(구현자)</td><td>‘구현의 클래스 계층’의 최상위 클래스. Abstraction의 API를 구현하기 위한 메서드를 규정</td><td><code>DisplayImpl</code></td></tr>
+<tr><td><strong>ConcreteImplementor</strong>(구체적인 구현자)</td><td>구체적으로 Implementor의 API를 구현</td><td><code>StringDisplayImpl</code></td></tr>
+</tbody>
+</table></div>
+<pre><code>┌────────────────┐ ◇────▶ ┌──────────────────┐
+│  Abstraction   │        │   Implementor    │
+│ impl           │        │ implMethodX      │
+│ method1~3      │        │ implMethodY      │
+└───────△────────┘        └────────△─────────┘
+        │                          │
+┌───────┴────────────┐   ┌─────────┴──────────┐
+│ RefinedAbstraction │   │ ConcreteImplementor│
+│ refinedMethodA·B   │   │ implMethodX·Y      │
+└────────────────────┘   └────────────────────┘
+ 기능의 클래스 계층           구현의 클래스 계층
+         (두 계층을 impl 필드가 중개)</code></pre>
+
+<h2 id="g-br4">9.4 독자의 사고를 넓혀 주는 힌트 <small>p.181~182</small></h2>
+<h3>분리해 두면 확장이 편해진다 ⭐</h3>
+<p>Bridge 패턴의 특징은 ‘기능의 클래스 계층’과 ‘구현의 클래스 계층’을 <strong>분리</strong>하는 거예요. 두 계층을 분리해 두면 <strong>각각을 독립적으로 확장</strong>할 수 있어요.</p>
+<p>기능을 추가하고 싶으면 기능의 클래스 계층에 클래스를 추가해요. 이때 구현의 클래스 계층은 전혀 수정할 필요가 없어요. 게다가 <strong>새로 추가한 기능은 ‘모든 구현’에서 이용할 수 있어요</strong>. ★</p>
+<p>예를 들어 실행 환경(OS 등)에 의존하는 부분이 있어 A·B·C 버전으로 나뉜다면, 실행 환경에 공통된 API를 Implementor로 정하고 A·B·C 버전 세 개의 ConcreteImplementor를 만들어요. 그러면 기능의 클래스 계층 쪽에서 아무리 기능을 추가해도 세 가지 실행 환경에 동시에 대응할 수 있어요.</p>
+<p>💡 조합으로 생각해 보세요. 기능 m개 × 구현 n개를 상속만으로 만들면 m × n개의 클래스가 필요하지만, Bridge로 나누면 m + n개면 돼요.</p>
+
+<h3>상속은 강한 결합이고 위임은 약한 결합이다 ⭐</h3>
+<p>‘상속’은 클래스를 확장하는 편리한 방법이지만, 클래스 간의 연결을 강하게 고정해요.</p>
+<pre><code><span class="hl-kw">class</span> SomethingGood <span class="hl-kw">extends</span> Something {
+    ...
+}</code></pre>
+<p>이 관계는 <strong>소스 코드를 다시 쓰지 않는 한 바꿀 수 없어요</strong>. 매우 강하게 결합된다는 뜻이에요. 필요에 따라 클래스 간 관계를 척척 전환하고 싶을 때 상속을 쓰는 건 부적절해요. 전환할 때마다 소스를 바꿀 수는 없으니까요. 이럴 때는 상속이 아니라 <strong>‘위임’</strong>을 사용해요.</p>
+<p>예제의 Display 클래스 impl 필드에는 구현의 인스턴스가 저장되어 다음과 같이 <strong>‘일을 떠넘기고’</strong> 있어요.</p>
+<ul>
+<li>open을 실행할 때에는 <code>impl.rawOpen()</code>을 호출한다.</li>
+<li>print를 실행할 때에는 <code>impl.rawPrint()</code>를 호출한다.</li>
+<li>close를 실행할 때에는 <code>impl.rawClose()</code>를 호출한다.</li>
+</ul>
+<p>‘일을 하라’고 했더니 ‘모두 impl에 떠넘기고’ 있어요. 이것이 <strong>위임</strong>이에요. 📝</p>
+<p>상속은 견고한 연결이지만, 위임은 느슨한 연결이에요. Display의 인스턴스를 만드는 단계에서 인수로 넘어온 것과 연결되기 때문이에요. 예제에서는 Main(리스트 9-5)에서 Display 및 CountDisplay의 인스턴스를 만들고 그때 StringDisplayImpl의 인스턴스를 인수로 넘겼어요. 이는 <strong>의존성 주입</strong>(p.140)의 한 예예요.</p>
+<p>StringDisplayImpl 이외의 ConcreteImplementor가 있어서 그 인스턴스를 넘겨 주면 구현이 확실하게 전환돼요. 전환할 때 수정한 것은 <strong>Main 클래스뿐</strong>이고, Display나 DisplayImpl 등의 소스 코드는 전혀 건드릴 필요가 없어요.</p>
+<blockquote><p>⭐ 상속은 강한 결합이며, 위임은 약한 결합이에요. 복수의 클래스를 설계할 때는 이런 클래스 간의 결합 관계를 이해해 둘 필요가 있어요. (상속과 위임의 관계는 Adapter 패턴(p.68)에서도 등장했어요.)</p></blockquote>
+
+<h3>📝 세미나: Bridge – 상속 &amp; 주입을 동시에</h3>
+<p>세미나 슬라이드는 Bridge를 <strong>상속</strong>과 <strong>주입(포함)</strong>을 동시에 쓰는 패턴으로 정리해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>부분</th><th>연결 방식</th><th>필기</th></tr>
+</thead>
+<tbody>
+<tr><td>Display ← CountDisplay</td><td><strong>상속</strong>(<code>extends Display</code>, <code>super(impl)</code>)</td><td>Display의 open·print·close·display = <strong>Template Method</strong></td></tr>
+<tr><td>Display ◇→ DisplayImpl</td><td><strong>주입(포함)</strong>(생성자로 받아 <code>impl</code> 필드에)</td><td>DisplayImpl 쪽 = <strong>Strategy</strong>, ‘IV에 저장’, ‘밖에서 안으로’</td></tr>
+</tbody>
+</table></div>
+
+<p>필기 ‘코드는 별로 중요치 X’처럼, 코드 한 줄 한 줄보다 <strong>무엇을 상속으로 늘리고 무엇을 주입으로 받는지</strong>라는 구조를 보는 게 핵심이에요. 즉 Bridge ≈ Template Method(기능 쪽) + Strategy(구현 쪽)예요.</p>
+
+<h2 id="g-br5">9.5 연습 문제 정리 <small>p.184</small></h2>
+<ul>
+<li><strong>문제 9-1</strong> ‘랜덤 횟수만큼 표시하는 처리’ → ‘어떻게 표시하나’는 <strong>기능</strong>이라 기능 계층에 추가. CountDisplay를 확장한 <code>RandomCountDisplay</code>에 <code>randomDisplay(int times)</code>를 만들고 <code>multiDisplay(random.nextInt(times))</code>.</li>
+<li><strong>문제 9-2</strong> ‘텍스트 파일 내용을 표시하는 처리’ → ‘무엇을 출력하나’는 <strong>구현</strong>이라 구현 계층에 추가. DisplayImpl을 확장한 <code>FileDisplayImpl</code>에서 rawPrint가 파일을 읽어 출력. Display·CountDisplay는 그대로 써요.</li>
+<li><strong>문제 9-3</strong> 그림 9-4(<code>&lt;&gt;</code>, <code>&lt;*&gt;</code>, …)·9-5(<code>|-</code>, <code>|##-</code>, …) 모양 → ‘문자를 사용한 표시’는 구현 계층(<code>CharDisplayImpl(head, body, foot)</code>), ‘점점 늘려 가며 표시’는 기능 계층(<code>IncreaseDisplay(impl, step)</code>의 <code>increaseDisplay(level)</code>)으로 <strong>둘로 나눠</strong> 각 계층에 하나씩 넣어요. Java로 실행해 그림과 같은 모양이 나오는 것을 확인했어요.</li>
+</ul>
+
+<h2 id="g-br6">9.6 관련 패턴과 학습 정리 <small>p.182~183</small></h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Template Method (part 3)</td><td>Template Method 패턴에서는 <strong>구현의 클래스 계층</strong>을 이용해요. 상위 클래스에서는 추상 메서드를 사용해 프로그래밍하고 하위 클래스에서는 그 추상 메서드를 구현해요</td></tr>
+<tr><td>Abstract Factory (part 8)</td><td>Bridge에 등장하는 ConcreteImplementor 역을 환경에 맞게 적절히 구축하려고 Abstract Factory를 이용하는 경우가 있어요</td></tr>
+<tr><td>Adapter (part 2)</td><td>Bridge는 기능 계층과 구현 계층을 확실히 <strong>분리한 다음 결합</strong>하는 패턴이에요. Adapter는 기능은 비슷하지만 <strong>인터페이스(API)가 다른</strong> 클래스끼리 결합하는 패턴이에요</td></tr>
+</tbody>
+</table></div>
+
+<blockquote><p>⭐ 정리: 두 종류의 클래스 계층에 다리를 놓는 Bridge 패턴을 배웠어요. 두 종류의 클래스 계층을 분리함으로써 클래스의 확장을 쉽게 예측할 수 있어요. 또한 클래스를 느슨하게 연결하는 위임에 대해서도 배웠어요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-6">Part 10. Strategy: 알고리즘을 모두 바꾼다</h1>
+<h2 id="g-st1">10.1 Strategy 패턴이란 ⭐ <small>p.186</small></h2>
+<p>strategy란 <strong>‘전략’</strong>이라는 뜻이에요. 적을 해치우는 작전, 군대를 움직이는 방안, 문제를 풀어나가는 방법 등의 의미가 있어요. 프로그래밍에서는 <strong>‘알고리즘’</strong>이라고 생각해도 좋아요.</p>
+<p>모든 프로그램은 문제를 해결하고자 만들어지며, 문제를 풀기 위한 특정 알고리즘으로 구현돼요. Strategy 패턴에서는 <strong>구현한 알고리즘을 보조리 교환</strong>할 수 있어요. 스위치를 전환하듯 알고리즘(전략, 작전, 방안)을 바꿔서, 같은 문제를 다른 방법으로 해결하기 쉽게 만들어 주는 패턴이에요.</p>
+<p>💡 표지 그림처럼, 머리(Context)에 꽂는 <strong>플러그(전략)</strong>를 갈아 끼우면 같은 머리로 다른 방식으로 생각할 수 있어요.</p>
+
+<h3>📝 세미나: 변하는 것의 분리 #2 – Strategy</h3>
+<p>세미나 슬라이드는 Strategy를 이렇게 그려요. 하나의 클래스 안에 <strong>가변</strong>(바뀌는 부분)과 <strong>불변</strong>(바뀌지 않는 부분)이 섞여 있을 때, 가변 부분을 <strong>분리</strong>해서 밖으로 빼내요. 그리고 필요할 때 <strong>주입</strong>으로 다시 합쳐요. 📝 필기: ‘가변을 빼내고 필요할 때 주입으로 합침’, 주입 = <strong>‘포함’ 관계</strong>.</p>
+<pre><code>┌──────────┐            ┌──────┐   주입   ┌──────────┐
+│ ┌──────┐ │   분리 ──▶  │ 가변 │ ───────▶ │ ┌──────┐ │
+│ │ 가변 │ │            └──────┘          │ │ (빈칸)│ │
+│ └──────┘ │                              │ └──────┘ │
+│   불변   │                              │   불변   │
+└──────────┘                              └──────────┘</code></pre>
+
+<h2 id="g-st2">10.2 예제 프로그램: 컴퓨터 가위바위보 <small>p.186~196</small></h2>
+<p>가위바위보 ‘전략’으로 두 가지를 생각했어요. 하나는 이기면 다음에도 같은 손을 내는 다소 어리석은 방법(<code>WinningStrategy</code>), 다른 하나는 직전 손에서 다음 손을 확률적으로 계산하는 방법(<code>ProbStrategy</code>)이에요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Hand</code></td><td>가위바위보의 ‘손’을 나타내는 클래스</td></tr>
+<tr><td><code>Strategy</code></td><td>가위바위보의 ‘전략’을 나타내는 인터페이스</td></tr>
+<tr><td><code>WinningStrategy</code></td><td>이기면 다음에도 같은 손을 내는 전략을 나타내는 클래스</td></tr>
+<tr><td><code>ProbStrategy</code></td><td>직전 손에서 다음 손을 확률적으로 계산하는 전략을 나타내는 클래스</td></tr>
+<tr><td><code>Player</code></td><td>가위바위보를 하는 플레이어를 나타내는 클래스</td></tr>
+<tr><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>┌──────────┐ ◇────▶ ┌───────────────┐
+│  Player  │        │ &lt;&lt;interface&gt;&gt; │
+│ strategy │        │   Strategy    │
+│ nextHand │        │ nextHand      │
+│ win      │        │ study         │
+│ lose     │        └───────△───────┘
+│ even     │                ┆ (구현)
+└──────────┘     ┌──────────┴──────────┐
+         ┌───────┴─────────┐  ┌────────┴──────┐
+         │ WinningStrategy │  │ ProbStrategy  │
+         │ nextHand study  │  │ nextHand study│
+         └─────────────────┘  └───────────────┘</code></pre>
+<h3>Hand형 (리스트 10-1)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">enum</span> Hand {
+    <span class="hl-com">// 가위 바위 보를 나타내는 세 개의 enum 상수</span>
+    ROCK(<span class="hl-str">"바위"</span>, <span class="hl-num">0</span>),
+    SCISSORS(<span class="hl-str">"가위"</span>, <span class="hl-num">1</span>),
+    PAPER(<span class="hl-str">"보"</span>, <span class="hl-num">2</span>);
+
+    <span class="hl-com">// enum이 가진 필드</span>
+    <span class="hl-kw">private</span> String name;      <span class="hl-com">// 가위 바위 보 손의 이름</span>
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> handvalue;    <span class="hl-com">// 가위 바위 보 손의 값</span>
+
+    <span class="hl-com">// 손의 값으로 상수를 얻기 위한 배열</span>
+    <span class="hl-kw">private</span> <span class="hl-kw">static</span> Hand[] hands = {
+        ROCK, SCISSORS, PAPER
+    };
+
+    <span class="hl-com">// 생성자</span>
+    <span class="hl-kw">private</span> Hand(String name, <span class="hl-kw">int</span> handvalue) {
+        <span class="hl-kw">this</span>.name = name;
+        <span class="hl-kw">this</span>.handvalue = handvalue;
+    }
+
+    <span class="hl-com">// 손의 값으로 enum 상수를 가져온다</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> Hand getHand(<span class="hl-kw">int</span> handvalue) {
+        <span class="hl-kw">return</span> hands[handvalue];
+    }
+
+    <span class="hl-com">// this가 h보다 강할 때 true</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">boolean</span> isStrongerThan(Hand h) {
+        <span class="hl-kw">return</span> fight(h) == <span class="hl-num">1</span>;
+    }
+
+    <span class="hl-com">// this가 h보다 약할 때 true</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">boolean</span> isWeakerThan(Hand h) {
+        <span class="hl-kw">return</span> fight(h) == -<span class="hl-num">1</span>;
+    }
+
+    <span class="hl-com">// 무승부는 0, this가 이기면 1, h가 이기면 -1</span>
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> fight(Hand h) {
+        <span class="hl-kw">if</span> (<span class="hl-kw">this</span> == h) {
+            <span class="hl-kw">return</span> <span class="hl-num">0</span>;
+        } <span class="hl-kw">else</span> <span class="hl-kw">if</span> ((<span class="hl-kw">this</span>.handvalue + <span class="hl-num">1</span>) % <span class="hl-num">3</span> == h.handvalue) {
+            <span class="hl-kw">return</span> <span class="hl-num">1</span>;
+        } <span class="hl-kw">else</span> {
+            <span class="hl-kw">return</span> -<span class="hl-num">1</span>;
+        }
+    }
+
+    <span class="hl-com">// 가위 바위 보의 문자열 표현</span>
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String toString() {
+        <span class="hl-kw">return</span> name;
+    }
+}</code></pre>
+<ul>
+<li>Hand는 가위바위보의 ‘손’을 나타내는 <strong>enum형</strong>이에요. 가위, 바위, 보를 각각 SCISSORS, ROCK, PAPER라는 enum 상수로 나타내요. Java의 enum형은 가위바위보의 ‘손’처럼 열거된 상수(enumerated constant)를 표현하는 구조예요.</li>
+<li>Hand형을 클래스의 일종으로 보고, enum 상수 SCISSORS, ROCK, PAPER를 Hand의 인스턴스로 봐도 무방해요. 각 인스턴스에는 ‘손 이름’ <code>name</code>과 ‘손의 값’ <code>handvalue</code> 필드가 있어요(바위 0, 가위 1, 보 2).</li>
+<li>Hand형 enum 상수는 3개뿐이고 그 인스턴스는 배열 <code>hands</code>에 저장돼요. <code>getHand</code>에 값(0, 1, 2)을 주면 대응하는 인스턴스가 반환돼요. ⭐ 이 구조는 <strong>Singleton 패턴(part 5)의 일종</strong>이고, getHand는 <strong>static Factory Method</strong>(p.96)라고 할 수 있어요. 📝 필기 ‘어떻게 쓰였을까? ①②’의 답이에요.</li>
+<li><code>isStrongerThan</code>과 <code>isWeakerThan</code>은 손의 강약을 비교해요(<code>hand1.isStrongerThan(hand2)</code>). 실제로 판정하는 것은 <code>fight</code>이고, 손의 값을 이용해요.</li>
+</ul>
+<p>⭐ <code>(this.handvalue + 1) % 3 == h.handvalue</code>는 this가 h보다 강한 손일 때(this가 바위면 h는 가위, 가위면 보, 보면 바위) true가 돼요. %는 나머지 연산자예요. 손의 값이 바위 0, 가위 1, 보 2이므로 1을 더해 3으로 나눈 나머지를 구하면 0은 1, 1은 2, 2는 0이 돼요. this.handvalue와 this를 명시한 것은 h.handvalue와 대비가 뚜렷하게 보이도록 하기 위해서예요(this를 생략해도 같은 의미).</p>
+<p>⚠️ Hand형은 다른 클래스(Player, WinningStrategy, ProbStrategy)에서 쓰이지만 <strong>Strategy 패턴의 등장인물에는 포함되지 않아요</strong>. 📝 필기: ‘그렇다면 일반 클래스로 해도 될 듯?’ → 일반 클래스로도 만들 수 있지만, 그러면 손이 세 개뿐이라는 보장을 직접 지켜야 해요(private 생성자, 미리 만든 배열 등). enum은 그걸 언어가 보장해 줘요.</p>
+
+<h3>Strategy 인터페이스 (리스트 10-2)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">interface</span> Strategy {
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> Hand nextHand();
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> study(<span class="hl-kw">boolean</span> win);
+}</code></pre>
+<p>가위바위보 ‘전략’을 위한 추상 메서드를 모은 거예요. <code>nextHand</code>는 <strong>‘다음에 낼 손을 얻기 위한’</strong> 메서드예요. 호출하면 Strategy를 구현하는 클래스는 지혜를 짜내서 ‘다음에 낼 손’을 결정해요. <code>study</code>는 <strong>‘직전에 낸 손으로 이겼는지 졌는지’를 학습</strong>하는 메서드예요. 직전 nextHand에서 이긴 경우에는 study(true), 진 경우에는 study(false)로 호출해요. 이에 따라 구현 클래스는 자신의 내부 상태를 변화시키고 다음 nextHand의 반환값을 결정하는 재료로 써요.</p>
+
+<h3>WinningStrategy 클래스 (리스트 10-3)</h3>
+<pre><code><span class="hl-kw">import</span> java.util.Random;
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> WinningStrategy <span class="hl-kw">implements</span> Strategy {
+    <span class="hl-kw">private</span> Random random;
+    <span class="hl-kw">private</span> <span class="hl-kw">boolean</span> won = <span class="hl-kw">false</span>;
+    <span class="hl-kw">private</span> Hand prevHand;
+
+    <span class="hl-kw">public</span> WinningStrategy(<span class="hl-kw">int</span> seed) {
+        random = <span class="hl-kw">new</span> Random(seed);
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> Hand nextHand() {
+        <span class="hl-kw">if</span> (!won) {
+            prevHand = Hand.getHand(random.nextInt(<span class="hl-num">3</span>));
+        }
+        <span class="hl-kw">return</span> prevHand;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> study(<span class="hl-kw">boolean</span> win) {
+        won = win;
+    }
+}</code></pre>
+<p>Strategy 인터페이스를 구현한다는 것은 nextHand와 study라는 두 메서드를 구현하는 거예요. 이 클래스는 이전 승부에 이겼다면 다음에도 같은 손(‘바위’라면 ‘바위’, ‘보’라면 ‘보’)을 내는 <strong>어리석은 전략</strong>을 취해요. 만약 이전 승부에 졌다면 다음 손은 난수로 결정해요.</p>
+<ul>
+<li><code>random</code>: 난수가 필요할 때 쓸 java.util.Random 인스턴스. 즉 WinningStrategy 인스턴스가 사용하는 난수 생성기예요.</li>
+<li><code>won</code>: 이전 승부의 결과(이겼으면 true, 졌으면 false).</li>
+<li><code>prevHand</code>: 이전 승부에서 낸 손.</li>
+</ul>
+
+<h3>ProbStrategy 클래스 (리스트 10-4)</h3>
+<pre><code><span class="hl-kw">import</span> java.util.Random;
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> ProbStrategy <span class="hl-kw">implements</span> Strategy {
+    <span class="hl-kw">private</span> Random random;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> prevHandValue = <span class="hl-num">0</span>;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> currentHandValue = <span class="hl-num">0</span>;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span>[][] history = {
+        { <span class="hl-num">1</span>, <span class="hl-num">1</span>, <span class="hl-num">1</span>, },
+        { <span class="hl-num">1</span>, <span class="hl-num">1</span>, <span class="hl-num">1</span>, },
+        { <span class="hl-num">1</span>, <span class="hl-num">1</span>, <span class="hl-num">1</span>, },
+    };
+
+    <span class="hl-kw">public</span> ProbStrategy(<span class="hl-kw">int</span> seed) {
+        random = <span class="hl-kw">new</span> Random(seed);
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> Hand nextHand() {
+        <span class="hl-kw">int</span> bet = random.nextInt(getSum(currentHandValue));
+        <span class="hl-kw">int</span> handvalue = <span class="hl-num">0</span>;
+        <span class="hl-kw">if</span> (bet &lt; history[currentHandValue][<span class="hl-num">0</span>]) {
+            handvalue = <span class="hl-num">0</span>;
+        } <span class="hl-kw">else</span> <span class="hl-kw">if</span> (bet &lt; history[currentHandValue][<span class="hl-num">0</span>] + history[currentHandValue][<span class="hl-num">1</span>]) {
+            handvalue = <span class="hl-num">1</span>;
+        } <span class="hl-kw">else</span> {
+            handvalue = <span class="hl-num">2</span>;
+        }
+        prevHandValue = currentHandValue;
+        currentHandValue = handvalue;
+        <span class="hl-kw">return</span> Hand.getHand(handvalue);
+    }
+
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> getSum(<span class="hl-kw">int</span> handvalue) {
+        <span class="hl-kw">int</span> sum = <span class="hl-num">0</span>;
+        <span class="hl-kw">for</span> (<span class="hl-kw">int</span> i = <span class="hl-num">0</span>; i &lt; <span class="hl-num">3</span>; i++) {
+            sum += history[handvalue][i];
+        }
+        <span class="hl-kw">return</span> sum;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> study(<span class="hl-kw">boolean</span> win) {
+        <span class="hl-kw">if</span> (win) {
+            history[prevHandValue][currentHandValue]++;
+        } <span class="hl-kw">else</span> {
+            history[prevHandValue][(currentHandValue + <span class="hl-num">1</span>) % <span class="hl-num">3</span>]++;
+            history[prevHandValue][(currentHandValue + <span class="hl-num">2</span>) % <span class="hl-num">3</span>]++;
+        }
+    }
+}</code></pre>
+<p>또 하나의 구체적인 ‘전략’이에요. 다음 손을 항상 난수로 결정하는데, <strong>과거의 이기고 진 이력을 활용해서 각각의 손을 낼 확률을 바꿔요</strong>.</p>
+<p><code>history</code>는 과거 승패를 반영한 확률 계산용 표예요. 2차원 int 배열로, <code>history[직전에 낸 손][이번에 낼 손]</code>을 뜻하고 값이 클수록 과거 승률이 높아요. 예를 들어 history[0][0]은 바위, 바위를 내가 냈을 때 과거의 승수, history[0][1]은 바위, 가위, history[0][2]는 바위, 보예요.</p>
+<p>직전에 바위를 냈다면 history[0][0], [0][1], [0][2] 값으로 확률을 계산해요. 세 값을 더하고(getSum) 0부터 그 수까지의 난수를 계산한 뒤 결과로 다음 손을 정해요(nextHand). 예를 들어 값이 3, 5, 7이면 바위·가위·보를 내는 비율을 3:5:7로 하고, 0 이상 15 미만의 난수가</p>
+<ul>
+<li>0 이상 3 미만이면 바위(확률 3/15)</li>
+<li>3 이상 8(=3+5) 미만이면 가위(확률 5/15)</li>
+<li>8 이상 15(=3+5+7) 미만이면 보(확률 7/15)</li>
+</ul>
+<p><code>study</code>는 nextHand에서 반환한 손의 승패를 바탕으로 history 필드의 내용을 갱신해요. 이기면 이번 손의 칸을, 지면 나머지 두 손의 칸을 1씩 늘려요. ⚠️ 이 전략은 대전 상대의 가위바위보 방법에 <strong>일종의 패턴이 있다</strong>는 것이 대전제예요.</p>
+
+<h3>Player 클래스 (리스트 10-5)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Player {
+    <span class="hl-kw">private</span> String name;
+    <span class="hl-kw">private</span> Strategy strategy;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> wincount;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> losecount;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> gamecount;
+
+    <span class="hl-com">// 이름과 전략을 받아서 플레이어를 만든다</span>
+    <span class="hl-kw">public</span> Player(String name, Strategy strategy) {
+        <span class="hl-kw">this</span>.name = name;
+        <span class="hl-kw">this</span>.strategy = strategy;
+    }
+
+    <span class="hl-com">// 전략에 따라 다음 손을 결정한다</span>
+    <span class="hl-kw">public</span> Hand nextHand() {
+        <span class="hl-kw">return</span> strategy.nextHand();
+    }
+
+    <span class="hl-com">// 승리</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> win() {
+        strategy.study(<span class="hl-kw">true</span>);
+        wincount++;
+        gamecount++;
+    }
+
+    <span class="hl-com">// 패배</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> lose() {
+        strategy.study(<span class="hl-kw">false</span>);
+        losecount++;
+        gamecount++;
+    }
+
+    <span class="hl-com">// 무승부</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> even() {
+        gamecount++;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String toString() {
+        <span class="hl-kw">return</span> <span class="hl-str">"["</span>
+            + name + <span class="hl-str">":"</span>
+            + gamecount + <span class="hl-str">" games, "</span>
+            + wincount + <span class="hl-str">" win, "</span>
+            + losecount + <span class="hl-str">" lose"</span>
+            + <span class="hl-str">"]"</span>;
+    }
+}</code></pre>
+<p>Player는 주어진 <strong>‘이름’과 ‘전략’</strong>으로 인스턴스를 만들어요. nextHand는 다음 손을 얻는 메서드인데, 실제로 다음 손을 결정하는 것은 자신의 ‘전략’이에요. 전략의 nextHand 반환값이 그대로 Player의 nextHand 반환값이 돼요. nextHand는 자신이 해야 할 처리를 Strategy에 맡기고 있어요. 다시 말해 <strong>‘위임’</strong>하고 있어요.</p>
+<p>이기거나(win), 지거나(lose), 비기거나(even) 한 승부 결과를 다음 승부에 활용하고자 Player는 strategy 필드를 통해 study를 호출해요. study로 전략의 내부 상태를 변화시켜요. wincount, losecount, gamecount는 플레이어의 승수를 기록해요.</p>
+
+<h3>Main 클래스 (리스트 10-6)와 실행 결과</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Main {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        <span class="hl-kw">if</span> (args.length != <span class="hl-num">2</span>) {
+            System.out.println(<span class="hl-str">"Usage: java Main randomseed1 randomseed2"</span>);
+            System.out.println(<span class="hl-str">"Example: java Main 314 15"</span>);
+            System.exit(<span class="hl-num">0</span>);
+        }
+        <span class="hl-kw">int</span> seed1 = Integer.parseInt(args[<span class="hl-num">0</span>]);
+        <span class="hl-kw">int</span> seed2 = Integer.parseInt(args[<span class="hl-num">1</span>]);
+        Player player1 = <span class="hl-kw">new</span> Player(<span class="hl-str">"KIM"</span>, <span class="hl-kw">new</span> WinningStrategy(seed1));
+        Player player2 = <span class="hl-kw">new</span> Player(<span class="hl-str">"LEE"</span>, <span class="hl-kw">new</span> ProbStrategy(seed2));
+        <span class="hl-kw">for</span> (<span class="hl-kw">int</span> i = <span class="hl-num">0</span>; i &lt; <span class="hl-num">10000</span>; i++) {
+            Hand nextHand1 = player1.nextHand();
+            Hand nextHand2 = player2.nextHand();
+            <span class="hl-kw">if</span> (nextHand1.isStrongerThan(nextHand2)) {
+                System.out.println(<span class="hl-str">"Winner:"</span> + player1);
+                player1.win();
+                player2.lose();
+            } <span class="hl-kw">else</span> <span class="hl-kw">if</span> (nextHand2.isStrongerThan(nextHand1)) {
+                System.out.println(<span class="hl-str">"Winner:"</span> + player2);
+                player1.lose();
+                player2.win();
+            } <span class="hl-kw">else</span> {
+                System.out.println(<span class="hl-str">"Even..."</span>);
+                player1.even();
+                player2.even();
+            }
+        }
+        System.out.println(<span class="hl-str">"Total result:"</span>);
+        System.out.println(player1);
+        System.out.println(player2);
+    }
+}</code></pre><pre><code>java Main 314 15
+Even...                                       ← 무승부
+Winner:[LEE:1 games, 0 win, 0 lose]           ← LEE 승
+Winner:[KIM:2 games, 0 win, 1 lose]           ← KIM 승
+Even...                                       ← 무승부
+Winner:[LEE:4 games, 1 win, 1 lose]           ← LEE 승
+(중략)
+Total result:
+[KIM:10000 games, 3167 win, 3490 lose]        ← KIM 3167승 3490패
+[LEE:10000 games, 3490 win, 3167 lose]        ← LEE 3490승 3167패</code></pre>
+<p>이름 "KIM"(전략: WinningStrategy)과 "LEE"(전략: ProbStrategy) 두 플레이어를 10,000회 대전시켜요. 커맨드 라인의 두 정수는 난수를 생성하는 <strong>시드</strong>예요. <code>"Winner:" + player1</code>은 <code>"Winner:" + player1.toString()</code>과 같은 의미예요.</p>
+<p>💡 Java로 직접 실행해 보니 <code>java Main 314 15</code>의 결과가 교안 그림 10-2와 <strong>한 줄도 다르지 않게</strong> 똑같이 나왔어요. 같은 시드의 Random은 같은 난수열을 만들기 때문이에요. 또 ‘Winner:’를 출력한 <strong>다음에</strong> win()을 부르므로, 출력된 승수는 이번 판이 반영되기 전 기록이에요(LEE가 이겼는데 ‘0 win’).</p>
+
+<h2 id="g-st3">10.3 Strategy 패턴의 등장인물 ⭐ <small>p.197</small></h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>교안 예제</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Strategy</strong>(전략)</td><td>전략을 이용하기 위한 인터페이스(API)를 결정</td><td><code>Strategy</code> 인터페이스</td></tr>
+<tr><td><strong>ConcreteStrategy</strong>(구체적인 전략)</td><td>Strategy의 API를 실제로 구현. 구체적인 전략(작전·방안·방법·알고리즘)을 실제로 프로그래밍</td><td><code>WinningStrategy</code>, <code>ProbStrategy</code></td></tr>
+<tr><td><strong>Context</strong>(문맥)</td><td>Strategy를 이용. ConcreteStrategy의 인스턴스를 가지고 있다가 필요에 따라 이용(어디까지나 호출하는 것은 Strategy의 API)</td><td><code>Player</code></td></tr>
+</tbody>
+</table></div>
+<pre><code>┌───────────────┐ ◇────▶ ┌────────────────┐
+│    Context    │        │    Strategy    │
+│ strategy      │        │ strategyMethod │
+│ contextMethod │        └───────△────────┘
+└───────────────┘                │
+                   ┌─────────────┴─────────────┐
+          ┌────────┴─────────┐       ┌─────────┴────────┐
+          │ ConcreteStrategy1│       │ ConcreteStrategy2│
+          │ strategyMethod   │       │ strategyMethod   │
+          └──────────────────┘       └──────────────────┘</code></pre>
+
+<h2 id="g-st4">10.4 독자의 사고를 넓혀 주는 힌트 <small>p.198~199</small></h2>
+<h3>일부러 Strategy 역할을 만들 필요가 있을까? ⭐</h3>
+<p>보통 프로그래밍을 하다 보면 메서드 안에 녹아드는 형태로 알고리즘을 구현해 버리기 쉬워요. 하지만 Strategy 패턴에서는 알고리즘 부분을 다른 부분과 <strong>의도적으로 분리</strong>해요. 알고리즘의 인터페이스(API) 부분만 규정해 두고, 프로그램에서 <strong>위임</strong>을 통해 알고리즘을 이용해요.</p>
+<p>이 방식이 프로그램을 복잡하게 만드는 것처럼 보이지만 그렇지 않아요. 예를 들어 알고리즘을 개량해서 더 빠르게 만들고 싶다면, Strategy의 API를 변경하지 않도록 주의하고 <strong>ConcreteStrategy만 수정</strong>하면 돼요. 게다가 위임이라는 <strong>약한 결합</strong>을 사용하므로 알고리즘을 용이하게 전환할 수 있어요. 원래 알고리즘과 개량한 알고리즘의 속도를 비교하고 싶을 때도 간단히 전환해서 시험해 볼 수 있어요.</p>
+<p>사용자와 대전하는 게임에서 Strategy를 쓰면, 사용자의 선택에 맞게 사고 루틴 레벨도 손쉽게 전환할 수 있어요.</p>
+
+<h3>실행 중 교체도 가능</h3>
+<p>Strategy 패턴을 사용하면 <strong>프로그램 동작 중에</strong> ConcreteStrategy를 전환할 수도 있어요. 예를 들어 메모리가 적은 환경에서는 <code>SlowButLessMemoryStrategy</code>(속도는 느리지만 메모리를 절약하는 전략), 메모리가 많은 환경에서는 <code>FastButMoreMemoryStrategy</code>(속도는 빠르지만 메모리를 더 쓰는 전략)를 쓰는 식이에요.</p>
+<p>한쪽 알고리즘을 다른 쪽 알고리즘의 ‘검산’에 쓸 수도 있어요. 예를 들어 표 계산 소프트웨어의 디버그 버전에서 ‘버그가 있을지도 모르는 빠른 알고리즘’과 ‘느리지만 확실하게 계산하는 알고리즘’을 준비해 두고, 전자의 검산을 후자로 실시하게 하는 방식이에요.</p>
+
+<h3>다양한 난수 생성기 (Java)</h3>
+<div class="tw"><table>
+<thead>
+<tr><th>클래스</th><th>특징</th><th>보안 용도</th></tr>
+</thead>
+<tbody>
+<tr><td><code>java.util.Random</code></td><td>일반적으로 쓰는 난수 생성기. 선형합동법(linear congruential method). 스레드 세이프하지만 ThreadLocalRandom 쪽이 고성능</td><td>✗ 안 됨</td></tr>
+<tr><td><code>java.util.concurrent.ThreadLocalRandom</code></td><td>멀티스레드 환경에서도 고성능. 다른 스레드의 영향을 받지 않음</td><td>✗ 안 됨</td></tr>
+<tr><td><code>java.security.SecureRandom</code></td><td>암호학적으로 강한 난수 생성기. 스레드 세이프</td><td>○ 보안 용도</td></tr>
+</tbody>
+</table></div>
+
+
+<h3>📝 세미나: Strategy – 주입 받아서 완성 (Comparator)</h3>
+<p>Java 표준 라이브러리에서 가장 흔한 Strategy는 <strong>Comparator(비교 기준)</strong>예요. TreeMap·TreeSet은 요소를 넣을 때마다 <strong>반복적인 비교</strong>로 저장할 위치를 찾아요(7, 4, 9, 1, 5를 넣으면 7이 뿌리, 4는 왼쪽, 9는 오른쪽…). 무엇이 ‘작은지’를 정하는 비교 기준을 밖에서 <strong>주입</strong>받으면, 같은 TreeMap으로 오름차순·내림차순·길이순 등을 모두 만들 수 있어요.</p>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> MyTreeMapTest {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        <span class="hl-com">// 매번 다른 Comparator를 주입 가능</span>
+        MyTreeMap map = <span class="hl-kw">new</span> MyTreeMap(Comparator.naturalOrder());
+        map.put(<span class="hl-str">"1"</span>, <span class="hl-str">"aaa"</span>);
+    }
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> MyTreeMap <span class="hl-kw">implements</span> Map {
+    <span class="hl-kw">private</span> <span class="hl-kw">final</span> Comparator comparator;
+
+    <span class="hl-kw">public</span> MyTreeMap(Comparator comparator) {
+        <span class="hl-kw">this</span>.comparator = comparator;      <span class="hl-com">// 주입</span>
+    }
+}</code></pre>
+<p>📝 필기: Comparator ← <strong>비교 기준</strong>. <strong>‘IV에 넣음 = 계속 쓰겠다는 의미’</strong>, <strong>‘IV = 일관성’</strong>. 한 번 정한 비교 기준으로 끝까지 비교해야 트리 구조가 망가지지 않으므로 final 인스턴스 변수에 담아 둬요. Strategy 예제의 Player도 생성자로 받은 strategy를 필드에 담아 계속 써요.</p>
+<pre><code>new TreeSet&lt;&gt;()                               → [1, 4, 5, 7, 9]
+new TreeSet&lt;&gt;(Comparator.reverseOrder())      → [9, 7, 5, 4, 1]
+new TreeMap&lt;&gt;(Comparator.reverseOrder())      → {3=ccc, 2=bbb, 1=aaa}
+(7, 4, 9, 1, 5 / "1","3","2" 순서로 넣었을 때, Java로 실행해 확인)</code></pre>
+
+<h2 id="g-st5">10.5 연습 문제 정리 <small>p.200~202</small></h2>
+<ul>
+<li><strong>문제 10-1</strong> 무작위로 다음 손을 내는 <code>RandomStrategy</code> → Strategy를 구현하고 nextHand에서 <code>Hand.getHand(random.nextInt(3))</code>, study는 비워 둬요. Player·Hand는 그대로예요.</li>
+<li><strong>문제 10-2</strong> fight에서 <code>this.handvalue == h.handvalue</code> 대신 <code>this == h</code>로 무승부를 판정해도 되는 이유 → enum 상수는 손마다 <strong>인스턴스가 하나뿐</strong>(Singleton의 일종)이고 getHand도 그 인스턴스를 돌려주므로, 같은 손이면 반드시 같은 인스턴스예요.</li>
+<li><strong>문제 10-3</strong> <code>private boolean won = false;</code> 대신 <code>private boolean won;</code>이라고 써도 같은 이유 → 필드는 명시적으로 초기화하지 않으면 <strong>기본값</strong>으로 초기화되고 boolean의 기본값은 false예요. ⚠️ 지역 변수는 기본값이 없어 초기화 없이 쓰면 컴파일 에러예요(Java로 확인).</li>
+<li><strong>문제 10-4</strong> <code>list.sort( /* 미구현 */ )</code> 완성 → 작은 순서 <code>(a, b) -&gt; a.compareTo(b)</code>, 큰 순서 <code>(a, b) -&gt; b.compareTo(a)</code>(또는 <code>Comparator.naturalOrder()</code>, <code>Comparator.reverseOrder()</code>). sort(c)에 넘기는 비교기 c가 순서 관계를 결정하는 ‘전략’이에요. 결과는 그림 10-4처럼 <code>[A, B, C, D, E]</code>, <code>[E, D, C, B, A]</code>예요.</li>
+</ul>
+
+<h2 id="g-st6">10.6 관련 패턴과 학습 정리 <small>p.199</small></h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Flyweight (part 20)</td><td>ConcreteStrategy 역은 Flyweight 패턴을 사용해 여러 곳에서 공유할 수도 있어요</td></tr>
+<tr><td>Abstract Factory (part 8)</td><td>Strategy에서는 <strong>알고리즘</strong>을 완전히 전환할 수 있어요. Abstract Factory에서는 구체적인 <strong>공장, 부품, 제품</strong>을 완전히 전환할 수 있어요</td></tr>
+<tr><td>State (part 19)</td><td>둘 다 위임하는 곳을 전환하는 패턴이고 클래스 관계도 매우 비슷하지만 목적이 달라요. Strategy는 ‘알고리즘’을 표현하는 클래스를 ConcreteStrategy로 하고, <strong>필요 없으면 바꾸지 않아도 돼요</strong>. State는 ‘상태’를 표현하는 클래스를 ConcreteState로 하고, 상태가 변할 때마다 위임하는 곳의 클래스가 <strong>반드시 전환</strong>돼요</td></tr>
+</tbody>
+</table></div>
+
+<blockquote><p>⭐ 정리: 알고리즘을 쉽게 전환할 수 있는 Strategy 패턴을 배웠어요. 위임 덕분에 알고리즘 전환, 특히 <strong>동적 전환</strong>이 가능해졌어요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-7">Part 17. Observer: 상태 변화를 알려 준다</h1>
 <h2 id="g-o1">17.1 Observer 패턴이란 ⭐ <small>p.308</small></h2>
 <p>observer란 관찰(observe)하는 사람, 즉 <strong>‘관찰자’</strong>라는 뜻이에요. Observer 패턴에서는 <strong>관찰 대상의 상태가 변화하면 관찰자에게 알려요</strong>. 그래서 상태 변화에 따른 처리를 기술할 때 효과적이에요.</p>
 <p>💡 유튜브 채널 ‘구독’을 떠올려 보세요. 구독자(Observer)는 채널(Subject)을 계속 들여다보지 않아요. 새 영상이 올라오면 채널이 구독자 모두에게 알림을 보내 줘요.</p>
@@ -1311,7 +1982,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 객체의 상태 변화를 다른 객체에 알려 주는 Observer 패턴을 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-6">Part 18. Memento: 상태를 저장한다</h1>
+<h1 id="g-ch-8">Part 18. Memento: 상태를 저장한다</h1>
 <h2 id="g-m1">18.1 Memento 패턴이란 ⭐ <small>p.322</small></h2>
 <p>텍스트 에디터에서 실수로 필요한 텍스트를 지워도 <strong>실행 취소(undo)</strong>를 쓰면 지우기 전 상태로 되돌릴 수 있어요. 반복하면 얼마든지 과거로 되돌릴 수 있어요.</p>
 <p>객체지향 프로그램으로 실행 취소를 만들려면 인스턴스가 가진 정보를 저장해 두어야 해요. 저장만으로는 안 되고, <strong>저장해 둔 정보로 인스턴스를 원래 상태로 복원</strong>할 수 있어야 해요.</p>
@@ -1636,7 +2307,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 현재 객체의 상태를 기록하고 저장하기 위한 Memento 패턴을 배웠어요. 객체 내부 상태를 최대한 공개하지 않고 상태를 저장하는 방법도 생각했어요. Caretaker는 Originator에 부탁해 ‘현재 상태’를 나타내는 Memento를 만들고(기념 사진을 찰칵), 내부는 모른 채 소중히 보관했다가 필요할 때 Originator에 넘겨 확실하게 복원해요. 정보를 보이게/보이지 않게 하려고 <code>public</code>, <code>protected</code>, <code>private</code> 등으로 접근을 제한하는 방법도 확인했어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-7">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
+<h1 id="g-ch-9">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
 <h2 id="g-f1">20.1 Flyweight 패턴이란 ⭐ <small>p.364</small></h2>
 <p>flyweight는 복싱에서 가장 체중이 가벼운 체급인 <strong>‘플라이급’</strong>이에요. 이 패턴은 객체를 <strong>‘가볍게’</strong> 만들기 위한 거예요.</p>
 <p>오브젝트는 컴퓨터 안에 가상으로 존재하니 실제 무게가 있는 건 아니에요. 여기서 말하는 무게는 <strong>‘메모리 사용량’</strong>이에요. 메모리를 많이 쓰는 객체는 ‘무겁다’, 적게 쓰는 객체는 ‘가볍다’고 표현해요.</p>
@@ -1906,7 +2577,7 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <blockquote><p>⭐ 정리: 메모리 소비를 줄이고자 인스턴스를 공유(share)하는 Flyweight 패턴을 배웠어요. 공유하는 인스턴스를 변경하면 여러 곳에 영향을 미치므로, 공유해야 할 <strong>intrinsic</strong>한 정보와 공유하면 안 되는 <strong>extrinsic</strong>한 정보를 의식해서 구별해야 해요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-8">종합: 패턴 비교하기</h1>
+<h1 id="g-ch-10">종합: 패턴 비교하기</h1>
 <h2 id="g-c1">어떤 상황에 어떤 패턴? ⭐</h2>
 <div class="tw"><table>
 <thead>
@@ -1926,6 +2597,10 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <tr><td>생성 절차(만들고 → 등록)는 고정하고, 만들 제품 클래스는 계속 늘어난다</td><td>Factory Method</td><td>상위 <code>create</code>가 절차를, 하위 <code>createProduct</code>가 구체 클래스를 정함. 프레임워크는 그대로</td></tr>
 <tr><td>같은 내용을 텍스트·HTML·PDF 등 여러 형식으로 만들어야 한다</td><td>Builder</td><td>Director가 내용·순서를, ConcreteBuilder가 형식을 맡음</td></tr>
 <tr><td>생성자 인수가 많고 선택 항목이 많아 생성 코드가 읽기 어렵다</td><td>Builder(실무형)</td><td><code>.cheese(true).topping(…).build()</code>처럼 이어 불러 조립(교안 밖)</td></tr>
+<tr><td>‘무엇을 할지(기능)’도 늘고 ‘어떤 환경에서 할지(구현)’도 늘어 조합이 폭발한다</td><td>Bridge</td><td>두 계층을 나눠 m×n개 대신 m+n개 클래스로. 새 기능은 모든 구현에서 사용</td></tr>
+<tr><td>OS(실행 환경)마다 다른 부분만 갈아 끼우고 싶다</td><td>Bridge</td><td>환경 공통 API = Implementor, 환경별 ConcreteImplementor</td></tr>
+<tr><td>같은 문제를 푸는 알고리즘을 바꿔 가며 비교·교체하고 싶다</td><td>Strategy</td><td>Strategy API만 지키면 ConcreteStrategy를 위임으로 갈아 끼움</td></tr>
+<tr><td>게임 난이도, 정렬 기준처럼 실행 중에 방법을 바꾸고 싶다</td><td>Strategy</td><td>Context가 가진 strategy만 바꾸면 됨(Comparator가 대표 예)</td></tr>
 </tbody>
 </table></div>
 
@@ -1942,6 +2617,17 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <li><strong>‘상태’를 다루는 방식</strong>: Observer는 상태가 <strong>바뀐 사실을 알리고</strong>, Memento는 상태를 <strong>기록했다가 되돌려요</strong>. Flyweight는 장소에 의존하지 않는 intrinsic한 상태만 <strong>공유</strong>해요.</li>
 <li><strong>인터페이스로 연결</strong>: Observer는 Subject–Observer를 인터페이스로 이어 구상 클래스를 교환할 수 있게 하고, Memento는 접근 제한자로 Originator와 Caretaker에게 <strong>서로 다른 인터페이스</strong>를 보여 줘요. Prototype의 Manager도 Product 인터페이스 이름만 써요. 모두 ‘구상 클래스에 묶이지 않기’라는 같은 생각이에요.</li>
 <li><strong>Observer는 ‘관찰’하지 않는다</strong>: Observer는 Subject가 알려 주기를 수동적으로 기다려요(Publish-Subscribe).</li>
+</ul>
+<h2 id="g-c5">Bridge · Strategy와 다른 패턴 ⭐</h2>
+<ul>
+<li><strong>📝 세미나의 큰 그림 – 분리하고 다시 붙이기</strong>: 하나의 클래스에 <strong>가변(바뀌는 것)</strong>과 <strong>불변(바뀌지 않는 것)</strong>이 섞여 있으면, 바뀔 때마다 그 클래스를 고쳐야 하고 비슷한 코드가 복사돼요(중복 코드). 그래서 가변을 떼어 내요(<strong>분리</strong>). 떼어 낸 것을 다시 붙이는 방법은 둘이에요. <strong>상속</strong>(Template Method·Factory Method: 상위가 불변, 하위가 가변)과 <strong>주입</strong>(Strategy·Builder: 가변을 객체로 받아 IV에 저장). ‘잘 나누고 잘 붙이는 것이 설계’예요.</li>
+<li><strong>SRP와 OCP로 보면</strong>: 분리하면 클래스마다 바뀌는 이유가 하나가 되고(단일 책임 원칙, SRP), 새 전략·새 구현을 <strong>추가</strong>할 뿐 기존 코드는 <strong>수정</strong>하지 않아도 돼요(개방-폐쇄 원칙, OCP).</li>
+<li><strong>Bridge = Template Method + Strategy</strong>: Display의 display()는 open·print·close 순서를 정한 템플릿이고(상속으로 CountDisplay가 기능 추가), impl 필드는 생성자로 주입받은 전략이에요(구현 교체).</li>
+<li><strong>Bridge vs Strategy</strong>: 구조(필드로 위임)는 거의 같아요. Bridge는 <strong>양쪽 모두 계층</strong>으로 키우는 것(기능도 늘고 구현도 늘어남)이 목적이고, Strategy는 <strong>알고리즘 하나를 교체</strong>하는 것이 목적이에요. Context 쪽은 보통 하위 클래스를 늘리지 않아요.</li>
+<li><strong>Strategy vs State</strong>: 둘 다 위임 대상을 전환하지만 Strategy는 필요 없으면 바꾸지 않아도 되고, State는 상태가 변할 때마다 <strong>반드시</strong> 바뀌어요.</li>
+<li><strong>Strategy vs Template Method</strong>: 알고리즘의 일부를 바꾸는 방법이 Template Method는 <strong>상속</strong>(컴파일 시 고정), Strategy는 <strong>위임</strong>(실행 중 교체 가능)이에요. ‘상속은 강한 결합, 위임은 약한 결합’.</li>
+<li><strong>Strategy와 Builder</strong>: Director가 생성자로 Builder를 받아 쓰는 모습은 Strategy와 같은 ‘주입’이에요. 다만 Builder는 무엇을 <strong>만들지(생성)</strong>, Strategy는 어떻게 <strong>계산할지(행위)</strong>를 맡겨요.</li>
+<li><strong>Hand 속 다른 패턴</strong>: Strategy 예제의 Hand enum은 손마다 인스턴스가 하나뿐인 Singleton의 일종이고, <code>getHand</code>는 static Factory Method예요. 공유되는 인스턴스라는 점에서 Flyweight와도 닮았고, ConcreteStrategy 자체를 Flyweight로 공유할 수도 있어요.</li>
 </ul>
 <h2 id="g-c4">Factory Method · Builder와 다른 패턴</h2>
 <ul>
