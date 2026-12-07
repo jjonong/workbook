@@ -1069,8 +1069,8 @@
   document.addEventListener('change', function (e) { if (e.target.id === 'wn-sort') { S.ws = e.target.value; save(); renderWrong(); } });
 
   // ---------- routing ----------
-  var VIEWS = ['problems', 'concepts', 'cheatsheet', 'wrong', 'jproblems', 'java', 'jcheat', 'jwrong', 'dproblems', 'db', 'dcheat', 'dwrong', 'tproblems', 'tune', 'tcheat', 'twrong', 'gproblems', 'gof', 'gcheat', 'gwrong', 'mproblems', 'mvc', 'mcheat', 'mwrong'];
-  var CAT_OF = { jproblems: 'java', java: 'java', jcheat: 'java', jwrong: 'java', dproblems: 'db', db: 'db', dcheat: 'db', dwrong: 'db', tproblems: 'tune', tune: 'tune', tcheat: 'tune', twrong: 'tune', gproblems: 'gof', gof: 'gof', gcheat: 'gof', gwrong: 'gof', mproblems: 'web', mvc: 'web', mcheat: 'web', mwrong: 'web' };
+  var VIEWS = ['problems', 'concepts', 'cheatsheet', 'wrong', 'jproblems', 'java', 'jcheat', 'jwrong', 'dproblems', 'db', 'dcheat', 'dwrong', 'tproblems', 'tune', 'tcheat', 'twrong', 'gproblems', 'gof', 'gcheat', 'gwrong', 'mroad', 'mproblems', 'mvc', 'mcheat', 'mwrong'];
+  var CAT_OF = { jproblems: 'java', java: 'java', jcheat: 'java', jwrong: 'java', dproblems: 'db', db: 'db', dcheat: 'db', dwrong: 'db', tproblems: 'tune', tune: 'tune', tcheat: 'tune', twrong: 'tune', gproblems: 'gof', gof: 'gof', gcheat: 'gof', gwrong: 'gof', mroad: 'web', mproblems: 'web', mvc: 'web', mcheat: 'web', mwrong: 'web' };
   var BRAND = {
     sql: ['SQL>', 'SQL 정석 워크북', 'Oracle 실습 · 교안 1~14장'],
     java: ['Java>', 'Java 정석 워크북', '자바의 정석 4판 · 1~13장'],
@@ -1101,7 +1101,7 @@
     pickClose();
     if (cat !== 'sql') { var sc = $('#scratch'); if (sc && !sc.hidden) { var x = $('#scratch-close'); if (x) x.click(); } }
   }
-  var lastView = { sql: 'problems', java: 'jproblems', db: 'dproblems', tune: 'tproblems', gof: 'gproblems', web: 'mproblems' };
+  var lastView = { sql: 'problems', java: 'jproblems', db: 'dproblems', tune: 'tproblems', gof: 'gproblems', web: 'mroad' };
   window.addEventListener('hashchange', function () { route(); window.scrollTo({ top: 0 }); });
 
   document.addEventListener('click', function (e) { if (e.target.closest('#stage-view') || e.target.closest('#wrong-view')) onCardClick(e); });
