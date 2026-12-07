@@ -496,3 +496,5 @@ html { overflow-y: scroll; }
   .top-in > .tabs a { font-size: 13.5px; }
 }
 @media (max-width: 380px) { .top-in > .cat a { padding: 6px 9px; } }
+/* 탭 띠 아래 전체 폭 구분선: 연하지만 띠와 본문 배경 사이에서 보이도록 */
+.top { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, var(--surface)); }
