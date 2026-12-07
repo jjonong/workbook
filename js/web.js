@@ -376,8 +376,8 @@
 
   // ---------- 기록 저장·불러오기 ----------
   function dMsg(t) { $('#msync-msg').textContent = t; }
-  function dPack() { return { app: 'web-workbook', v: 1, savedAt: new Date().toISOString(), total: DP.length, a: DS.a, st: DS.st, wrong: DS.wrong, ch: DS.ch, lv: DS.lv }; }
-  function dCount(o) { var a = o.a || {}; return Object.keys(o.st || {}).filter(function (k) { return o.st[k] !== 'draft'; }).length + ' 문제 기록, 답 ' + Object.keys(a).filter(function (k) { return typeof a[k] === 'number' || String(a[k] || '').trim(); }).length + '개'; }
+  function dPack() { var o = { app: 'web-workbook', v: 1, savedAt: new Date().toISOString(), total: DP.length, a: DS.a, st: DS.st, wrong: DS.wrong, ch: DS.ch, lv: DS.lv }; if (WB.webRoad) o.road = WB.webRoad.get(); return o; }
+  function dCount(o) { var a = o.a || {}, rd = o === DS ? (WB.webRoad ? WB.webRoad.get() : null) : o.road; return Object.keys(o.st || {}).filter(function (k) { return o.st[k] !== 'draft'; }).length + ' 문제 기록, 답 ' + Object.keys(a).filter(function (k) { return typeof a[k] === 'number' || String(a[k] || '').trim(); }).length + '개, 학습 로드맵 ' + (rd && Array.isArray(rd.passed) ? rd.passed.length : 0) + '단계 통과'; }
   function dMakeCode() {
     var raw = new TextEncoder().encode(JSON.stringify(dPack()));
     if (window.CompressionStream) return pipe(raw, new CompressionStream('deflate-raw')).then(function (z) { return 'WMWB1z.' + b64(z); }).catch(function () { return 'WMWB1.' + b64(raw); });
@@ -400,12 +400,13 @@
     DS.a = a; DS.st = st; DS.ch = o.ch || 1; DS.lv = o.lv || 0;
     DS.wrong = {}; Object.keys(o.wrong || {}).forEach(function (k) { if (dbyN[k]) DS.wrong[k] = o.wrong[k]; });
     Object.keys(st).forEach(function (k) { if (st[k] === 'bad' && !DS.wrong[k]) DS.wrong[k] = { c: 1, t: null }; });
-    dsave(); dMsg('불러왔어요. ' + dCount(DS) + '이 들어왔어요.');
+    if (WB.webRoad && o.road) WB.webRoad.set(o.road);
+    dsave(); dMsg('불러왔어요. (' + dCount(DS) + ')');
     dShow(DS.ch); dRefresh(); if (location.hash === '#mwrong') dRenderWrong();
   }
   function dConfirm(o) {
     if (!o || o.app !== 'web-workbook') { dMsg('이 파일은 Java Web 워크북 기록이 아니에요. "파일로 저장"으로 만든 파일을 골라 주세요.'); return; }
-    var empty = !Object.keys(DS.st).length && !Object.keys(DS.a).length;
+    var empty = !Object.keys(DS.st).length && !Object.keys(DS.a).length && !(WB.webRoad && WB.webRoad.get().passed.length);
     if (empty) { dApply(o); return; }
     dBox('', '불러오면 이 기기의 지금 Java Web 기록(' + dCount(DS) + ')이 불러온 기록(' + dCount(o) + ')으로 바뀌어요.', [['바꾸기', function () { dApply(o); dHide(); }], ['취소', dHide]], true);
   }
