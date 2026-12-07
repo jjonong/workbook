@@ -1,5 +1,5 @@
 /* Java Web 학습 로드맵: §1 → §11 → 종합 순서로 '개념 읽기 → 확인 문제'를 풀고,
- * 확인 문제를 모두 맞혀야 다음 단계가 열려요. 문제는 data/web-problems.js의 객관식에서 골라요(번호 n 기준).
+ * 확인 문제를 모두 맞혀야 다음 단계가 열려요. 확인 문제는 data/web-road.js의 로드맵 전용 문제예요.
  * 저장 위치: 이 브라우저 localStorage 'webroad:v1' */
 (function () {
   'use strict';
@@ -10,8 +10,8 @@
 
   var KEY = 'webroad:v1';
   var R = { passed: [], cur: 1, ans: {} };
-  try { var r0 = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r0 && Array.isArray(r0.passed)) { R.passed = r0.passed; R.cur = r0.cur || 1; R.ans = r0.ans || {}; } } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} }
+  try { var r0 = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r0 && Array.isArray(r0.passed)) { R.passed = r0.passed; R.cur = r0.cur || 1; R.ans = r0.ans2 || {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ passed: R.passed, cur: R.cur, ans2: R.ans })); } catch (e) {} }
 
   // 단계별 학습 목표 (교안 2장 순서)
   var GOALS = {
@@ -30,13 +30,10 @@
   };
   var STEPS = WMV.chapters.map(function (c) { return c.no; });
   var LAST = STEPS[STEPS.length - 1];
-  var MAXQ = 5;
 
-  // 단계별 확인 문제: 그 단원 객관식 중 기초 → 응용 순으로 최대 5개
+  // 단계별 확인 문제: data/web-road.js(WMV.road)의 로드맵 전용 문제. 실습 문제와 겹치지 않아요
   function quiz(ch) {
-    var mc = WMV.problems.filter(function (p) { return p.ch === ch && p.t === 'mc'; });
-    var pick = mc.filter(function (p) { return p.lv === 1; }).concat(mc.filter(function (p) { return p.lv === 2; }), mc.filter(function (p) { return p.lv === 3; }));
-    return pick.slice(0, MAXQ).sort(function (a, b) { return a.n - b.n; });
+    return ((WMV.road || {})[ch] || []).map(function (d, i) { var o = {}; for (var k in d) o[k] = d[k]; o.id = 'r' + ch + '-' + i; return o; });
   }
   function chInfo(ch) { for (var i = 0; i < WMV.chapters.length; i++) if (WMV.chapters[i].no === ch) return WMV.chapters[i]; return { title: '', short: '', part: '' }; }
   function label(ch) { return ch === LAST ? '종합' : ch + '단계'; }
@@ -87,10 +84,10 @@
       '<details class="rc-sec" ' + (isDone ? '' : 'open') + '><summary><span class="rc-n">1</span>개념 읽기</summary><div class="doc rc-doc">' + concept(ch) + '</div></details>' +
       '<section class="rc-sec rc-quiz"><h4><span class="rc-n">2</span>확인 문제 <small>' + qs.length + '문제 · 모두 맞히면 통과</small></h4>' +
       qs.map(function (p, i) {
-        var saved = R.ans[p.n];
-        return '<div class="rq" data-rq="' + p.n + '"><div class="rq-q"><b class="rq-i">Q' + (i + 1) + '.</b> ' + p.q + (p.code ? '<pre class="code"><code>' + esc(p.code) + '</code></pre>' : '') + '</div>' +
+        var saved = R.ans[p.id];
+        return '<div class="rq" data-rq="' + p.id + '"><div class="rq-q"><b class="rq-i">Q' + (i + 1) + '.</b> ' + p.q + (p.code ? '<pre class="code"><code>' + esc(p.code) + '</code></pre>' : '') + '</div>' +
           '<div class="choices">' + p.choices.map(function (c, j) {
-            return '<label class="choice"><input type="radio" name="rq-' + p.n + '" value="' + j + '"' + (saved === j ? ' checked' : '') + '><span><b class="cno">' + '①②③④⑤'[j] + '</b> ' + c + '</span></label>';
+            return '<label class="choice"><input type="radio" name="rq-' + p.id + '" value="' + j + '"' + (saved === j ? ' checked' : '') + '><span><b class="cno">' + '①②③④⑤'[j] + '</b> ' + c + '</span></label>';
           }).join('') + '</div><div class="rq-out"></div></div>';
       }).join('') +
       '<div class="rc-actions"><button class="btn primary" type="button" data-road="grade">채점하기</button><span class="rc-msg" aria-live="polite"></span></div>' +
@@ -101,10 +98,10 @@
   function grade() {
     var qs = quiz(R.cur), ok = 0, miss = 0, blank = 0;
     qs.forEach(function (p) {
-      var box = view.querySelector('[data-rq="' + p.n + '"]'), sel = box.querySelector('input:checked'), out = box.querySelector('.rq-out');
+      var box = view.querySelector('[data-rq="' + p.id + '"]'), sel = box.querySelector('input:checked'), out = box.querySelector('.rq-out');
       box.querySelectorAll('.choice').forEach(function (l) { l.classList.remove('right', 'wrong'); });
       if (!sel) { blank++; out.innerHTML = '<div class="verdict info"><b>미응답</b><span>보기를 골라 주세요.</span></div>'; return; }
-      var v = +sel.value; R.ans[p.n] = v;
+      var v = +sel.value; R.ans[p.id] = v;
       var labels = box.querySelectorAll('.choice');
       if (v === p.ans) { ok++; labels[v].classList.add('right'); out.innerHTML = '<div class="verdict ok"><b>정답</b><span>' + p.exp + '</span></div>'; }
       else { miss++; labels[v].classList.add('wrong'); out.innerHTML = '<div class="verdict bad"><b>오답</b><span>위의 개념 읽기를 다시 보고 다른 보기를 골라 보세요.</span></div>'; }
