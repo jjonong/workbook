@@ -433,11 +433,11 @@ mark { background: var(--marker-soft); color: inherit; border-radius: 2px; }
 /* 선지 안의 굵은 글씨는 보통 굵기로 보여요(정답이 미리 드러나지 않게). 보기 번호(.cno)는 그대로 */
 .choice span b:not(.cno), .choice span strong { font-weight: inherit; }
 
-/* 헤더 고정 배치: 과목·탭을 바꿔도 각 요소가 같은 자리에 머물도록 칸을 고정해요.
-   칸: 1 브랜드(고정 폭) · 2 과목 · 3 탭 · 4 빈칸 · 5 실행기 상태 · 6 Claude 연결 · 7 테마 */
-.top-in { display: grid; align-items: center; gap: 10px 16px;
-  grid-template-columns: 270px auto auto minmax(0, 1fr) 24px 34px 34px; }
-/* 브랜드: 이름 아래에 부제를 두 줄로 놓아 폭이 과목마다 달라지지 않게 */
+/* 헤더: 1줄 = 브랜드 · 과목 메뉴 · 버튼, 2줄 = 가운데 정렬 탭(밑줄형).
+   각 요소는 고정 칸에 있어서 과목·화면을 바꿔도 자리가 움직이지 않아요.
+   칸: 1 브랜드(고정 폭) · 2 과목 · 3 빈칸 · 4 실행기 상태 · 5 Claude 연결 · 6 테마 */
+.top-in { display: grid; align-items: center; gap: 6px 20px; padding-block: 10px 0;
+  grid-template-columns: 270px auto minmax(0, 1fr) 24px 34px 34px; }
 .top-in > .brand { grid-column: 1; grid-row: 1; min-width: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
 .top-in > .brand .lnb-btn { grid-column: 1; grid-row: 1 / 3; align-self: center; }
 .top-in > .brand .prompt { grid-column: 2; grid-row: 1; }
@@ -449,24 +449,34 @@ mark { background: var(--marker-soft); color: inherit; border-radius: 2px; }
   .top-in > .brand #brand-name { grid-column: 2; }
   .top-in > .brand small { grid-column: 1 / 3; }
 }
-.top-in > .cat { grid-column: 2; grid-row: 1; }
-.top-in > .tabs { grid-column: 3; grid-row: 1; justify-self: start; }
-.top-in > .spacer { grid-column: 4; grid-row: 1; }
-.top .top-in > .engine-pill { grid-column: 5; grid-row: 1; display: flex !important; justify-content: center; position: relative; width: 24px; height: 34px; cursor: default; }
-.top-in > .key-btn { grid-column: 6; grid-row: 1; }
-.top-in > #theme-btn { grid-column: 7; grid-row: 1; }
+@media (min-width: 961px) { .top .brand .lnb-btn[hidden] { display: grid !important; visibility: hidden; } }
+.top-in > .spacer { grid-column: 3; grid-row: 1; }
+.top .top-in > .engine-pill { grid-column: 4; grid-row: 1; display: flex !important; justify-content: center; position: relative; width: 24px; height: 34px; cursor: default; }
+.top-in > .key-btn { grid-column: 5; grid-row: 1; }
+.top-in > #theme-btn { grid-column: 6; grid-row: 1; }
 .top-in > .theme-btn { margin-left: 0; }
-/* 실행기 상태: 점만 보이고 글자는 마우스를 올리면 말풍선으로. SQL이 아닌 과목에서는 자리만 차지해요 */
 .top-in > .engine-pill span { display: none; position: absolute; top: calc(100% + 4px); right: -40px; padding: 5px 9px; border-radius: 8px;
   background: var(--ink); color: var(--surface); font-size: 12px; white-space: nowrap; box-shadow: var(--shadow); z-index: 5; }
 .top-in > .engine-pill:hover span, .top-in > .engine-pill:focus-visible span { display: block; }
 .cat-java .top .engine-pill, .cat-db .top .engine-pill, .cat-tune .top .engine-pill, .cat-gof .top .engine-pill, .cat-web .top .engine-pill { visibility: hidden; }
+
+/* 과목 메뉴(SQL~WEB): 테두리 없는 글자 메뉴, 지금 과목은 연한 회색 알약 */
+.top-in > .cat { grid-column: 2; grid-row: 1; display: flex; gap: 4px; border: 0; padding: 0; background: none; border-radius: 0; }
+.top-in > .cat a { font-family: var(--f-body); font-weight: 500; font-size: 14px; letter-spacing: 0; padding: 6px 15px; border-radius: 999px; color: var(--muted); transition: background .15s, color .15s; }
+.top-in > .cat a:hover:not([aria-current="true"]) { color: var(--ink); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.top-in > .cat a[aria-current="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+
+/* 탭(실습 문제~오답노트): 둘째 줄 가운데, 지금 탭은 글자 아래 밑줄 */
+.top-in > .tabs { grid-column: 1 / -1; grid-row: 2; justify-self: center; gap: 28px; background: none; border: 0; border-radius: 0; padding: 0 4px; margin-top: 4px; }
+.top-in > .tabs a { position: relative; padding: 8px 0 11px; border-radius: 0; font-size: 14px; font-weight: 500; color: var(--muted); background: none; }
+.top-in > .tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .18s ease; }
+.top-in > .tabs a:hover:not([aria-current="page"]) { color: var(--ink); }
+.top-in > .tabs a[aria-current="page"] { background: none; color: var(--ink); }
+.top-in > .tabs a[aria-current="page"]::after { transform: scaleX(1); }
+.top-in > .tabs a .tab-n, .top-in > .tabs a[aria-current="page"] .tab-n { background: var(--bad); color: #fff; }
 /* 오답노트 숫자: 숫자가 없어도 같은 폭을 차지해서 탭 길이가 바뀌지 않아요 */
 .top .tabs .tab-n[hidden] { display: inline-block !important; visibility: hidden; }
-/* 중간 폭: 탭은 두 번째 줄 왼쪽에 */
-@media (max-width: 1199px) {
-  .top-in > .tabs { grid-column: 1 / -1; grid-row: 2; }
-}
+
 /* 좁은 폭: 1줄 브랜드·버튼, 2줄 과목, 3줄 탭 */
 @media (max-width: 899px) {
   .top-in { grid-template-columns: minmax(0, 1fr) 24px 34px 34px; }
@@ -475,8 +485,10 @@ mark { background: var(--marker-soft); color: inherit; border-radius: 2px; }
   .top .top-in > .engine-pill { grid-column: 2; }
   .top-in > .key-btn { grid-column: 3; }
   .top-in > #theme-btn { grid-column: 4; }
-  .top-in > .cat { grid-column: 1 / -1; grid-row: 2; justify-self: start; max-width: 100%; overflow-x: auto; }
-  .top-in > .tabs { grid-column: 1 / -1; grid-row: 3; }
+  .top-in > .cat { grid-column: 1 / -1; grid-row: 2; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -6px; }
+  .top-in > .cat::-webkit-scrollbar { display: none; }
+  .top-in > .cat a { padding: 6px 12px; font-size: 13.5px; }
+  .top-in > .tabs { grid-row: 3; justify-self: stretch; justify-content: space-between; gap: 12px; margin-top: 0; }
+  .top-in > .tabs a { font-size: 13.5px; }
 }
-/* 왼쪽 메뉴 버튼이 없는 화면(오답노트 등)에서도 자리는 남겨서 브랜드가 움직이지 않게 */
-@media (min-width: 961px) { .top .brand .lnb-btn[hidden] { display: grid !important; visibility: hidden; } }
+@media (max-width: 380px) { .top-in > .cat a { padding: 6px 9px; } }
