@@ -1,0 +1,8 @@
+/* Java Web(Spring MVC) 탭: SQL 실행기·SQL 연습장은 숨기고 Java 연습장은 보여요 */
+.cat-web .engine-pill, .cat-web .fab:not(.jfab), .cat-web .scratch:not(.jscratch) { display: none !important; }
+#view-mproblems .q pre.code, #view-mwrong .q pre.code { white-space: pre; overflow-x: auto; font-size: 12.5px; margin-top: 10px; }
+#view-mproblems .sol pre.dans, #view-mwrong .sol pre.dans { white-space: pre; overflow-x: auto; font-size: 12.5px; }
+#view-mproblems .editor textarea, #view-mwrong .editor textarea { min-height: 140px; tab-size: 4; }
+#doc-mvc pre, #doc-mcheat pre { white-space: pre; }
+#doc-mvc h2 small { font-weight: 500; font-size: .7em; color: var(--muted); margin-left: 4px; }
+#mstages .sn { min-width: 2.6em; }
