@@ -65,7 +65,8 @@
       '<h2>단계별로 따라가는 Spring MVC</h2>' +
       '<p class="road-sub">교안 2장 순서대로 한 단계씩 진행해요. 단계마다 <b>개념 읽기</b> 후 <b>확인 문제</b>를 모두 맞히면 다음 단계가 열려요.</p>' +
       '<div class="road-prog"><div class="road-bar"><i style="width:' + pct + '%"></i></div><span><b>' + done + '</b> / ' + total + '단계 완료</span>' +
-      '<button class="btn ghost road-reset" type="button" data-road="reset">처음부터 다시</button></div></div>';
+      '<button class="btn ghost road-reset" type="button" data-road="reset">처음부터 다시</button></div>' +
+      '<p class="road-note">진행 상황은 이 브라우저에 저장돼요. 다른 기기·브라우저로 옮기려면 <a href="#mproblems" data-road="sync">기록 저장·불러오기</a>로 파일이나 코드를 만들어 불러오세요. 실습 문제 기록과 함께 옮겨져요.</p></div>';
     h += '<div class="road-grid"><ol class="road-steps">' + STEPS.map(function (ch) {
       var st = passed(ch) ? 'done' : (open(ch) ? 'open' : 'lock');
       return '<li><button type="button" class="road-step ' + st + (ch === R.cur ? ' cur' : '') + '" data-road-go="' + ch + '"' + (st === 'lock' ? ' aria-disabled="true" title="이전 단계를 통과하면 열려요"' : '') + '>' +
@@ -139,6 +140,7 @@
     var act = e.target.closest('[data-road]');
     if (!act) return;
     if (act.dataset.road === 'grade') grade();
+    if (act.dataset.road === 'sync') { e.preventDefault(); location.hash = 'mproblems'; setTimeout(function () { var b = document.getElementById('mto-sync'); if (b) b.click(); }, 60); }
     if (act.dataset.road === 'reset') {
       if (act.dataset.confirm !== '1') { act.dataset.confirm = '1'; act.textContent = '정말 처음부터? 한 번 더 누르면 초기화'; setTimeout(function () { if (act.isConnected) { act.dataset.confirm = ''; act.textContent = '처음부터 다시'; } }, 4000); return; }
       R = { passed: [], cur: STEPS[0], ans: {} }; save(); render();
@@ -150,6 +152,18 @@
       box.querySelector('.rq-out').innerHTML = '';
     }
   });
+
+  // 기록 저장·불러오기(web.js)에서 쓰는 통로: 로드맵 진행 상황을 꺼내고 넣어요
+  WB.webRoad = {
+    get: function () { return { passed: R.passed.slice(), cur: R.cur, ans2: R.ans }; },
+    set: function (o) {
+      if (!o || !Array.isArray(o.passed)) return;
+      R.passed = o.passed.filter(function (c) { return STEPS.indexOf(c) >= 0; });
+      R.cur = STEPS.indexOf(o.cur) >= 0 ? o.cur : STEPS[0];
+      R.ans = (o.ans2 && typeof o.ans2 === 'object') ? o.ans2 : {};
+      save(); render();
+    }
+  };
 
   render();
   var prevOnView = WB.onView;

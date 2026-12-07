@@ -15,6 +15,8 @@
 .road-bar { flex: 1 1 240px; height: 8px; border-radius: 99px; background: var(--line-2); overflow: hidden; }
 .road-bar i { display: block; height: 100%; background: var(--ok); border-radius: inherit; transition: width .3s ease; }
 .road-reset { font-size: 12.5px; padding: 5px 10px; }
+.road-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.road-note a { color: var(--accent); font-weight: 600; }
 .road-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
 .road-steps { list-style: none; margin: 0; padding: 0; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 2px; }
 .road-steps li { position: relative; }
