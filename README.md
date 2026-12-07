@@ -49,6 +49,7 @@ data/
   web-problems.js       Java Web 문제 219개 (Spring MVC 교안 2장 §1~§11 + 종합)
   web-concepts.js       Java Web 개념 정리 탭 (HTML, 교안 순서·수업 필기 포함)
   web-cheatsheet.js     Java Web 핵심 정리 탭 (HTML)
+  web-road.js           Java Web 학습 로드맵 확인 문제 60개 (단계마다 5개, 실습 문제와 별도)
 tools/
   verify-java.js        JAVA 문제 검사기 (실제로 컴파일·실행해서 정답 확인)
 ```
@@ -57,7 +58,7 @@ tools/
 
 ## 자주 하는 수정
 
-**올린 뒤에는 버전 올리기**: `index.html`이 불러오는 CSS·JS 주소 끝에 `?v=20261207h` 같은 버전이 붙어 있어요. 파일을 고쳐서 올릴 때 이 숫자를 모두 새 날짜로 바꿔야 방문자 브라우저가 예전에 저장해 둔 파일 대신 새 파일을 받아요. 바꾸지 않으면 새 `index.html`이 예전 JS와 섞여서, 새로 만든 탭을 눌러도 SQL 화면이 열리는 일이 생겨요.
+**올린 뒤에는 버전 올리기**: `index.html`이 불러오는 CSS·JS 주소 끝에 `?v=20261207i` 같은 버전이 붙어 있어요. 파일을 고쳐서 올릴 때 이 숫자를 모두 새 날짜로 바꿔야 방문자 브라우저가 예전에 저장해 둔 파일 대신 새 파일을 받아요. 바꾸지 않으면 새 `index.html`이 예전 JS와 섞여서, 새로 만든 탭을 눌러도 SQL 화면이 열리는 일이 생겨요.
 
 **JAVA 문제 고치기·추가하기**: `data/java-problems.js`에서 해당 번호(`n:`)를 찾아 고쳐요. 새 문제는 배열 끝에 다음 번호로 추가해요. 화면에서는 장(`ch`)과 난이도(`lv`)에 따라 자동으로 자리를 찾아가요.
 
@@ -82,7 +83,7 @@ node tools/verify-java.js 421      # 421번 문제만 (14 이상은 문제 번�
 
 새 장(예: 4장 물리 모델링)은 `WDB.chapters`에 장을 추가하고 문제의 `ch`를 그 번호로 쓰면 돼요. 개념 정리 문서의 장 제목은 `<h1 id="d-ch-4">`처럼 써야 문제 화면의 “개념 정리 보기” 링크가 맞는 장으로 가요.
 
-**Java Web 문제 고치기·추가하기**: `data/web-problems.js`에서 번호(`n`)를 찾아 고쳐요. 규칙은 DB 모델링과 같아요(`t: "mc"` 객관식, `t: "self"` 서술·코드, `n`은 바꾸지 않기). 단원(`ch`)은 `WMV.chapters`에 있고, 개념 정리의 단원 제목은 `<h1 id="m-ch-번호">`로 써야 “개념 정리 보기” 링크가 맞는 곳으로 가요. 화면 요소 id는 `m`으로 시작해요(`#mroad` 학습 로드맵, `#mproblems`, `#mvc`, `#mcheat`, `#mwrong`). 로드맵의 확인 문제는 각 단원 객관식 중 기초→응용 순으로 5개를 자동으로 골라요. 학습 목표는 `js/web-road.js`의 `GOALS`.
+**Java Web 문제 고치기·추가하기**: `data/web-problems.js`에서 번호(`n`)를 찾아 고쳐요. 규칙은 DB 모델링과 같아요(`t: "mc"` 객관식, `t: "self"` 서술·코드, `n`은 바꾸지 않기). 단원(`ch`)은 `WMV.chapters`에 있고, 개념 정리의 단원 제목은 `<h1 id="m-ch-번호">`로 써야 “개념 정리 보기” 링크가 맞는 곳으로 가요. 화면 요소 id는 `m`으로 시작해요(`#mroad` 학습 로드맵, `#mproblems`, `#mvc`, `#mcheat`, `#mwrong`). 로드맵의 확인 문제는 실습 문제와 겹치지 않는 전용 문제로 `data/web-road.js`(`WMV.road`, 단계마다 5개)에 있어요. 학습 목표는 `js/web-road.js`의 `GOALS`.
 
 **개념 정리·핵심 정리 글 고치기**: `data/*-concepts.js`, `data/*-cheatsheet.js`의 HTML을 고쳐요. 목차는 `<h1>`, `<h2>` 제목으로 자동으로 만들어져요.
 
