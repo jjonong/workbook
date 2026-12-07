@@ -498,3 +498,17 @@ html { overflow-y: scroll; }
 @media (max-width: 380px) { .top-in > .cat a { padding: 6px 9px; } }
 /* 탭 띠 아래 전체 폭 구분선: 연하지만 띠와 본문 배경 사이에서 보이도록 */
 .top { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+/* 헤더 높이를 정수 px로 고정: 소수점 높이면 긴 페이지에서 아래 구분선(1px)이 픽셀 사이에 걸려 사라져요 */
+.top-in { grid-template-rows: 46px 44px; }
+.top-in > .brand { line-height: 22px; }
+.top-in > .brand small { line-height: 18px; }
+.top-in > .tabs a { line-height: 20px; }
+.top-in > .tabs { height: 44px; align-items: stretch; }
+@media (max-width: 899px) {
+  .top-in { grid-template-rows: 36px 38px 44px; }
+  .top-in > .cat a { line-height: 22px; }
+}
+/* 탭 띠가 위쪽 여백(margin) 때문에 헤더 아래 테두리를 덮지 않도록: 여백 대신 줄 간격으로 띄워요 */
+.top-in { row-gap: 12px; }
+.top-in > .tabs { margin-top: 0; }
+@media (max-width: 899px) { .top-in { row-gap: 8px; } .top-in > .tabs { margin-top: 0; } }
