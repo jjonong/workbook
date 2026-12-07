@@ -432,3 +432,69 @@ mark { background: var(--marker-soft); color: inherit; border-radius: 2px; }
 
 /* 선지 안의 굵은 글씨는 보통 굵기로 보여요(정답이 미리 드러나지 않게). 보기 번호(.cno)는 그대로 */
 .choice span b:not(.cno), .choice span strong { font-weight: inherit; }
+
+/* 헤더: 1줄 = 브랜드 · 과목 메뉴 · 버튼, 2줄 = 가운데 정렬 탭(밑줄형).
+   각 요소는 고정 칸에 있어서 과목·화면을 바꿔도 자리가 움직이지 않아요.
+   칸: 1 브랜드(고정 폭) · 2 과목 · 3 빈칸 · 4 실행기 상태 · 5 Claude 연결 · 6 테마 */
+.top-in { display: grid; align-items: center; gap: 6px 20px; padding-block: 10px 0;
+  grid-template-columns: 270px auto minmax(0, 1fr) 24px 34px 34px; }
+.top-in > .brand { grid-column: 1; grid-row: 1; min-width: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.top-in > .brand .lnb-btn { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+.top-in > .brand .prompt { grid-column: 2; grid-row: 1; }
+.top-in > .brand #brand-name { grid-column: 3; grid-row: 1; overflow: hidden; text-overflow: ellipsis; }
+.top-in > .brand small { grid-column: 2 / 4; grid-row: 2; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 960px) {
+  .top-in > .brand { grid-template-columns: auto minmax(0, 1fr); }
+  .top-in > .brand .prompt { grid-column: 1; }
+  .top-in > .brand #brand-name { grid-column: 2; }
+  .top-in > .brand small { grid-column: 1 / 3; }
+}
+.top-in > .spacer { grid-column: 3; grid-row: 1; }
+.top .top-in > .engine-pill { grid-column: 4; grid-row: 1; display: flex !important; justify-content: center; position: relative; width: 24px; height: 34px; cursor: default; }
+.top-in > .key-btn { grid-column: 5; grid-row: 1; }
+.top-in > #theme-btn { grid-column: 6; grid-row: 1; }
+.top-in > .theme-btn { margin-left: 0; }
+.top-in > .engine-pill span { display: none; position: absolute; top: calc(100% + 4px); right: -40px; padding: 5px 9px; border-radius: 8px;
+  background: var(--ink); color: var(--surface); font-size: 12px; white-space: nowrap; box-shadow: var(--shadow); z-index: 5; }
+.top-in > .engine-pill:hover span, .top-in > .engine-pill:focus-visible span { display: block; }
+.cat-java .top .engine-pill, .cat-db .top .engine-pill, .cat-tune .top .engine-pill, .cat-gof .top .engine-pill, .cat-web .top .engine-pill { visibility: hidden; }
+
+/* 과목 메뉴(SQL~WEB): 테두리 없는 글자 메뉴, 지금 과목은 연한 회색 알약 */
+.top-in > .cat { grid-column: 2; grid-row: 1; display: flex; gap: 4px; border: 0; padding: 0; background: none; border-radius: 0; }
+.top-in > .cat a { font-family: var(--f-body); font-weight: 500; font-size: 14px; letter-spacing: 0; padding: 6px 15px; border-radius: 999px; color: var(--muted); transition: background .15s, color .15s; }
+.top-in > .cat a:hover:not([aria-current="true"]) { color: var(--ink); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.top-in > .cat a[aria-current="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+
+/* 탭(실습 문제~오답노트): 둘째 줄, 화면 끝까지 이어지는 연한 띠 위에 가운데 정렬. 지금 탭은 글자 아래 밑줄 */
+.top-in > .tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: center; gap: 48px; margin-top: 8px; padding: 0 36px; border: 0; border-radius: 0;
+  background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+:root { --band: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+.top-in > .tabs a { position: relative; padding: 11px 0 12px; border-radius: 0; font-size: 14px; font-weight: 500; color: var(--muted); background: none; }
+.top-in > .tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .18s ease; }
+.top-in > .tabs a:hover:not([aria-current="page"]) { color: var(--ink); }
+.top-in > .tabs a[aria-current="page"] { background: none; color: var(--ink); }
+.top-in > .tabs a[aria-current="page"]::after { transform: scaleX(1); }
+/* 오답노트 숫자: 글자 오른쪽 위에 떠 있는 배지라 탭 폭·밑줄 길이에 영향을 주지 않아요 */
+.top-in > .tabs a .tab-n, .top-in > .tabs a[aria-current="page"] .tab-n { position: absolute; left: 100%; top: 4px; margin-left: 3px; background: var(--bad); color: #fff; font-size: 10.5px; line-height: 16px; min-width: 16px; padding: 0 4px; }
+/* 왼쪽 메뉴가 없는 화면에서도 버튼을 흐리게 남겨 두어 브랜드 모양이 바뀌지 않게 */
+@media (min-width: 961px) { .top .brand .lnb-btn[hidden] { display: grid !important; visibility: visible; opacity: .35; pointer-events: none; } }
+/* 스크롤바가 생기고 없어져도(Windows 등) 헤더가 좌우로 밀리지 않게 세로 스크롤바를 항상 둬요 */
+html { overflow-y: scroll; }
+
+/* 좁은 폭: 1줄 브랜드·버튼, 2줄 과목, 3줄 탭 */
+@media (max-width: 899px) {
+  .top-in { grid-template-columns: minmax(0, 1fr) 20px 34px 34px; column-gap: 8px; }
+  .top-in > .brand { grid-column: 1; }
+  .top-in > .spacer { display: none; }
+  .top .top-in > .engine-pill { grid-column: 2; }
+  .top-in > .key-btn { grid-column: 3; }
+  .top-in > #theme-btn { grid-column: 4; }
+  .top-in > .cat { grid-column: 1 / -1; grid-row: 2; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -6px; }
+  .top-in > .cat::-webkit-scrollbar { display: none; }
+  .top-in > .cat a { padding: 6px 12px; font-size: 13.5px; }
+  .top-in > .tabs { grid-row: 3; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 0 28px 0 4px; }
+  .top-in > .tabs a { font-size: 13.5px; }
+}
+@media (max-width: 380px) { .top-in > .cat a { padding: 6px 9px; } }
+/* 탭 띠 아래 전체 폭 구분선: 연하지만 띠와 본문 배경 사이에서 보이도록 */
+.top { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, var(--surface)); }

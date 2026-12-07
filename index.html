@@ -4,17 +4,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261201">
-<link rel="stylesheet" href="css/java.css?v=20261201">
-<link rel="stylesheet" href="css/notes.css?v=20261201">
-<link rel="stylesheet" href="css/db.css?v=20261201">
-<link rel="stylesheet" href="css/tune.css?v=20261201">
-<link rel="stylesheet" href="css/gof.css?v=20261201">
-<script src="js/theme-init.js?v=20261201"></script>
+<link rel="stylesheet" href="css/style.css?v=20261207e">
+<link rel="stylesheet" href="css/java.css?v=20261207e">
+<link rel="stylesheet" href="css/notes.css?v=20261207e">
+<link rel="stylesheet" href="css/db.css?v=20261207e">
+<link rel="stylesheet" href="css/tune.css?v=20261207e">
+<link rel="stylesheet" href="css/gof.css?v=20261207e">
+<link rel="stylesheet" href="css/web.css?v=20261207e">
+<script src="js/theme-init.js?v=20261207e"></script>
 <header class="top">
   <div class="top-in">
     <div class="brand"><button type="button" class="lnb-btn" id="lnb-btn" aria-pressed="false" aria-label="왼쪽 메뉴 접기" title="왼쪽 메뉴 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path class="i-l" d="m16 15-3-3 3-3"/><path class="i-r" d="m14 9 3 3-3 3"/></svg></button><span class="prompt" id="brand-prompt">SQL&gt;</span> <span id="brand-name">SQL 정석 워크북</span> <small id="brand-sub">Oracle 실습 · 교안 1~14장</small></div>
-    <nav class="cat" aria-label="과목"><a href="#problems" data-cat="sql">SQL</a><a href="#jproblems" data-cat="java">JAVA</a><a href="#dproblems" data-cat="db">DB</a><a href="#tproblems" data-cat="tune">튜닝</a><a href="#gproblems" data-cat="gof">패턴</a></nav>
+    <nav class="cat" aria-label="과목"><a href="#problems" data-cat="sql">SQL</a><a href="#jproblems" data-cat="java">JAVA</a><a href="#dproblems" data-cat="db">DB</a><a href="#tproblems" data-cat="tune">튜닝</a><a href="#gproblems" data-cat="gof">패턴</a><a href="#mproblems" data-cat="web">WEB</a></nav>
     <nav class="tabs" id="tabs-sql" aria-label="SQL 보기">
       <a href="#problems" data-view="problems">실습 문제</a>
       <a href="#concepts" data-view="concepts">개념 정리</a>
@@ -45,8 +46,14 @@
       <a href="#gcheat" data-view="gcheat">핵심 정리</a>
       <a href="#gwrong" data-view="gwrong">오답노트<span class="tab-n" id="gwrong-n" hidden></span></a>
     </nav>
+    <nav class="tabs" id="tabs-web" aria-label="Java Web 보기" hidden>
+      <a href="#mproblems" data-view="mproblems">실습 문제</a>
+      <a href="#mvc" data-view="mvc">개념 정리</a>
+      <a href="#mcheat" data-view="mcheat">핵심 정리</a>
+      <a href="#mwrong" data-view="mwrong">오답노트<span class="tab-n" id="mwrong-n" hidden></span></a>
+    </nav>
     <div class="spacer"></div>
-    <div class="engine-pill" id="engine-pill" title="브라우저 안에서 SQL을 실행하는 실행기 상태"><i></i><span id="engine-text">실행기 불러오는 중…</span></div>
+    <div class="engine-pill" id="engine-pill" tabindex="0" aria-label="SQL 실행기 상태"><i></i><span id="engine-text">실행기 불러오는 중…</span></div>
     <button type="button" class="theme-btn key-btn" id="key-btn" hidden aria-expanded="false" aria-controls="keybox" aria-label="Claude 연결 (API 키)" title="Claude 연결 (API 키)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><i class="key-dot" aria-hidden="true"></i>
     </button>
@@ -451,6 +458,83 @@
   <section class="view" id="view-gwrong" hidden>
     <div class="wn" id="gwrong-view"></div>
   </section>
+  <section class="view" id="view-mproblems" hidden>
+    <div class="pgrid">
+      <aside class="rail" aria-label="Java Web 진행 상황">
+        <div class="panel collapsible open" id="mpanel-progress">
+          <h3>진행 상황</h3>
+          <div class="stats">
+            <div class="stat"><b id="mst-ok">0</b><span>맞힌 문제</span></div>
+            <div class="stat"><b id="mst-done">0</b><span id="mst-total">푼 문제</span></div>
+          </div>
+          <div class="body">
+            <div class="dg-tools"><button type="button" class="to-sync" id="mto-sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>기록 저장하기</button><button type="button" id="mdg-open">모두 펼치기</button><span>·</span><button type="button" id="mdg-close">모두 접기</button></div>
+            <div class="dgrps" id="mdots"></div>
+            <div class="legend"><span class="l-ok">정답</span><span class="l-bad">오답</span><span class="l-seen">답만 확인</span><span class="l-draft">작성 중</span></div>
+          </div>
+        </div>
+        <div class="panel collapsible" id="mpanel-sync">
+          <h3>기록 저장·불러오기</h3>
+          <div class="body">
+            <p class="note-sm" style="margin-top:0">Java Web 기록은 이 브라우저에만 저장돼요. 다른 기기에서 이어서 풀려면 여기서 저장하고, 그 기기에서 불러오세요. 다른 과목 기록과는 따로 저장돼요.</p>
+            <div class="sync-row"><button class="btn small" id="msync-save" type="button">파일로 저장</button><button class="btn small" id="msync-load" type="button">파일 불러오기</button><input type="file" id="msync-file" accept=".json,.txt,application/json,text/plain" hidden></div>
+            <div class="sync-row"><button class="btn small" id="msync-code" type="button">코드 만들기</button><button class="btn small" id="msync-paste" type="button">코드 붙여넣기</button></div>
+            <div id="msync-box" hidden>
+              <textarea id="msync-text" class="sync-text" spellcheck="false" autocomplete="off"></textarea>
+              <div class="sync-row" id="msync-box-act"></div>
+            </div>
+            <p class="note-sm" id="msync-msg" role="status"></p>
+          </div>
+        </div>
+        <div class="panel collapsible open" id="mpanel-stages">
+          <h3>교안 단원</h3>
+          <div class="body"><ul class="stages" id="mstages"></ul></div>
+        </div>
+        <div class="panel collapsible open" id="mpanel-data">
+          <h3>내 기록</h3>
+          <div class="body">
+            <button class="btn ghost small" id="mclear" type="button">Java Web 답과 기록 모두 지우기</button>
+            <div id="mclear-confirm" hidden class="note-sm">정말 지울까요? 이 기기에 저장된 Java Web 답이 모두 사라져요.
+              <div style="display:flex;gap:6px;margin-top:6px"><button class="btn small" id="mclear-yes" type="button">지우기</button><button class="btn small ghost" id="mclear-no" type="button">취소</button></div></div>
+          </div>
+        </div>
+      </aside>
+      <div class="pmain" style="min-width:0">
+        <div class="intro">
+          <p><b>Spring MVC 교안 2장</b>의 원격 프로그램 실행, HTTP 요청과 응답, 클라이언트와 서버(WAS·Tomcat), HTTP 이론(메시지·GET/POST·MIME·Base64), 관심사의 분리와 MVC, 서블릿과 JSP(EL·JSTL·Filter 포함), @RequestParam과 @ModelAttribute, redirect와 forward, 쿠키, 세션, 데이터의 변환과 검증을 단원별로 정리한 <b>219문제</b>예요. 단원마다 기초·응용·심화가 고루 있어요. <b>객관식</b>은 보기를 고르고 ‘채점하기’를 누르면 바로 채점돼요.</p>
+          <p><b>서술·코드 문제</b>는 컨트롤러·서블릿·JSP·필터·Validator 코드를 직접 쓰거나 동작을 설명하는 문제예요. 답을 쓰고 ‘정답 확인’을 누르면 모범 답안과 핵심 키워드가 나오고, ‘맞았어요/틀렸어요’로 스스로 채점하거나 ‘Claude에게 채점받기’를 쓸 수 있어요. 교안에 손으로 적힌 수업 필기(📝)도 개념 정리와 문제에 함께 넣었어요.</p>
+        </div>
+        <div id="mstage-view"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-mvc" hidden>
+    <button class="btn toggle-toc" type="button" data-toc="toc-mvc">목차 보기</button>
+    <div class="dgrid">
+      <nav class="toc" id="toc-mvc" aria-label="Java Web 개념 정리 목차"></nav>
+      <article class="doc" id="doc-mvc"></article>
+    </div>
+  </section>
+
+  <section class="view" id="view-mcheat" hidden>
+    <button class="btn toggle-toc" type="button" data-toc="toc-mcheat">목차 보기</button>
+    <div class="dgrid">
+      <nav class="toc" id="toc-mcheat" aria-label="Java Web 핵심 정리 목차"></nav>
+      <div style="min-width:0">
+        <label class="search" for="mcheat-q">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="mcheat-q" type="search" placeholder="용어나 코드로 찾기 (예: getParameter, 302, JSESSIONID, @InitBinder, c:forEach, setMaxAge)" autocomplete="off">
+          <span class="cnt" id="mcheat-cnt"></span>
+        </label>
+        <article class="doc" id="doc-mcheat"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-mwrong" hidden>
+    <div class="wn" id="mwrong-view"></div>
+  </section>
 </main>
 
 <section class="keybox" id="keybox" role="dialog" aria-label="Claude 연결" hidden>
@@ -553,31 +637,35 @@
   <div class="nt-foot"><span class="nt-st" id="nt-st" role="status">이 브라우저에 자동으로 저장돼요</span></div>
 </aside>
 
-<script src="data/sql-tables.js?v=20261201"></script>
-<script src="data/sql-problems.js?v=20261201"></script>
-<script src="data/sql-answers.js?v=20261201"></script>
-<script src="data/sql-migrate.js?v=20261201"></script>
-<script src="data/sql-concepts.js?v=20261201"></script>
-<script src="data/sql-cheatsheet.js?v=20261201"></script>
-<script src="data/java-problems.js?v=20261201"></script>
-<script src="data/java-concepts.js?v=20261201"></script>
-<script src="data/java-cheatsheet.js?v=20261201"></script>
-<script src="data/db-problems.js?v=20261201"></script>
-<script src="data/db-concepts.js?v=20261201"></script>
-<script src="data/db-cheatsheet.js?v=20261201"></script>
-<script src="data/tune-problems.js?v=20261201"></script>
-<script src="data/tune-concepts.js?v=20261201"></script>
-<script src="data/tune-cheatsheet.js?v=20261201"></script>
-<script src="data/gof-problems.js?v=20261201"></script>
-<script src="data/gof-concepts.js?v=20261201"></script>
-<script src="data/gof-cheatsheet.js?v=20261201"></script>
-<script src="js/oralite.js?v=20261201"></script>
-<script src="js/app.js?v=20261201"></script>
-<script src="js/java.js?v=20261201"></script>
-<script src="js/db-erd.js?v=20261201"></script>
-<script src="js/db.js?v=20261201"></script>
-<script src="js/tune.js?v=20261201"></script>
-<script src="js/gof.js?v=20261201"></script>
-<script src="js/notes.js?v=20261201"></script>
-<script src="js/main.js?v=20261201"></script>
+<script src="data/sql-tables.js?v=20261207e"></script>
+<script src="data/sql-problems.js?v=20261207e"></script>
+<script src="data/sql-answers.js?v=20261207e"></script>
+<script src="data/sql-migrate.js?v=20261207e"></script>
+<script src="data/sql-concepts.js?v=20261207e"></script>
+<script src="data/sql-cheatsheet.js?v=20261207e"></script>
+<script src="data/java-problems.js?v=20261207e"></script>
+<script src="data/java-concepts.js?v=20261207e"></script>
+<script src="data/java-cheatsheet.js?v=20261207e"></script>
+<script src="data/db-problems.js?v=20261207e"></script>
+<script src="data/db-concepts.js?v=20261207e"></script>
+<script src="data/db-cheatsheet.js?v=20261207e"></script>
+<script src="data/tune-problems.js?v=20261207e"></script>
+<script src="data/tune-concepts.js?v=20261207e"></script>
+<script src="data/tune-cheatsheet.js?v=20261207e"></script>
+<script src="data/gof-problems.js?v=20261207e"></script>
+<script src="data/gof-concepts.js?v=20261207e"></script>
+<script src="data/gof-cheatsheet.js?v=20261207e"></script>
+<script src="data/web-problems.js?v=20261207e"></script>
+<script src="data/web-concepts.js?v=20261207e"></script>
+<script src="data/web-cheatsheet.js?v=20261207e"></script>
+<script src="js/oralite.js?v=20261207e"></script>
+<script src="js/app.js?v=20261207e"></script>
+<script src="js/java.js?v=20261207e"></script>
+<script src="js/db-erd.js?v=20261207e"></script>
+<script src="js/db.js?v=20261207e"></script>
+<script src="js/tune.js?v=20261207e"></script>
+<script src="js/gof.js?v=20261207e"></script>
+<script src="js/web.js?v=20261207e"></script>
+<script src="js/notes.js?v=20261207e"></script>
+<script src="js/main.js?v=20261207e"></script>
 </body></html>
