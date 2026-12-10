@@ -1,5 +1,5 @@
-// 디자인 패턴 실습 문제 (270문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
-// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Bridge · 6 Strategy · 7 Observer · 8 Memento · 9 Flyweight · 10 종합), lv: 1 기초 · 2 응용 · 3 심화
+// 디자인 패턴 실습 문제 (329문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Bridge · 6 Strategy · 7 Facade · 8 Mediator · 9 Observer · 10 Memento · 11 Flyweight · 12 종합), lv: 1 기초 · 2 응용 · 3 심화
 // t: 'mc' 객관식(ans = 정답 보기 번호, 0부터) · 'self' 서술·코드(answer = 모범 답안, kw = 핵심 키워드)
 var WGF = window.WGF = window.WGF || {};
 WGF.chapters = [
@@ -41,24 +41,36 @@ WGF.chapters = [
  },
  {
   "no": 7,
+  "title": "Part 15 Facade: 단순한 창구를 만든다",
+  "short": "Facade",
+  "part": "P15"
+ },
+ {
+  "no": 8,
+  "title": "Part 16 Mediator: 중재자를 통해 처리한다",
+  "short": "Mediator",
+  "part": "P16"
+ },
+ {
+  "no": 9,
   "title": "Part 17 Observer: 상태 변화를 알려 준다",
   "short": "Observer",
   "part": "P17"
  },
  {
-  "no": 8,
+  "no": 10,
   "title": "Part 18 Memento: 상태를 저장한다",
   "short": "Memento",
   "part": "P18"
  },
  {
-  "no": 9,
+  "no": 11,
   "title": "Part 20 Flyweight: 같은 것은 공유해서 낭비를 없앤다",
   "short": "Flyweight",
   "part": "P20"
  },
  {
-  "no": 10,
+  "no": 12,
   "title": "종합: 패턴 비교하기",
   "short": "패턴 비교",
   "part": "종합"
@@ -886,7 +898,7 @@ WGF.problems = [
  },
  {
   "n": 54,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "flyweight라는 이름의 뜻과 이 패턴이 말하는 ‘무게’를 바르게 짝지은 것은?",
@@ -901,7 +913,7 @@ WGF.problems = [
  },
  {
   "n": 55,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴에서 사용하는 기법을 한 줄로 요약한 것은?",
@@ -916,7 +928,7 @@ WGF.problems = [
  },
  {
   "n": 56,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 네 클래스와 설명을 바르게 짝지은 것은?",
@@ -931,7 +943,7 @@ WGF.problems = [
  },
  {
   "n": 57,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -946,7 +958,7 @@ WGF.problems = [
  },
  {
   "n": 58,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "BigCharFactory에서 이미 만든 BigChar를 관리하는 <code>pool</code> 필드의 선언으로 알맞은 것은?",
@@ -961,7 +973,7 @@ WGF.problems = [
  },
  {
   "n": 59,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "다음 <code>getBigChar</code>의 동작 설명으로 옳은 것은?",
@@ -977,7 +989,7 @@ WGF.problems = [
  },
  {
   "n": 60,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "BigCharFactory 자체를 Singleton 패턴으로 구현한 이유는?",
@@ -992,7 +1004,7 @@ WGF.problems = [
  },
  {
   "n": 61,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제를 바탕으로 다음 코드를 실행했을 때 출력은? (BigChar는 생성자에서 created를 1 늘려요. 줄바꿈은 / 로 표시)",
@@ -1008,7 +1020,7 @@ WGF.problems = [
  },
  {
   "n": 62,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제의 코드 뒤에 다음을 이어서 실행하면 마지막에 출력되는 <code>BigChar.created</code> 값은?",
@@ -1024,7 +1036,7 @@ WGF.problems = [
  },
  {
   "n": 63,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "BigString 생성자의 for문을 다음처럼 바꾸면 어떻게 되나요?",
@@ -1040,7 +1052,7 @@ WGF.problems = [
  },
  {
   "n": 64,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "BigChar 생성자가 인수로 <code>'3'</code>을 받았을 때 읽는 파일 이름과, 파일이 없을 때 fontdata에 들어가는 값은?",
@@ -1055,7 +1067,7 @@ WGF.problems = [
  },
  {
   "n": 65,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "intrinsic한 정보와 extrinsic한 정보에 대한 설명으로 옳은 것은?",
@@ -1070,7 +1082,7 @@ WGF.problems = [
  },
  {
   "n": 66,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제에서 <b>extrinsic</b>한 정보에 해당하는 것은?",
@@ -1085,7 +1097,7 @@ WGF.problems = [
  },
  {
   "n": 67,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "공유하고 있는 BigChar('3')의 fontdata를 프로그램 실행 중에 바꾸면 어떻게 되나요?",
@@ -1100,7 +1112,7 @@ WGF.problems = [
  },
  {
   "n": 68,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "‘색이 있는 큰 문자열’을 만들려고 해요. ‘색’ 정보를 둘 곳에 대한 설명으로 옳은 것은?",
@@ -1115,7 +1127,7 @@ WGF.problems = [
  },
  {
   "n": 69,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "‘관리되는 인스턴스는 가비지 컬렉션되지 않는다’는 말이 나오는 이유는?",
@@ -1130,7 +1142,7 @@ WGF.problems = [
  },
  {
   "n": 70,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "pool로 관리되는 BigChar를 가비지 컬렉션 대상으로 만들려면 어떻게 해야 하나요?",
@@ -1145,7 +1157,7 @@ WGF.problems = [
  },
  {
   "n": 71,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘메모리 이외의 리소스’에서 인스턴스 공유로 줄일 수 있다고 든 리소스가 <b>아닌</b> 것은?",
@@ -1160,7 +1172,7 @@ WGF.problems = [
  },
  {
   "n": 72,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안에서 <b>static Factory Method</b>의 예로 든 메서드를 모두 고른 것은?",
@@ -1175,7 +1187,7 @@ WGF.problems = [
  },
  {
   "n": 73,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시) 자바 표준 라이브러리 안의 Flyweight를 떠올려 보세요.",
@@ -1191,7 +1203,7 @@ WGF.problems = [
  },
  {
   "n": 74,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight의 관련 패턴 설명으로 옳은 것은?",
@@ -1206,7 +1218,7 @@ WGF.problems = [
  },
  {
   "n": 75,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "교안 ‘주의’에서 설명한 GoF 책의 역할과의 관계로 옳은 것은?",
@@ -1221,7 +1233,7 @@ WGF.problems = [
  },
  {
   "n": 76,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-1] BigString 클래스에 다음 생성자를 추가하세요. <code>shared</code>가 true면 BigChar를 공유하고, false면 공유하지 않아요.",
@@ -1237,7 +1249,7 @@ WGF.problems = [
  },
  {
   "n": 77,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-2] 문제 20-1의 BigString으로 BigChar를 공유할 때와 공유하지 않을 때의 <b>메모리 소비량</b>을 비교하는 Main을 작성하세요. 참고: <code>Runtime.getRuntime().gc()</code>로 가비지 컬렉션을 요청한 뒤 <code>totalMemory() - freeMemory()</code>를 재요.",
@@ -1254,7 +1266,7 @@ WGF.problems = [
  },
  {
   "n": 78,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 20-3] BigCharFactory의 <code>getBigChar</code>는 <code>synchronized</code> 메서드예요. synchronized로 만든 경우와 그렇지 않은 경우의 차이는 무엇일까요?",
@@ -1271,7 +1283,7 @@ WGF.problems = [
  },
  {
   "n": 79,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight를 적용하면 좋은 경우로 가장 알맞은 것은?",
@@ -1286,7 +1298,7 @@ WGF.problems = [
  },
  {
   "n": 80,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "GoF 분류에서 세 패턴을 바르게 나눈 것은?",
@@ -1301,7 +1313,7 @@ WGF.problems = [
  },
  {
   "n": 81,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“프로그램 전체에서 쓰는 <b>현재 시스템 설정</b> 객체가 둘 이상 생기면 설정 값이 어긋나는 버그가 생긴다.”",
@@ -1316,7 +1328,7 @@ WGF.problems = [
  },
  {
   "n": 82,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그래픽 편집기에서 사용자가 마우스로 그린 도형과 <b>똑같은 도형</b>을 하나 더 만들고 싶다.”",
@@ -1331,7 +1343,7 @@ WGF.problems = [
  },
  {
   "n": 83,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“문서 편집기에서 수십만 개의 글자를 화면에 그리는데, 같은 글자의 글꼴 모양 데이터를 글자마다 따로 들고 있어 메모리가 부족하다.”",
@@ -1346,7 +1358,7 @@ WGF.problems = [
  },
  {
   "n": 84,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "세 패턴에서 ‘인스턴스가 몇 개 생기는가’를 바르게 정리한 것은?",
@@ -1361,7 +1373,7 @@ WGF.problems = [
  },
  {
   "n": 85,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "세 패턴에 대한 설명으로 <b>틀린</b> 것은?",
@@ -1376,7 +1388,7 @@ WGF.problems = [
  },
  {
   "n": 86,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제 하나 안에 함께 쓰인 패턴을 모두 고른 것은?",
@@ -1391,7 +1403,7 @@ WGF.problems = [
  },
  {
   "n": 87,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "self",
   "q": "스터디 발표용으로 세 패턴을 각각 <b>한 문장</b>으로 설명하고, 교안 예제에서 그 패턴의 핵심이 되는 코드 한 줄을 쓰세요.",
@@ -1408,7 +1420,7 @@ WGF.problems = [
  },
  {
   "n": 88,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "self",
   "q": "도형 편집기를 만들어요. <code>Shape</code>(Cloneable, <code>Shape copy()</code> 메서드 보유)를 원형으로 등록·복제하는 <code>ShapeRegistry</code>를 만드세요. 조건: ① ShapeRegistry는 프로그램에 <b>하나만</b> 존재(Singleton) ② <code>register(String name, Shape s)</code>로 원형 등록 ③ <code>create(String name)</code>은 등록된 원형의 <b>복사본</b>을 반환(Prototype).",
@@ -1425,7 +1437,7 @@ WGF.problems = [
  },
  {
   "n": 89,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "다음 중 Flyweight로 공유하면 <b>위험한</b> 정보는?",
@@ -1440,7 +1452,7 @@ WGF.problems = [
  },
  {
   "n": 90,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1455,7 +1467,7 @@ WGF.problems = [
  },
  {
   "n": 91,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 프로그램(표 17-1)의 클래스와 설명을 바르게 짝지은 것은?",
@@ -1470,7 +1482,7 @@ WGF.problems = [
  },
  {
   "n": 92,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "교안의 <code>Observer</code> 인터페이스가 선언하는 메서드는?",
@@ -1486,7 +1498,7 @@ WGF.problems = [
  },
  {
   "n": 93,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안의 Observer 인터페이스와 <code>java.util.Observer</code>의 관계로 옳은 것은?",
@@ -1501,7 +1513,7 @@ WGF.problems = [
  },
  {
   "n": 94,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "NumberGenerator의 <code>observers</code> 필드 선언으로 알맞은 것은?",
@@ -1516,7 +1528,7 @@ WGF.problems = [
  },
  {
   "n": 95,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator의 <code>notifyObservers</code>가 하는 일로 알맞은 것은?",
@@ -1532,7 +1544,7 @@ WGF.problems = [
  },
  {
   "n": 96,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator에서 <code>getNumber</code>와 <code>execute</code>가 추상 메서드인 이유는?",
@@ -1547,7 +1559,7 @@ WGF.problems = [
  },
  {
   "n": 97,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "RandomNumberGenerator의 <code>execute</code>가 하는 일로 알맞은 것은?",
@@ -1563,7 +1575,7 @@ WGF.problems = [
  },
  {
   "n": 98,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "GraphObserver의 update에 <code>getNumber()</code>가 3인 NumberGenerator가 넘어오면 출력은?",
@@ -1579,7 +1591,7 @@ WGF.problems = [
  },
  {
   "n": 99,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "DigitObserver와 GraphObserver의 update 안에 있는 <code>Thread.sleep(100)</code>의 역할은?",
@@ -1594,7 +1606,7 @@ WGF.problems = [
  },
  {
   "n": 100,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -1609,7 +1621,7 @@ WGF.problems = [
  },
  {
   "n": 101,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴의 클래스 다이어그램(그림 17-3)에서 Subject 역이 가진 메서드로 <b>알맞지 않은</b> 것은?",
@@ -1624,7 +1636,7 @@ WGF.problems = [
  },
  {
   "n": 102,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. FixedGenerator는 execute에서 3, 1을 차례로 number에 넣고 그때마다 notifyObservers를 불러요.)",
@@ -1640,7 +1652,7 @@ WGF.problems = [
  },
  {
   "n": 103,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제에 이어 다음 코드를 실행하면 출력은? (줄바꿈은 / 로 표시)",
@@ -1656,7 +1668,7 @@ WGF.problems = [
  },
  {
   "n": 104,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Observer의 순서’에서 말하는, ConcreteObserver를 설계할 때 지켜야 할 것은?",
@@ -1671,7 +1683,7 @@ WGF.problems = [
  },
  {
   "n": 105,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’에서 경고하는 상황은?",
@@ -1686,7 +1698,7 @@ WGF.problems = [
  },
  {
   "n": 106,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "update 메서드의 인수 형태 (1)~(3)에 대한 설명으로 옳은 것은?",
@@ -1702,7 +1714,7 @@ WGF.problems = [
  },
  {
   "n": 107,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "‘관찰’하기보다 ‘전달’받기를 기다린다는 말과 관계있는 Observer 패턴의 다른 이름은?",
@@ -1717,7 +1729,7 @@ WGF.problems = [
  },
  {
   "n": 108,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "MVC 구조와 Observer 패턴의 관계로 옳은 것은?",
@@ -1732,7 +1744,7 @@ WGF.problems = [
  },
  {
   "n": 109,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘여기에도 교환 가능성이 등장한다’의 요점으로 알맞은 것은?",
@@ -1747,7 +1759,7 @@ WGF.problems = [
  },
  {
   "n": 110,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴과 Mediator 패턴을 비교한 설명으로 옳은 것은?",
@@ -1762,7 +1774,7 @@ WGF.problems = [
  },
  {
   "n": 111,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "IncrementalNumberGenerator(문제 17-1 방식)를 다음처럼 쓰면 출력은? (줄바꿈은 / 로 표시. 종료하는 수는 포함하지 않아요.)",
@@ -1778,7 +1790,7 @@ WGF.problems = [
  },
  {
   "n": 112,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-1] NumberGenerator를 확장해 수가 점점 증가하는 <code>IncrementalNumberGenerator</code>를 만드세요. 생성자 인수는 ① 시작하는 수 ② 종료하는 수(포함하지 않음) ③ 증갓값이에요. <code>new IncrementalNumberGenerator(10, 50, 5)</code>면 10, 15, …, 45가 차례로 관찰자에게 통지돼야 해요.",
@@ -1796,7 +1808,7 @@ WGF.problems = [
  },
  {
   "n": 113,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-2] 예제 프로그램에 추가하는 형태로 새로운 ConcreteObserver 역을 자유롭게 만들고, Main을 바꿔 활용하세요. (예: 수가 짝수인지 홀수인지 표시하는 Observer)",
@@ -1811,7 +1823,7 @@ WGF.problems = [
  },
  {
   "n": 114,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "self",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’처럼, Observer가 update 안에서 Subject의 상태를 바꾸는 바람에 통지가 끝없이 반복되는 문제를 막는 방법을 한 가지 이상 쓰세요.",
@@ -1827,7 +1839,7 @@ WGF.problems = [
  },
  {
   "n": 115,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "교안 Main(리스트 17-6)에서 관찰자를 등록하는 메서드와 수 생성을 시작하는 메서드를 차례로 고른 것은?",
@@ -1842,7 +1854,7 @@ WGF.problems = [
  },
  {
   "n": 116,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1857,7 +1869,7 @@ WGF.problems = [
  },
  {
   "n": 117,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "memento라는 낱말의 뜻으로 알맞은 것은?",
@@ -1872,7 +1884,7 @@ WGF.problems = [
  },
  {
   "n": 118,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안이 말하는 ‘캡슐화의 파괴’란?",
@@ -1887,7 +1899,7 @@ WGF.problems = [
  },
  {
   "n": 119,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "교안에서 Memento 패턴으로 할 수 있는 일로 든 것이 <b>아닌</b> 것은?",
@@ -1902,7 +1914,7 @@ WGF.problems = [
  },
  {
   "n": 120,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 ‘과일 모으기 주사위 게임’의 규칙으로 옳지 <b>않은</b> 것은?",
@@ -1917,7 +1929,7 @@ WGF.problems = [
  },
  {
   "n": 121,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 bet에서 주사위 눈에 따른 변화로 옳은 것은?",
@@ -1932,7 +1944,7 @@ WGF.problems = [
  },
  {
   "n": 122,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 클래스 배치로 옳은 것은?",
@@ -1947,7 +1959,7 @@ WGF.problems = [
  },
  {
   "n": 123,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Memento 클래스의 필드와 메서드 중 <code>public</code>이 붙은 것은?",
@@ -1962,7 +1974,7 @@ WGF.problems = [
  },
  {
   "n": 124,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "game 패키지 밖에 있는 Main에서 다음 코드를 쓰면 어떻게 되나요?",
@@ -1978,7 +1990,7 @@ WGF.problems = [
  },
  {
   "n": 125,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "자바의 네 가지 접근 제한자(표 18-2)를 바르게 설명한 것은?",
@@ -1993,7 +2005,7 @@ WGF.problems = [
  },
  {
   "n": 126,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 <code>getFruits()</code>가 <code>return new ArrayList&lt;&gt;(fruits);</code>처럼 새 리스트를 만들어 반환하는 이유로 가장 알맞은 것은?",
@@ -2008,7 +2020,7 @@ WGF.problems = [
  },
  {
   "n": 127,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 createMemento에서 과일에 대해 하는 일은?",
@@ -2024,7 +2036,7 @@ WGF.problems = [
  },
  {
   "n": 128,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. 테스트를 위해 bet에 주사위 눈과 받을 과일을 직접 넣도록 바꾼 Gamer예요.)",
@@ -2040,7 +2052,7 @@ WGF.problems = [
  },
  {
   "n": 129,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "교안 Main의 Memento 취급 규칙을 따르는 다음 코드의 출력은? (줄바꿈은 / 로 표시. 주사위 눈 1은 +100, 2는 절반이에요.)",
@@ -2056,7 +2068,7 @@ WGF.problems = [
  },
  {
   "n": 130,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -2071,7 +2083,7 @@ WGF.problems = [
  },
  {
   "n": 131,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Memento 역이 가진 두 종류의 인터페이스(API)에 대한 설명으로 옳은 것은?",
@@ -2086,7 +2098,7 @@ WGF.problems = [
  },
  {
   "n": 132,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제의 Memento 메서드를 wide와 narrow로 바르게 나눈 것은?",
@@ -2101,7 +2113,7 @@ WGF.problems = [
  },
  {
   "n": 133,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "public이 붙은 getMoney를 ‘좁은’ 인터페이스라고 부르는 까닭은?",
@@ -2116,7 +2128,7 @@ WGF.problems = [
  },
  {
   "n": 134,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Caretaker 역(Main)이 Memento에 대해 할 수 있는 일로 옳은 것은?",
@@ -2131,7 +2143,7 @@ WGF.problems = [
  },
  {
   "n": 135,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Memento 패턴의 클래스 다이어그램(그림 18-4)에 대한 설명으로 옳은 것은?",
@@ -2146,7 +2158,7 @@ WGF.problems = [
  },
  {
   "n": 136,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Caretaker 역할과 Originator 역할을 나누는 이유’로 가장 알맞은 것은?",
@@ -2161,7 +2173,7 @@ WGF.problems = [
  },
  {
   "n": 137,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Memento를 몇 개 가질까?’와 ‘Memento의 유효기한은?’에 대한 설명으로 옳은 것은?",
@@ -2176,7 +2188,7 @@ WGF.problems = [
  },
  {
   "n": 138,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 관련 패턴 설명으로 옳은 것은?",
@@ -2191,7 +2203,7 @@ WGF.problems = [
  },
  {
   "n": 139,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "<code>java.io.Serializable</code> 직렬화로 Memento를 파일에 저장하는 것에 대한 교안의 주의로 옳은 것은?",
@@ -2206,7 +2218,7 @@ WGF.problems = [
  },
  {
   "n": 140,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 18-1] Caretaker 역은 좁은 인터페이스(API)를 통해서만 Memento 역을 조작할 수 있어요. Caretaker 역이 Memento 역을 자유롭게 조작할 수 있다면 어떤 단점이 있을까요?",
@@ -2222,7 +2234,7 @@ WGF.problems = [
  },
  {
   "n": 141,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-2] 예제에서는 소지금과 과일만이 상태를 결정하는 정보였어요. 그러나 저장해야 할 정보가 많으면 Memento 인스턴스를 저장하려고 큰 메모리 공간과 디스크 공간이 필요해요. 이 문제를 해결할 방법을 생각해 보세요.",
@@ -2237,7 +2249,7 @@ WGF.problems = [
  },
  {
   "n": 142,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-3] Memento 클래스에 <code>int number;</code> 필드를 추가해요. 다음 제어를 하려면 어떻게 구현하면 될까요?<br>· Memento 클래스는 number의 값을 얻거나 변경할 수 있다<br>· Gamer 클래스는 number의 값을 얻을 수 있지만 변경할 수는 없다<br>· Main 클래스는 number의 값을 얻을 수도 변경할 수도 없다",
@@ -2253,7 +2265,7 @@ WGF.problems = [
  },
  {
   "n": 143,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-4] Memento를 파일에 저장해 봅시다. Memento의 클래스 메서드로 다음 두 가지를 구현하세요. 직렬화(Serializable)는 쓰지 말고, Memento가 가진 정보를 줄 바꿈으로 구분한 문자열로 저장해요.<br>· <code>boolean saveToFile(String filename, Memento memento)</code>: 성공하면 true, 실패하면 false<br>· <code>Memento loadFromFile(String filename)</code>: 읽기에 실패하면 null",
@@ -2270,7 +2282,7 @@ WGF.problems = [
  },
  {
   "n": 144,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Main(Caretaker)에서 Memento 인스턴스가 필요할 때 하는 방법으로 옳은 것은?",
@@ -2285,7 +2297,7 @@ WGF.problems = [
  },
  {
   "n": 145,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그림판에서 사용자가 실수하면 Ctrl+Z로 몇 단계든 이전 상태로 되돌리고 싶다. 단, 그림 객체의 내부 필드를 바깥에 공개하고 싶지는 않다.”",
@@ -2300,7 +2312,7 @@ WGF.problems = [
  },
  {
   "n": 146,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주가 데이터가 바뀔 때마다 표, 꺾은선 그래프, 알림 창이 모두 함께 갱신되어야 한다. 앞으로 표시 방법은 더 늘어날 수 있다.”",
@@ -2315,7 +2327,7 @@ WGF.problems = [
  },
  {
   "n": 147,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "‘상태’를 다루는 방식에 대한 비교로 <b>틀린</b> 것은?",
@@ -2330,7 +2342,7 @@ WGF.problems = [
  },
  {
   "n": 148,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안 다섯 패턴의 등장인물을 바르게 짝지은 것은?",
@@ -3174,7 +3186,7 @@ WGF.problems = [
  },
  {
   "n": 203,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주문서를 화면용 HTML, 이메일용 텍스트, 인쇄용 PDF로 만들어야 한다. 주문서에 들어갈 내용과 순서는 같고 표현 형식만 다르다.”",
@@ -3189,7 +3201,7 @@ WGF.problems = [
  },
  {
   "n": 204,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“결제 프레임워크는 ‘결제 수단을 만들고 → 검증·등록한다’는 절차를 고정하고, 카드·계좌이체 등 실제 결제 수단 클래스는 앞으로 계속 늘어난다. 프레임워크 코드는 고치고 싶지 않다.”",
@@ -3204,7 +3216,7 @@ WGF.problems = [
  },
  {
   "n": 205,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "Factory Method와 Builder의 비교로 옳은 것은?",
@@ -3219,7 +3231,7 @@ WGF.problems = [
  },
  {
   "n": 206,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안 일곱 패턴 중 GoF 분류가 <b>생성 패턴</b>인 것을 모두 고른 것은?",
@@ -3234,7 +3246,7 @@ WGF.problems = [
  },
  {
   "n": 207,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "‘교체 가능성’이 드러난 장면으로 짝이 <b>맞지 않는</b> 것은?",
@@ -4127,7 +4139,7 @@ WGF.problems = [
  },
  {
   "n": 265,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "📝 세미나 슬라이드 ‘분리’에서 설계의 세 가지 분리 기준으로 든 것은?",
@@ -4142,7 +4154,7 @@ WGF.problems = [
  },
  {
   "n": 266,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "📝 세미나 필기에서 ‘관심사(SRP)’ 분리에 대해 적은 것으로 알맞은 것은?",
@@ -4157,7 +4169,7 @@ WGF.problems = [
  },
  {
   "n": 267,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "📝 세미나 ‘변하는 것의 분리 – Strategy’ 그림이 말하는 것은?",
@@ -4172,7 +4184,7 @@ WGF.problems = [
  },
  {
   "n": 268,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Bridge와 Strategy를 비교한 설명으로 옳은 것은?",
@@ -4187,7 +4199,7 @@ WGF.problems = [
  },
  {
   "n": 269,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“지도 앱의 길 찾기에서 ‘최단 거리’, ‘최소 환승’, ‘도보 우선’ 방식을 사용자가 고르면 바로 바꿔서 계산해야 한다.”",
@@ -4202,7 +4214,7 @@ WGF.problems = [
  },
  {
   "n": 270,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“리모컨(기본 리모컨, 음성 리모컨…)과 기기(TV, 에어컨…)가 계속 늘어난다. 모든 조합마다 클래스를 만들면 리모컨 수 × 기기 수만큼 클래스가 필요하다.”",
@@ -4214,5 +4226,901 @@ WGF.problems = [
   ],
   "ans": 2,
   "exp": "리모컨 쪽을 기능의 클래스 계층(Abstraction), 기기 쪽을 구현의 클래스 계층(Implementor)으로 나누고 리모컨이 기기를 필드로 가지면(impl), ‘리모컨 수 + 기기 수’만큼만 클래스가 필요해요."
+ },
+ {
+  "n": 271,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "Facade 패턴의 부제로 알맞은 것은?",
+  "choices": [
+   "복잡한 인스턴스를 조립한다",
+   "단순한 창구를 만든다",
+   "같은 것을 공유해서 낭비를 없앤다",
+   "중재자를 통해 처리한다"
+  ],
+  "ans": 1,
+  "exp": "Part 15 Facade의 부제는 ‘단순한 창구를 만든다’예요. ‘중재자를 통해 처리한다’는 Mediator(Part 16), ‘복잡한 인스턴스를 조립한다’는 Builder, ‘공유해서 낭비를 없앤다’는 Flyweight예요."
+ },
+ {
+  "n": 272,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "facade라는 낱말의 뜻으로 알맞은 것은?",
+  "choices": [
+   "다리",
+   "건물의 정면",
+   "중개인·조정자",
+   "원형·견본"
+  ],
+  "ans": 1,
+  "exp": "facade는 프랑스어 façade를 어원으로 하는 단어로 ‘건물의 정면’이라는 뜻이에요(‘파사드’라고 읽어요). 건물 뒤쪽이 아무리 복잡해도 손님은 정면 입구만 보고 들어가면 되죠. ‘조정자’는 mediator, ‘원형’은 prototype, ‘다리’는 bridge예요."
+ },
+ {
+  "n": 273,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "Facade 패턴이 필요해지는 상황으로 교안이 설명한 것은?",
+  "choices": [
+   "클래스가 많아지고 서로 얽혀, 올바른 순서로 호출하기 어려울 때",
+   "인스턴스를 꼭 하나만 만들어야 하는데 여러 곳에서 new를 할 때",
+   "같은 내용의 인스턴스를 많이 만들어 메모리가 부족해질 때",
+   "객체의 상태를 저장했다가 나중에 원래대로 되돌려야 할 때"
+  ],
+  "ans": 0,
+  "exp": "프로그램은 점점 커지고, 많은 클래스가 서로 연관되어 복잡해져요. 클래스를 쓰려면 관계를 이해하고 <b>올바른 순서로 메서드를 호출</b>해야 하죠. 그래서 처리를 위한 ‘창구’를 하나 준비해 두면, 많은 클래스를 개별적으로 제어하지 않아도 창구에 요청만 하면 돼요."
+ },
+ {
+  "n": 274,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Facade 역할이 하는 일로 알맞은 것은?",
+  "choices": [
+   "내부의 모든 클래스를 상속해서 하나의 큰 클래스로 합친다",
+   "내부 클래스들이 서로 직접 통신하도록 참조를 연결해 준다",
+   "외부의 요청을 저장해 두었다가 나중에 한꺼번에 실행한다",
+   "외부엔 간단한 API만 보이고, 내부 클래스를 차례로 쓴다"
+  ],
+  "ans": 3,
+  "exp": "Facade 패턴은 복잡하게 얽혀서 너저분한 세부 내용을 정리해 <b>높은 수준의 인터페이스(API)</b>를 제공해요. Facade 역은 외부에 간단한 API를 보여 주고, 내부에서는 각 클래스의 역할과 의존 관계를 고려해 <b>올바른 순서로</b> 클래스를 사용해요."
+ },
+ {
+  "n": 275,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "예제 프로그램(웹 페이지 작성) 클래스와 하는 일을 바르게 짝지은 것은?",
+  "choices": [
+   "Database: 메일 주소로 이름을 얻음 · HtmlWriter: HTML 작성 · PageMaker: 웹 페이지 작성 창구",
+   "Database: 메일 주소로 이름을 얻음 · HtmlWriter: 웹 페이지 작성 창구 · PageMaker: HTML 작성",
+   "Database: HTML 작성 · HtmlWriter: 웹 페이지 작성 창구 · PageMaker: 메일 주소로 이름을 얻음",
+   "Database: 웹 페이지 작성 창구 · HtmlWriter: 메일 주소로 이름을 얻음 · PageMaker: HTML 작성"
+  ],
+  "ans": 0,
+  "exp": "표 15-1이에요. Database는 이메일 주소에서 사용자 이름을 얻는 클래스, HtmlWriter는 HTML 파일을 작성하는 클래스, PageMaker는 이메일 주소로 사용자의 웹 페이지를 작성하는 클래스(Facade 역)예요. Main은 동작 테스트용이고 이름 없는 패키지에 있어요."
+ },
+ {
+  "n": 276,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Database.getProperties(\"maildata\")가 하는 일로 옳은 것은?",
+  "choices": [
+   "maildata.html 파일을 만들고 사용자 이름을 한 줄씩 써 넣는다",
+   "Database 인스턴스를 하나만 만들어 두고 그것을 그대로 돌려준다",
+   "maildata.txt를 읽어 주소=이름 쌍을 담은 Properties를 준다",
+   "maildata라는 DB 서버에 접속해 SQL로 사용자 목록을 가져온다"
+  ],
+  "ans": 2,
+  "exp": "데이터베이스 이름 뒤에 <code>.txt</code>를 붙인 파일(maildata.txt)을 <code>Properties.load</code>로 읽어서 돌려줘요. Database는 java.util.Properties를 간이 데이터베이스로 보고, ‘이메일 주소=이름’ 세트를 데이터 파일로 관리해요.",
+  "code": "public static Properties getProperties(String dbname) throws IOException {\n    String filename = dbname + \".txt\";\n    Properties prop = new Properties();\n    prop.load(new FileReader(filename));\n    return prop;\n}"
+ },
+ {
+  "n": 277,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Database와 PageMaker의 생성자가 <code>private</code>인 이유로 가장 알맞은 것은?",
+  "choices": [
+   "인스턴스를 하나만 만들어 getInstance로 꺼내 쓰게 하려고",
+   "static 메서드만 쓰므로 인스턴스를 만들 필요가 없어서",
+   "하위 클래스가 생성자를 오버라이드해서 동작을 바꾸게 하려고",
+   "같은 패키지의 클래스만 인스턴스를 만들 수 있게 하려고"
+  ],
+  "ans": 1,
+  "exp": "Database는 Properties의 인스턴스를 만들지 않고 static 메서드 getProperties로 얻고, PageMaker도 static 메서드 makeWelcomePage만 제공해요. 인스턴스가 필요 없으므로 <code>private</code> 생성자로 <code>new</code>를 막아 두었어요. getInstance로 하나만 만드는 것은 Singleton이고, private 생성자는 같은 패키지에서도 new할 수 없어요."
+ },
+ {
+  "n": 278,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "HtmlWriter에 숨겨진 ‘제약’으로 교안이 지적한 것은?",
+  "choices": [
+   "title 메서드를 가장 먼저 호출해야 한다",
+   "close 메서드를 가장 먼저 호출해야 한다",
+   "paragraph는 한 번만 호출할 수 있다",
+   "mailto는 link보다 먼저 호출할 수 없다"
+  ],
+  "ans": 0,
+  "exp": "title은 <code>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;…&lt;body&gt;</code>까지 출력하므로 <b>가장 먼저</b> 호출해야 올바른 HTML이 돼요. 이런 제약은 HtmlWriter 코드만 봐서는 드러나지 않아요. 창구인 PageMaker가 이 제약을 지키도록 작성되어 있어서, 사용하는 쪽은 신경 쓰지 않아도 돼요."
+ },
+ {
+  "n": 279,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "HtmlWriter의 mailto(\"hyuki@example.com\", \"Hiroshi Yuki\")가 출력하는 한 줄은?",
+  "choices": [
+   "<code>&lt;p&gt;&lt;a href=\"hyuki@example.com\"&gt;Hiroshi Yuki&lt;/a&gt;&lt;/p&gt;</code>",
+   "<code>&lt;p&gt;&lt;a href=\"mailto:hyuki@example.com\"&gt;Hiroshi Yuki&lt;/a&gt;&lt;/p&gt;</code>",
+   "<code>&lt;p&gt;&lt;a mailto=\"hyuki@example.com\"&gt;Hiroshi Yuki&lt;/a&gt;&lt;/p&gt;</code>",
+   "<code>&lt;a href=\"mailto:hyuki@example.com\"&gt;&lt;p&gt;Hiroshi Yuki&lt;/p&gt;&lt;/a&gt;</code>"
+  ],
+  "ans": 1,
+  "exp": "mailto는 <code>link(\"mailto:\" + mailaddr, username)</code>을 부르고, link는 <code>paragraph(\"&lt;a href=…&gt;\" + caption + \"&lt;/a&gt;\")</code>를 불러요. paragraph가 <code>&lt;p&gt;…&lt;/p&gt;</code>로 감싸므로 링크가 문단 안에 들어가요. HtmlWriter 안에서도 메서드끼리 서로 호출하며 일을 나눠요. (Java로 실행해 확인했어요.)",
+  "code": "public void link(String href, String caption) throws IOException {\n    paragraph(\"<a href=\\\"\" + href + \"\\\">\" + caption + \"</a>\");\n}\npublic void mailto(String mailaddr, String username) throws IOException {\n    link(\"mailto:\" + mailaddr, username);\n}"
+ },
+ {
+  "n": 280,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "PageMaker 클래스에서 외부에 공개된(public) 메서드는?",
+  "choices": [
+   "생성자 PageMaker()와 makeWelcomePage",
+   "title, paragraph, link, mailto, close",
+   "getProperties와 makeWelcomePage 두 개",
+   "makeWelcomePage 단 하나"
+  ],
+  "ans": 3,
+  "exp": "PageMaker에 정의된 public 메서드는 <b>makeWelcomePage뿐</b>이에요. 이메일 주소와 출력 파일 이름을 지정하기만 하면 웹 페이지가 만들어져요. HtmlWriter의 메서드를 호출하는 복잡한 부분은 PageMaker가 도맡고, 외부에는 메서드 하나만 보여 줘요. 이것이 단순한 창구예요. 생성자는 private이에요."
+ },
+ {
+  "n": 281,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "makeWelcomePage 안에서 일어나는 일의 순서로 옳은 것은?",
+  "choices": [
+   "HtmlWriter 생성 → close → Database로 이름 얻기 → title → paragraph → mailto",
+   "Database로 이름 얻기 → title → close → HtmlWriter 생성 → paragraph → mailto",
+   "title → Database로 이름 얻기 → HtmlWriter 생성 → mailto → paragraph → close",
+   "Database로 이름 얻기 → HtmlWriter 생성 → title → paragraph 2번 → mailto → close"
+  ],
+  "ans": 3,
+  "exp": "먼저 <code>Database.getProperties(\"maildata\")</code>로 이름을 얻고, <code>new HtmlWriter(new FileWriter(filename))</code>를 만든 뒤 title → paragraph(\"Welcome to…\") → paragraph(\"Nice to meet you!\") → mailto → close 순서로 호출해요. 이 ‘올바른 순서’를 Facade가 책임지기 때문에 Main은 순서를 몰라도 돼요."
+ },
+ {
+  "n": 282,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "Main 클래스가 웹 페이지를 만들려고 작성한 코드는?",
+  "choices": [
+   "Database, HtmlWriter, PageMaker를 차례로 new 해서 부르는 여러 줄",
+   "<code>new PageMaker().makeWelcomePage(주소, \"welcome.html\");</code> 한 줄",
+   "HtmlWriter의 title, paragraph, mailto, close를 부르는 네 줄",
+   "<code>PageMaker.makeWelcomePage(주소, \"welcome.html\");</code> 한 줄"
+  ],
+  "ans": 3,
+  "exp": "Main은 pagemaker 패키지의 PageMaker만 이용해요. 내용은 <code>PageMaker.makeWelcomePage(\"hyuki@example.com\", \"welcome.html\");</code> 단 한 줄뿐이에요. static 메서드이고 생성자가 private이므로 <code>new PageMaker()</code>는 쓸 수 없어요."
+ },
+ {
+  "n": 283,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Main을 실행했을 때 콘솔에 출력되는 결과는?",
+  "choices": [
+   "아무것도 출력되지 않고, 파일 welcome.html만 조용히 만들어진다",
+   "<code>welcome.html is created for Hiroshi Yuki (hyuki@example.com)</code>",
+   "<code>welcome.html is created for hyuki@example.com (Hiroshi Yuki)</code>",
+   "<code>Hiroshi Yuki's web page is created for hyuki@example.com</code>"
+  ],
+  "ans": 2,
+  "exp": "makeWelcomePage 마지막 줄 <code>System.out.println(filename + \" is created for \" + mailaddr + \" (\" + username + \")\")</code>이 출력돼요(그림 15-4). 이후 welcome.html을 브라우저로 열면 ‘Hiroshi Yuki's web page’ 제목과 두 문단, 이름 링크가 보여요. (Java로 실행해 확인했어요.)"
+ },
+ {
+  "n": 284,
+  "ch": 7,
+  "lv": 3,
+  "t": "mc",
+  "q": "maildata.txt에 없는 주소로 <code>makeWelcomePage(\"nobody@example.com\", \"x.html\")</code>을 부르면?",
+  "choices": [
+   "NullPointerException으로 프로그램이 바로 멈춘다",
+   "IOException이 발생해 catch 블록에서 스택 트레이스가 출력된다",
+   "x.html은 만들어지지 않고 아무것도 출력되지 않는다",
+   "예외 없이 x.html이 만들어지고, 이름 자리에 null이 들어간다"
+  ],
+  "ans": 3,
+  "exp": "<code>Properties.getProperty</code>는 키가 없으면 <code>null</code>을 돌려줘요. 문자열 연결에서 null은 \"null\"로 바뀌므로 ‘null's web page’라는 페이지가 만들어지고 <code>x.html is created for nobody@example.com (null)</code>이 출력돼요(Java로 확인). 창구를 쓰는 쪽이 신경 쓰지 않도록, 이런 예외 상황 처리도 Facade 안에 넣어 두면 좋아요."
+ },
+ {
+  "n": 285,
+  "ch": 7,
+  "lv": 1,
+  "t": "mc",
+  "q": "Facade 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "Facade: HtmlWriter · 그 밖의 많은 배역: Database, PageMaker · Client: Main",
+   "Facade: Main · 그 밖의 많은 배역: PageMaker · Client: Database, HtmlWriter",
+   "Facade: PageMaker · 그 밖의 많은 배역: Database, HtmlWriter · Client: Main",
+   "Facade: Database · 그 밖의 많은 배역: HtmlWriter, Main · Client: PageMaker"
+  ],
+  "ans": 2,
+  "exp": "Facade(정면) 역은 시스템을 구성하는 많은 역을 위한 ‘단순한 창구’로 PageMaker가 맡았어요. 시스템을 구성하는 그 밖의 많은 배역은 Database와 HtmlWriter, Facade를 이용하는 Client(의뢰인) 역은 Main이에요."
+ },
+ {
+  "n": 286,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘시스템을 구성하는 그 밖의 많은 배역’에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "각자의 일을 하며, Facade를 신경 쓰지도 호출하지도 않는다",
+   "Facade를 상속해서 Facade의 메서드를 하나씩 오버라이드한다",
+   "Facade가 없으면 동작하지 않도록 모두 Facade를 필드로 가진다",
+   "Client가 직접 쓰지 못하게 모두 Facade의 내부 클래스로 둔다"
+  ],
+  "ans": 0,
+  "exp": "그 밖의 많은 배역은 각자의 일을 하고, Facade에 대해서는 신경 쓰지 않아요. Facade로부터 호출을 받고 일하지만, 수많은 다른 배역에서 Facade를 <b>호출하는 경우는 없어요</b>. 호출 방향이 Facade → 내부 한쪽뿐이에요."
+ },
+ {
+  "n": 287,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "GoF 책 기준으로 Client 역에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Facade 패턴을 이용하지만, Facade 패턴 안에는 포함되지 않는다",
+   "Facade 역과 같은 클래스여야 하며, Facade를 상속해서 만든다",
+   "시스템 내부의 모든 클래스를 직접 알고 순서대로 호출해야 한다",
+   "Facade로부터 호출을 받아 일하는 내부 배역 중 하나이다"
+  ],
+  "ans": 0,
+  "exp": "Client(의뢰인) 역은 Facade 패턴을 이용해요. 교안은 GoF 책(부록 D)에서 Client가 Facade 패턴 안에 포함되지 않는다고 덧붙여요. 예제에서는 Main 클래스가 이 역할을 맡았어요."
+ },
+ {
+  "n": 288,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안이 말한 Facade 역할의 핵심은?",
+  "choices": [
+   "인스턴스 수를 하나로 제한하는 것",
+   "클래스 수를 늘려 역할을 나누는 것",
+   "인터페이스(API) 수를 줄이는 것",
+   "모든 메서드를 public으로 공개하는 것"
+  ],
+  "ans": 2,
+  "exp": "여기서 핵심은 <b>인터페이스(API) 수를 줄이는 것</b>이에요. 클래스와 메서드가 많이 보이면 프로그래머는 무엇을 써야 할지 망설이게 되고, 호출 순서에도 주의해야 해요. 주의해야 한다는 것은 틀리기 쉽다는 말이기도 하죠."
+ },
+ {
+  "n": 289,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘API의 수가 적다’는 것을 교안은 무엇이라고 표현했나요?",
+  "choices": [
+   "외부와의 결합이 느슨하다",
+   "외부와의 결합이 강하다",
+   "내부 클래스끼리 강하게 결합한다",
+   "상속 계층이 깊어진다"
+  ],
+  "ans": 0,
+  "exp": "인터페이스(API)의 수가 적다는 것은 <b>외부와의 결합이 느슨하다</b>고도 표현할 수 있어요. 외부와의 결합이 느슨하면 패키지(클래스의 집합)를 부품으로 재사용하기 쉬워져요."
+ },
+ {
+  "n": 290,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "메서드나 필드를 너무 많이 public으로 선언하면 생기는 문제는?",
+  "choices": [
+   "같은 패키지 안에서는 public 메서드를 호출할 수 없게 된다",
+   "다른 클래스가 마음대로 쓰거나 바꾸게 되어 클래스 내부를 수정하기 어려워진다",
+   "public 필드는 자동으로 final이 되어 값을 바꿀 수 없게 된다",
+   "컴파일러가 public 메서드를 모두 인라인해서 실행 속도가 느려진다"
+  ],
+  "ans": 1,
+  "exp": "너무 많은 메서드를 public으로 선언하면 클래스 내부를 수정하기 어려워요. 필드도 마찬가지로, 부주의하게 public으로 하면 다른 클래스가 그 필드를 마음대로 참조하거나 변경하므로 클래스를 고치기 어려워져요. 패키지도 마찬가지로 어느 클래스를 public으로 할지 잘 생각해야 해요."
+ },
+ {
+  "n": 291,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘재귀적인 Facade 패턴의 적용’이란?",
+  "choices": [
+   "Facade의 메서드가 자기 자신을 계속 호출해서 처리를 반복한다",
+   "Facade를 상속한 하위 Facade를 만들어 기능을 하나씩 늘려 간다",
+   "Facade를 가진 클래스 집합 여럿을 모아 그 위에 다시 Facade를 둔다",
+   "Facade 인스턴스를 복사해서 똑같은 창구를 여러 개 만들어 둔다"
+  ],
+  "ans": 2,
+  "exp": "클래스보다 큰 단위인 패키지로 눈을 돌리면, Facade 역을 맡은 클래스 집합이 여러 개 있을 때 그것들을 모아 <b>새로운 Facade 역</b>을 도입할 수 있어요. 많은 클래스와 패키지를 가진 큰 시스템에서 요소요소에 Facade를 두면 시스템이 더 편리해져요."
+ },
+ {
+  "n": 292,
+  "ch": 7,
+  "lv": 3,
+  "t": "mc",
+  "q": "교안이 말한 ‘프로그래머가 Facade를 만들지 않는 이유 – 심리적 요인’으로 알맞은 것은?",
+  "choices": [
+   "Facade를 만들면 클래스 수가 줄어 프로그램이 오히려 느려진다",
+   "내부를 다 알고 있거나, 아는 척하려고 창구를 만들지 않는다",
+   "Java 문법상 static 메서드만 가진 클래스는 만들 수 없다",
+   "Facade를 쓰면 내부 클래스를 따로 테스트할 방법이 사라진다"
+  ],
+  "ans": 1,
+  "exp": "숙련된 프로그래머는 시스템 내용이 머릿속에 모두 들어 있어 창구가 필요 없다고 느끼거나, 다른 프로그래머에게 ‘아는 척’을 하려고 창구를 만들지 않을 수 있어요. 교안은 ‘이 클래스를 호출하기 전에 이쪽을 호출해야지’라고 말한다면 Facade를 도입할 신호이며, 노하우는 머릿속이 아니라 <b>코드로 표현</b>해야 한다고 해요."
+ },
+ {
+  "n": 293,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Facade와 관련된 패턴 설명으로 옳은 것은?",
+  "choices": [
+   "Facade 역은 반드시 Prototype 패턴으로 복사해서 만들어야 한다",
+   "Facade와 Mediator는 둘 다 양방향으로 통신하는 패턴이다",
+   "Facade 역은 Strategy처럼 실행 중에 알고리즘을 갈아 끼운다",
+   "Abstract Factory는 객체 생성에 대한 Facade로 볼 수 있다"
+  ],
+  "ans": 3,
+  "exp": "Abstract Factory(Part 8)는 ‘객체를 생성하려면 이것만 호출하면 OK’라는 API를 제공하므로 객체 생성에 대한 Facade로 볼 수 있어요. 또 Facade 역은 Singleton(Part 5)으로 만들어질 수 있어요. Mediator와 비교하면 <b>Facade는 단방향, Mediator는 양방향</b>이에요."
+ },
+ {
+  "n": 294,
+  "ch": 7,
+  "lv": 2,
+  "t": "mc",
+  "q": "Facade 역을 Singleton으로 만드는 이유로 가장 알맞은 것은?",
+  "choices": [
+   "창구는 시스템에 하나만 있으면 충분한 경우가 많기 때문에",
+   "창구를 여러 개 복사해 두어야 동시에 요청을 처리할 수 있어서",
+   "Singleton으로 만들어야만 static 메서드를 쓸 수 있어서",
+   "Singleton이 아니면 내부 클래스를 호출할 수 없어서"
+  ],
+  "ans": 0,
+  "exp": "관련 패턴에서 ‘Facade 역은 Singleton 패턴으로 만들어질 수 있다’고 해요. 창구는 시스템에 하나만 있으면 충분한 경우가 많아요. 예제의 PageMaker는 아예 인스턴스를 만들지 않고 static 메서드로 창구를 제공했어요."
+ },
+ {
+  "n": 295,
+  "ch": 7,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 15-1] 클래스 설계자는 앞으로의 확장이나 프로그램 개선에 대비해 PageMaker 클래스만 pagemaker 패키지 밖에서 이용할 수 있게 하고 싶어요. Database 클래스와 HtmlWriter 클래스를 pagemaker 패키지 밖에서 이용할 수 없게 하려면 예제 프로그램을 어떻게 바꿔야 할까요?",
+  "answer": "// Database와 HtmlWriter의 클래스 선언에서 public을 뗀다(패키지 전용, package-private).\npackage pagemaker;\nclass Database {              // public 삭제\n    ...\n}\n\npackage pagemaker;\nclass HtmlWriter {            // public 삭제\n    ...\n}\n\n// PageMaker는 같은 pagemaker 패키지이므로 그대로 사용할 수 있다.\n// 패키지 밖의 Main에서 import pagemaker.Database; 를 쓰면\n// \"Database is not public in pagemaker; cannot be accessed from outside package\" 컴파일 에러.",
+  "kw": [
+   "public 삭제",
+   "package-private",
+   "같은 패키지",
+   "PageMaker만 public",
+   "컴파일 에러"
+  ],
+  "exp": "클래스 선언에 접근 제어자를 붙이지 않으면 <b>같은 패키지 안에서만</b> 쓸 수 있어요. 이렇게 하면 외부에 보이는 것은 PageMaker 하나뿐이라, 나중에 Database나 HtmlWriter를 마음대로 고쳐도 패키지 밖의 코드는 영향을 받지 않아요. Java로 확인해 보니 패키지 밖에서 Database를 import하면 컴파일 에러가 나요."
+ },
+ {
+  "n": 296,
+  "ch": 7,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 15-2] maildata.txt에 포함된 사용자의 이메일 주소 링크 페이지를 만드는 makeLinkPage 메서드를 PageMaker 클래스에 추가하세요. 호출은 <code>PageMaker.makeLinkPage(\"linkpage.html\");</code>처럼 하고, 실행하면 <code>linkpage.html is created.</code>가 출력되어야 해요.",
+  "answer": "public static void makeLinkPage(String filename) {\n    try {\n        HtmlWriter writer = new HtmlWriter(new FileWriter(filename));\n        writer.title(\"Link page\");\n        Properties mailprop = Database.getProperties(\"maildata\");\n        Enumeration en = mailprop.propertyNames();\n        while (en.hasMoreElements()) {\n            String mailaddr = (String) en.nextElement();\n            String username = mailprop.getProperty(mailaddr, \"(unknown)\");\n            writer.mailto(mailaddr, username);\n        }\n        writer.close();\n        System.out.println(filename + \" is created.\");\n    } catch (IOException e) {\n        e.printStackTrace();\n    }\n}\n// import java.util.Enumeration; 추가",
+  "kw": [
+   "static",
+   "title",
+   "propertyNames",
+   "mailto",
+   "close",
+   "is created."
+  ],
+  "exp": "창구(PageMaker)에 메서드를 하나 더 추가하는 것뿐이고, Database와 HtmlWriter는 그대로 재사용해요. title을 먼저 부르고 close로 끝내는 ‘올바른 순서’도 창구 안에서 지켜요. Java로 실행하면 사용자 4명의 mailto 링크가 담긴 linkpage.html이 만들어져요. 다만 Properties는 해시 기반이라 <b>링크 순서는 파일에 적힌 순서와 다를 수 있어요</b>(확인했을 때 Hong Gildong이 먼저 나왔어요)."
+ },
+ {
+  "n": 297,
+  "ch": 7,
+  "lv": 2,
+  "t": "self",
+  "q": "Facade 패턴을 쓰지 않았다면 Main에서 웹 페이지를 만들기 위해 무엇을 알고 있어야 했을지 설명하고, Facade를 쓰면 무엇이 달라지는지 정리해 보세요.",
+  "answer": "Facade가 없다면 Main이 직접\n- Database.getProperties(\"maildata\")로 이름을 얻고\n- new HtmlWriter(new FileWriter(filename))를 만들고\n- title → paragraph → paragraph → mailto → close 순서를 지켜야 한다\n  (title을 가장 먼저 불러야 한다는 숨은 제약까지 알아야 한다).\n같은 기능이 여러 곳에서 필요하면 이 순서가 곳곳에 복사된다.\n\nFacade(PageMaker)를 쓰면 Main은 makeWelcomePage 한 줄만 알면 된다.\n내부 클래스나 호출 순서가 바뀌어도 PageMaker만 고치면 되고,\n외부와의 결합이 느슨해져 pagemaker 패키지를 부품으로 재사용하기 쉬워진다.",
+  "kw": [
+   "Database",
+   "HtmlWriter",
+   "호출 순서",
+   "title 먼저",
+   "한 줄",
+   "결합이 느슨"
+  ],
+  "exp": "Facade의 효과는 ‘외부가 알아야 할 것’을 줄이는 거예요. 알아야 할 API와 순서가 줄면 틀릴 일도 줄고, 내부를 고칠 때 바깥이 영향을 덜 받아요."
+ },
+ {
+  "n": 298,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Mediator 패턴의 부제로 알맞은 것은?",
+  "choices": [
+   "상태 변화를 알려 준다",
+   "상태를 저장한다",
+   "중재자를 통해 처리한다",
+   "단순한 창구를 만든다"
+  ],
+  "ans": 2,
+  "exp": "Part 16 Mediator의 부제는 ‘중재자를 통해 처리한다’예요. ‘단순한 창구’는 Facade, ‘상태 변화를 알려 준다’는 Observer, ‘상태를 저장한다’는 Memento예요."
+ },
+ {
+  "n": 299,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Mediator 패턴에서 ‘중재자’와 ‘각 멤버’를 부르는 이름은?",
+  "choices": [
+   "facade(정면)와 client(의뢰인)",
+   "subject(관찰 대상)와 observer(관찰자)",
+   "mediator(조정자)와 colleague(동료)",
+   "originator(작성자)와 caretaker(관리인)"
+  ],
+  "ans": 2,
+  "exp": "Mediator 패턴에서 ‘중재자’는 mediator(조정자), ‘각 멤버’는 colleague(동료)라고 해요. 교안은 GoF 책에서 사용된 용어를 그대로 써요."
+ },
+ {
+  "n": 300,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "교안의 ‘갈등을 빚는 그룹’ 이야기에서 중재자가 정한 규칙은?",
+  "choices": [
+   "멤버끼리 서로 직접 지시하고, 중재자는 결과만 기록해 둔다",
+   "멤버는 모두 중재자에게만 보고하고, 중재자만 멤버에게 지시한다",
+   "가장 경험 많은 멤버가 다른 멤버에게 직접 지시를 내린다",
+   "멤버는 모두 같은 일을 하고, 서로 상황을 공유하지 않는다"
+  ],
+  "ans": 1,
+  "exp": "멤버 10명이 서로 지시하면서 대혼란이 생겼는데, 중재자가 ‘모두 저에게 상황을 보고하세요. 그러면 제가 모든 것을 고려해 지시를 내리겠습니다’라고 했어요. 그 결과 <b>멤버는 중재자에게만 보고하고, 중재자만 멤버에게 지시</b>하게 되었고, 멤버끼리 살피거나 지시하는 일은 없어졌어요."
+ },
+ {
+  "n": 301,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Mediator 패턴이 등장할 차례로 교안이 말한 상황은?",
+  "choices": [
+   "알고리즘을 실행 중에 바꿔 끼우고 싶을 때",
+   "같은 객체를 여러 곳에서 공유하고 싶을 때",
+   "다수의 객체 사이에서 조정해야 할 때",
+   "한 객체의 상태를 저장했다가 되돌릴 때"
+  ],
+  "ans": 2,
+  "exp": "<b>다수의 객체 사이에서 조정해야 할 때</b>가 Mediator 패턴이 등장할 차례예요. 개별 객체가 서로 통신하는 것이 아니라 ‘의지가 되는 중재자’를 두고 그 중재자하고만 통신하도록 해요. 그리고 표시 컨트롤 로직은 중재자 안에만 기술해요."
+ },
+ {
+  "n": 302,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "예제 프로그램(로그인 대화상자)이 게스트 로그인일 때의 상태로 옳은 것은?",
+  "choices": [
+   "사용자 이름·패스워드는 비활성, OK 버튼은 활성",
+   "사용자 이름만 활성, 패스워드와 OK 버튼은 비활성",
+   "모든 입력란과 OK, Cancel 버튼이 비활성",
+   "사용자 이름·패스워드는 활성, OK 버튼은 비활성"
+  ],
+  "ans": 0,
+  "exp": "게스트 로그인이 선택되어 있으면 사용자 이름과 패스워드가 ‘비활성화’되어 입력할 수 없고, OK 버튼은 항상 ‘활성화’돼요. Cancel 버튼은 언제나 활성이에요. (Java로 실행해 초기 상태를 확인했어요.)"
+ },
+ {
+  "n": 303,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "사용자 로그인을 선택하고 사용자 이름에 ‘Y’ 한 글자만 입력했을 때 상태는?",
+  "choices": [
+   "패스워드는 활성, OK 버튼은 비활성",
+   "패스워드는 비활성, OK 버튼은 활성",
+   "패스워드와 OK 버튼 모두 비활성",
+   "패스워드와 OK 버튼 모두 활성"
+  ],
+  "ans": 0,
+  "exp": "그림 16-3이에요. 사용자 이름에 문자가 하나라도 입력되면 패스워드는 활성화되지만, 패스워드가 비어 있으므로 OK 버튼은 아직 비활성이에요. 패스워드에도 문자가 들어가면 OK가 활성화돼요(그림 16-4)."
+ },
+ {
+  "n": 304,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "패스워드가 입력된 상태에서 사용자 이름을 지우면 어떻게 되나요?",
+  "choices": [
+   "OK 버튼은 그대로 활성이고 패스워드만 비활성화된다",
+   "패스워드는 그대로 활성이고 OK 버튼만 비활성화된다",
+   "아무것도 바뀌지 않고 이전 상태를 그대로 유지한다",
+   "패스워드와 OK 버튼이 모두 비활성화된다"
+  ],
+  "ans": 3,
+  "exp": "그림 16-6이에요. 패스워드가 입력되어 있어도 사용자 이름이 비면 userpassChanged의 else 쪽으로 가서 textPass와 buttonOk가 모두 비활성화돼요. (Java로 실행해 확인했어요.)"
+ },
+ {
+  "n": 305,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안이 이 로직을 각 클래스(라디오 버튼, 텍스트 필드, 버튼)에 나눠 쓰면 안 된다고 한 이유는?",
+  "choices": [
+   "객체끼리 서로를 통제하게 되고, 코드가 흩어져 디버깅이 어려워서",
+   "AWT의 각 컴포넌트 클래스는 final이라 하위 클래스를 못 만들어서",
+   "각 클래스에 로직을 넣으면 실행 속도가 느려져 화면이 멈춰서",
+   "각 클래스가 서로 다른 패키지에 있어 메서드를 호출할 수 없어서"
+  ],
+  "ans": 0,
+  "exp": "로직을 각 클래스에 분산시키면 객체가 서로 연관되어 서로를 통제하는 상황에 빠져요. 비슷한 코드가 각 클래스에 제각각 기술되므로 작성과 디버깅이 어렵고, 이메일 주소 입력란 하나만 추가해도 큰일이에요."
+ },
+ {
+  "n": 306,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Mediator 인터페이스에 선언된 두 메서드와 역할을 바르게 짝지은 것은?",
+  "choices": [
+   "createColleagues: 관리할 멤버 생성 · colleagueChanged: 멤버가 상담을 요청",
+   "setMediator: 중재자를 기억 · colleagueChanged: 중재자를 새로 만듦",
+   "createColleagues: 멤버에게 활성/비활성 지시 · colleagueChanged: 멤버 생성",
+   "setMediator: 관리할 멤버 생성 · setColleagueEnabled: 멤버가 상담을 요청"
+  ],
+  "ans": 0,
+  "exp": "createColleagues는 Mediator가 관리할 멤버(버튼, 텍스트 필드 등)를 생성하는 메서드, colleagueChanged는 멤버인 Colleague가 호출하는 메서드로 중재자에게 ‘상담’을 요청하는 것에 해당해요. setMediator와 setColleagueEnabled는 Colleague 인터페이스의 메서드예요.",
+  "code": "public interface Mediator {\n    public abstract void createColleagues();\n    public abstract void colleagueChanged();\n}"
+ },
+ {
+  "n": 307,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Colleague 인터페이스의 setColleagueEnabled(boolean enabled)에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "중재자에게서 내려오는 ‘지시’로, 활성/비활성을 스스로 판단하지 않고 중재자 판단에 따른다",
+   "Colleague가 중재자에게 상태 변화를 알리는 ‘보고’로, 상담을 요청하는 메서드다",
+   "Colleague가 다른 Colleague의 활성 상태를 직접 바꾸려고 부르는 메서드다",
+   "중재자를 기억하는 메서드로, 이 메서드의 인수가 나중에 상담할 상대가 된다"
+  ],
+  "ans": 0,
+  "exp": "setColleagueEnabled는 중재자로부터 내려오는 ‘지시’예요. true면 자기 자신을 활성 상태로, false면 비활성 상태로 만들어요. 자신이 활성이어야 하는지를 <b>스스로 판단하는 것이 아니라 중재자의 판단에 따라</b> 결정함을 나타내요. ‘보고’는 colleagueChanged, ‘기억’은 setMediator예요."
+ },
+ {
+  "n": 308,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "setMediator 메서드의 의미로 교안이 설명한 것은?",
+  "choices": [
+   "‘다른 멤버를 기억해 주세요’라는 의미로, 멤버끼리 직접 통신할 때 쓴다",
+   "‘내가 중재자니까 기억해 주세요’라는 의미로, 받은 인스턴스는 나중에 상담할 때 쓴다",
+   "‘상태가 바뀌었어요’라는 의미로, 중재자에게 상담을 요청할 때 쓴다",
+   "‘나를 중재자로 바꿔 주세요’라는 의미로, Colleague가 중재자 역할을 넘겨받는다"
+  ],
+  "ans": 1,
+  "exp": "setMediator는 Mediator를 구현한 LoginFrame이 ‘내가 중재자니까 기억해 주세요’라는 의미로 호출해요. 인수로 받은 인스턴스는 나중에 상담이 필요할 때(colleagueChanged를 호출할 때) 써요."
+ },
+ {
+  "n": 309,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "ColleagueButton의 선언 <code>class ColleagueButton extends Button implements Colleague</code>에서 알 수 있는 것은?",
+  "choices": [
+   "Colleague의 하위 클래스이면서 Button 인터페이스를 구현한다",
+   "Button의 하위 클래스이면서 Colleague 인터페이스를 구현한다",
+   "Button을 필드로 가지고 Colleague에게 일을 위임하는 구조이다",
+   "Button과 Colleague 두 클래스를 동시에 상속하는 다중 상속이다"
+  ],
+  "ans": 1,
+  "exp": "Java의 클래스는 여러 클래스를 확장(extends)할 수 없지만, 여러 인터페이스를 구현(implements)할 수는 있어요. ColleagueButton은 AWT의 Button 기능을 물려받으면서 Colleague로서 중재자와 협조해요. ColleagueTextField는 TextListener도, ColleagueCheckbox는 ItemListener도 함께 구현해요."
+ },
+ {
+  "n": 310,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "ColleagueTextField의 setColleagueEnabled가 setEnabled 외에 하는 일은?",
+  "choices": [
+   "활성이면 배경을 흰색, 비활성이면 밝은 회색으로 바꾼다",
+   "활성이 되면 중재자에게 colleagueChanged를 호출한다",
+   "비활성이 되면 입력된 문자열을 모두 지운다",
+   "비활성이면 텍스트 필드를 화면에서 숨긴다"
+  ],
+  "ans": 0,
+  "exp": "<code>setBackground(enabled ? Color.white : Color.lightGray);</code>로 활성 시에는 배경색을 흰색, 비활성 시에는 밝은 회색으로 바꿔요. 입력 내용을 지우거나 숨기지는 않아요.",
+  "code": "@Override\npublic void setColleagueEnabled(boolean enabled) {\n    setEnabled(enabled);\n    setBackground(enabled ? Color.white : Color.lightGray);\n}"
+ },
+ {
+  "n": 311,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "ColleagueTextField의 textValueChanged가 하는 일은?",
+  "choices": [
+   "문자열이 바뀌면 패스워드 필드의 활성 상태를 직접 바꾼다",
+   "문자열이 바뀌면 OK 버튼의 setColleagueEnabled를 부른다",
+   "문자열이 바뀌면 그 내용을 maildata.txt에 저장해 둔다",
+   "문자열이 바뀌면 중재자의 colleagueChanged()를 부른다"
+  ],
+  "ans": 3,
+  "exp": "textValueChanged는 TextListener 인터페이스의 메서드로, 텍스트 내용이 바뀌면 AWT 프레임워크가 호출해요. 예제에서는 다른 멤버를 직접 건드리지 않고 <b>중재자에게만</b> ‘문자열이 바뀌었다’고 알려요. 판단은 중재자가 해요."
+ },
+ {
+  "n": 312,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "예제에서 ColleagueCheckbox가 실제로 사용되는 모습은?",
+  "choices": [
+   "CheckboxGroup으로 묶여 라디오 버튼으로 쓰인다",
+   "여러 개를 함께 체크할 수 있는 체크 박스로 쓰인다",
+   "패스워드 입력란 옆에서 ‘보이기’ 토글로 쓰인다",
+   "OK·Cancel 버튼을 대신하는 확인 상자로 쓰인다"
+  ],
+  "ans": 0,
+  "exp": "ColleagueCheckbox는 java.awt.Checkbox의 하위 클래스지만, 예제에서는 CheckboxGroup을 사용해 <b>라디오 버튼</b>으로 쓰여요. 상태 변화는 ItemListener의 itemStateChanged로 파악해 중재자에게 알려요."
+ },
+ {
+  "n": 313,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "LoginFrame 생성자에서 하는 일에 포함되지 <b>않는</b> 것은?",
+  "choices": [
+   "각 Colleague끼리 서로를 setMediator로 등록한다",
+   "createColleagues 메서드로 Colleague를 생성한다",
+   "4×2 GridLayout을 설정하고 Colleague를 배치한다",
+   "colleagueChanged를 불러 활성/비활성 초기 상태를 설정한다"
+  ],
+  "ans": 0,
+  "exp": "생성자에서는 배경색 설정, 레이아웃 매니저 설정(4×2), createColleagues로 Colleague 생성, 배치, colleagueChanged로 초기 상태 설정, 표시를 해요. setMediator에는 Colleague끼리가 아니라 <b>중재자 자신(this)</b>을 넘겨요."
+ },
+ {
+  "n": 314,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "createColleagues 안의 <code>checkGuest.setMediator(this);</code>에서 this가 가리키는 것은?",
+  "choices": [
+   "checkGuest 인스턴스 자신",
+   "Main 클래스의 인스턴스",
+   "CheckboxGroup 인스턴스",
+   "LoginFrame 인스턴스"
+  ],
+  "ans": 3,
+  "exp": "createColleagues는 LoginFrame의 메서드이므로 this는 LoginFrame 인스턴스예요. 각 Colleague에게 ‘내가 당신의 중재자니까, 무슨 일이 있으면 알려 줘’라고 말해 두는 셈이에요. 이와 함께 각 Listener도 설정해서 AWT 프레임워크에서 적절히 호출되게 해요."
+ },
+ {
+  "n": 315,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "이 프로그램에서 가장 중요한 메서드로 교안이 꼽은 것은?",
+  "choices": [
+   "LoginFrame의 colleagueChanged",
+   "Main의 main",
+   "ColleagueButton의 setMediator",
+   "ColleagueTextField의 textValueChanged"
+  ],
+  "ans": 0,
+  "exp": "가장 중요한 메서드는 LoginFrame의 <b>colleagueChanged</b>예요. 이 안에서 ‘표시의 활성/비활성을 설정하는 복잡한 처리’를 해요. 모든 Colleague의 상태 변화가 이 메서드로 <b>집결</b>돼요."
+ },
+ {
+  "n": 316,
+  "ch": 8,
+  "lv": 3,
+  "t": "mc",
+  "q": "LoginFrame의 colleagueChanged를 보고, 사용자 로그인 상태에서 호출되는 메서드는?",
+  "choices": [
+   "textUser.setColleagueEnabled(false) 후 buttonOk.setColleagueEnabled(true)",
+   "userpassChanged() 없이 buttonOk.setColleagueEnabled(false)만",
+   "textUser.setColleagueEnabled(true) 후 userpassChanged()",
+   "textPass.setColleagueEnabled(true) 후 buttonOk.setColleagueEnabled(true)"
+  ],
+  "ans": 2,
+  "exp": "checkGuest.getState()가 false(사용자 로그인)면 else 쪽으로 가서 사용자 이름을 활성화하고, 나머지 판단은 private 메서드 userpassChanged에 맡겨요. 게스트 로그인이면 사용자 이름·패스워드를 비활성, OK를 활성으로 해요.",
+  "code": "public void colleagueChanged() {\n    if (checkGuest.getState()) {\n        // 게스트 로그인\n        textUser.setColleagueEnabled(false);\n        textPass.setColleagueEnabled(false);\n        buttonOk.setColleagueEnabled(true);\n    } else {\n        // 사용자 로그인\n        textUser.setColleagueEnabled(true);\n        userpassChanged();\n    }\n}"
+ },
+ {
+  "n": 317,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "userpassChanged가 private인 이유로 가장 알맞은 것은?",
+  "choices": [
+   "중재자 내부에서만 쓰는 공통 처리라서 외부에 공개할 필요가 없으므로",
+   "Mediator 인터페이스에 선언된 메서드라서 반드시 private이어야 하므로",
+   "Colleague들이 직접 호출해야 하므로 같은 패키지에만 공개하려고",
+   "AWT 프레임워크가 자동으로 호출하는 Listener 메서드이므로"
+  ],
+  "ans": 0,
+  "exp": "userpassChanged는 textUser 또는 textPass가 바뀌었을 때 각 Colleague의 활성/비활성을 판정하는 공통 처리로, LoginFrame <b>내부에서만</b> 사용하는 private 메서드예요. Colleague는 colleagueChanged만 알면 되고, 판단 세부는 숨겨 둬요."
+ },
+ {
+  "n": 318,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Mediator 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "Mediator: Main · ConcreteMediator: LoginFrame · ConcreteColleague: Frame, Button",
+   "Mediator: Mediator 인터페이스 · ConcreteMediator: LoginFrame · ConcreteColleague: ColleagueButton 등",
+   "Mediator: LoginFrame · ConcreteMediator: Mediator 인터페이스 · ConcreteColleague: Colleague",
+   "Mediator: Colleague 인터페이스 · ConcreteMediator: ColleagueButton · ConcreteColleague: LoginFrame"
+  ],
+  "ans": 1,
+  "exp": "Mediator(조정자) 역은 Colleague와 통신하고 조정하는 API를 정의해요(Mediator 인터페이스). ConcreteMediator는 그 API를 구현해 실제로 조정해요(LoginFrame). Colleague(동료) 역은 Mediator와 통신하는 API를 정의하고(Colleague 인터페이스), ConcreteColleague는 그것을 구현해요(ColleagueButton, ColleagueTextField, ColleagueCheckbox)."
+ },
+ {
+  "n": 319,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "인스턴스 5개가 서로 통신할 때 통신 경로의 수로 교안이 든 값은?",
+  "choices": [
+   "5개",
+   "10개",
+   "25개",
+   "20개"
+  ],
+  "ans": 3,
+  "exp": "A→B와 A←B처럼 방향까지 세면 n개의 인스턴스 사이 경로는 n×(n−1)개예요. 2개면 2개, 3개면 6개, 4개면 12개, <b>5개면 20개</b>, 6개면 30개로 가파르게 늘어나요. Mediator를 두면 각 멤버는 중재자하고만 통신하므로 이 증가를 억제할 수 있어요."
+ },
+ {
+  "n": 320,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘분산이 오히려 화를 부를 때’에서 교안이 말한 내용은?",
+  "choices": [
+   "객체지향에서는 처리를 언제나 최대한 여러 클래스로 나눠야 한다",
+   "중재자에 로직을 모으면 버그가 났을 때 모든 Colleague를 고친다",
+   "분산할 것은 분산하고, 표시 로직처럼 집중할 것은 한곳에 모은다",
+   "한곳에 모으면 메서드가 복잡해지므로 Mediator는 피하는 편이 낫다"
+  ],
+  "ans": 2,
+  "exp": "객체지향에서는 보통 처리를 분산하지만, 이번 예제처럼 경우에 따라서는 분산이 현명하지 않아요. colleagueChanged가 복잡해서 버그가 생기더라도, <b>표시 활성/비활성에 관한 로직은 이곳에만 존재</b>하므로 여기만 디버깅하면 돼요. 로직이 각 Colleague에 흩어져 있으면 만들기도, 고치기도 힘들어요."
+ },
+ {
+  "n": 321,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘재사용할 수 있는 것은 무엇인가?’에 대한 교안의 결론은?",
+  "choices": [
+   "ConcreteColleague와 ConcreteMediator 모두 재사용할 수 없다",
+   "ConcreteColleague와 ConcreteMediator 모두 그대로 재사용하기 쉽다",
+   "ConcreteMediator는 재사용하기 쉽지만, ConcreteColleague는 재사용하기 어렵다",
+   "ConcreteColleague는 재사용하기 쉽지만, ConcreteMediator는 재사용하기 어렵다"
+  ],
+  "ans": 3,
+  "exp": "ColleagueButton, ColleagueTextField, ColleagueCheckbox에는 특정 대화상자에 의존하는 코드가 없어서 새 대화상자에서도 재사용할 수 있어요. 반면 애플리케이션에 대한 의존성이 높은 부분은 LoginFrame에 갇혀 있어요. <b>애플리케이션에 대한 의존성이 높다는 것은 재사용성이 낮다</b>는 것이에요."
+ },
+ {
+  "n": 322,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Mediator와 관련된 패턴 설명으로 옳은 것은?",
+  "choices": [
+   "Mediator와 Colleague의 통신은 Observer로 이룰 수 있다",
+   "Mediator 역은 반드시 Prototype으로 복사해서 여러 개를 둔다",
+   "Mediator는 단방향, Facade는 양방향으로 통신하는 패턴이다",
+   "Colleague 역은 Memento로 중재자의 상태를 저장해야만 한다"
+  ],
+  "ans": 0,
+  "exp": "관련 패턴에서 Observer(Part 17)는 ‘Mediator 역과 Colleague 역의 통신은 Observer 패턴을 사용하여 이루어질 수 있다’고 해요. Colleague가 상태 변화를 알리는 모습이 Observer의 통지와 닮았어요. 방향은 반대로, <b>Mediator가 양방향이고 Facade가 단방향</b>이에요."
+ },
+ {
+  "n": 323,
+  "ch": 8,
+  "lv": 3,
+  "t": "mc",
+  "q": "교안 ‘GUI 프로그래밍을 할 때 주의점’에서 말한 내용으로 옳은 것은?",
+  "choices": [
+   "Listener 설정만으로도 같은 기능을 만들 수 있으니 무리하게 적용하지 않는다",
+   "GUI 프로그램은 반드시 Mediator 패턴으로 만들고 다른 방식은 쓰지 않는다",
+   "AWT에서는 Listener를 쓸 수 없으므로 Mediator 인터페이스가 꼭 필요하다",
+   "Java의 GUI 툴킷은 모두 Mediator 패턴을 기본으로 내장하고 있어 필요 없다"
+  ],
+  "ans": 0,
+  "exp": "예제는 패턴 설명이 목적이라 AWT 프로그램치고는 다소 번거롭게 구현됐어요. Colleague나 Mediator 인터페이스를 일일이 거치지 않아도 Listener를 설정하는 것만으로 같은 기능을 만들 수 있어요. Java의 GUI 툴킷마다 고유한 구현 방식이 있으니, Mediator 패턴을 <b>무리하게 적용하지 말고</b> 각 방식을 이해하고 프로그래밍하라고 해요."
+ },
+ {
+  "n": 324,
+  "ch": 8,
+  "lv": 3,
+  "t": "self",
+  "q": "[응용] 로그인 대화상자에 ‘사용자 이름과 패스워드가 모두 4자 이상일 때만 OK 버튼을 활성화한다’는 규칙을 추가하려고 해요. 어느 클래스의 어디를 고치면 될까요? 코드로 써 보세요.",
+  "answer": "// 활성/비활성 로직은 중재자(LoginFrame) 안에만 있으므로 userpassChanged만 고친다.\nprivate void userpassChanged() {\n    if (textUser.getText().length() > 0) {\n        textPass.setColleagueEnabled(true);\n        if (textUser.getText().length() >= 4 && textPass.getText().length() >= 4) {\n            buttonOk.setColleagueEnabled(true);\n        } else {\n            buttonOk.setColleagueEnabled(false);\n        }\n    } else {\n        textPass.setColleagueEnabled(false);\n        buttonOk.setColleagueEnabled(false);\n    }\n}\n// ColleagueButton, ColleagueTextField, ColleagueCheckbox는 고치지 않는다.",
+  "kw": [
+   "LoginFrame",
+   "userpassChanged",
+   "length() >= 4",
+   "Colleague는 수정 안 함"
+  ],
+  "exp": "Mediator 패턴의 효과가 바로 보이는 문제예요. 표시 규칙이 바뀌어도 <b>중재자 한 곳</b>만 고치면 되고, 버튼이나 텍스트 필드 클래스는 그대로 재사용돼요. 로직이 각 Colleague에 흩어져 있었다면 여러 클래스를 함께 고쳐야 했을 거예요."
+ },
+ {
+  "n": 325,
+  "ch": 8,
+  "lv": 3,
+  "t": "self",
+  "q": "[응용] 로그인 대화상자에 ‘이메일 주소’ 입력란을 추가하고, 사용자 로그인일 때 사용자 이름·패스워드·이메일이 모두 채워져야 OK가 활성화되게 하려면 무엇을 바꿔야 할까요? 바꿀 곳을 정리해 보세요.",
+  "answer": "1) LoginFrame에 필드 추가: private ColleagueTextField textMail;\n2) createColleagues에서 생성·연결\n   textMail = new ColleagueTextField(\"\", 10);\n   textMail.setMediator(this);\n   textMail.addTextListener(textMail);\n3) 생성자에서 배치: add(new Label(\"Email:\")); add(textMail);\n   (GridLayout을 5×2로 늘린다)\n4) colleagueChanged / userpassChanged에서 textMail의 활성/비활성과\n   OK 판정 조건(세 칸 모두 length() > 0)을 추가한다.\n\nColleagueTextField 클래스 자체는 그대로 재사용한다.\n고치는 곳은 중재자(LoginFrame) 하나뿐이다.",
+  "kw": [
+   "ColleagueTextField 재사용",
+   "setMediator(this)",
+   "addTextListener",
+   "colleagueChanged",
+   "LoginFrame만 수정"
+  ],
+  "exp": "교안은 로직이 분산되어 있으면 ‘이메일 주소 입력란이라도 추가하게 되면 큰일’이라고 했어요. Mediator를 쓰면 새 멤버를 만들어 중재자에 등록하고, 판단 로직은 중재자에만 추가하면 돼요."
+ },
+ {
+  "n": 326,
+  "ch": 12,
+  "lv": 2,
+  "t": "mc",
+  "q": "Facade와 Mediator를 비교한 설명으로 옳은 것은?",
+  "choices": [
+   "Facade는 단방향, Mediator는 양방향으로 통신한다",
+   "Facade는 양방향, Mediator는 단방향으로 통신한다",
+   "둘 다 단방향이며, 차이는 클래스 이름뿐이다",
+   "둘 다 양방향이며, 내부 클래스끼리 직접 통신한다"
+  ],
+  "ans": 0,
+  "exp": "Facade 패턴에서는 Facade 역이 일방적으로 다른 역을 이용해 높은 수준의 API를 만들어요. 내부 배역은 Facade를 호출하지 않아요. Mediator 패턴에서는 Colleague가 중재자에게 보고하고 중재자가 Colleague에게 지시하는 <b>상호 작용</b>을 해요. 그래서 ‘Facade는 단방향, Mediator는 양방향’이에요."
+ },
+ {
+  "n": 327,
+  "ch": 12,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 중 Facade 패턴이 가장 잘 맞는 상황은?",
+  "choices": [
+   "정렬 기준을 실행 중에 오름차순과 내림차순으로 바꿔 끼우고 싶다",
+   "주문 시 재고·결제·배송을 순서대로 부르는 일을 메서드 하나로 감추고 싶다",
+   "편집 중인 문서의 상태를 저장했다가 나중에 되돌리는 기능을 만들고 싶다",
+   "화면의 입력 요소들이 서로의 상태에 따라 활성/비활성이 바뀌어야 한다"
+  ],
+  "ans": 1,
+  "exp": "여러 내부 클래스를 <b>정해진 순서로</b> 호출하는 일을 외부에 하나의 간단한 API로 보여 주는 것이 Facade예요. 입력 요소끼리 서로 조정하는 상황은 Mediator, 기준을 바꿔 끼우는 건 Strategy, 상태 저장·복원은 Memento예요."
+ },
+ {
+  "n": 328,
+  "ch": 12,
+  "lv": 2,
+  "t": "mc",
+  "q": "다음 중 Mediator 패턴이 가장 잘 맞는 상황은?",
+  "choices": [
+   "복잡한 라이브러리를 쉽게 쓰도록 외부에는 메서드 하나만 제공하고 싶다",
+   "채팅 사용자들이 서로 직접 말고 채팅방을 통해 메시지를 주고받게 하고 싶다",
+   "어떤 객체를 생성할지 결정하는 과정을 하위 클래스에 맡기고 싶다",
+   "인스턴스를 딱 하나만 만들어서 프로그램 전체에서 함께 공유하고 싶다"
+  ],
+  "ans": 1,
+  "exp": "사용자들이 서로를 직접 알지 않고 채팅방(중재자)에게 보내면, 채팅방이 다른 사용자에게 전달하는 구조가 Mediator예요. 사용자가 늘어나도 통신 경로는 ‘사용자 ↔ 채팅방’으로만 늘어요. 메서드 하나만 제공하는 건 Facade, 하나만 만드는 건 Singleton, 하위 클래스가 생성을 결정하는 건 Factory Method예요."
+ },
+ {
+  "n": 329,
+  "ch": 12,
+  "lv": 3,
+  "t": "mc",
+  "q": "Mediator와 Observer의 관계에 대한 설명으로 가장 알맞은 것은?",
+  "choices": [
+   "둘은 이름만 다를 뿐 등장인물과 목적이 완전히 같은 하나의 패턴이다",
+   "알리는 모습은 Observer와 닮았지만, Mediator는 다른 멤버에게 지시도 한다",
+   "Observer는 관찰 대상이 하나뿐이라서 Mediator와 함께 쓸 수가 없다",
+   "Mediator는 상태 변화를 알리지 않고, Observer는 지시만 내리는 패턴이다"
+  ],
+  "ans": 1,
+  "exp": "ColleagueTextField가 문자열이 바뀌면 colleagueChanged를 호출하는 모습은 Observer의 ‘상태 변화 통지’와 같아요. 그래서 교안은 Mediator와 Colleague의 통신을 Observer로 구현할 수 있다고 해요. 다만 Mediator는 알림을 받은 뒤 전체 상황을 판단해 <b>다른 멤버에게 지시</b>하는 조정 역할까지 맡아요."
  }
 ];
