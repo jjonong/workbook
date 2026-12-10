@@ -513,3 +513,14 @@ html { overflow-y: scroll; }
 .top-in { row-gap: 12px; }
 .top-in > .tabs { margin-top: 0; }
 @media (max-width: 899px) { .top-in { row-gap: 8px; } .top-in > .tabs { margin-top: 0; } }
+
+/* 탭 띠(2뎁스 메뉴): 반투명 + 블러. 헤더 배경은 탭 띠(아래 44px)만 비워 두고,
+   그 자리에 .top::after로 화면 끝까지 이어지는 반투명 띠를 깔아 스크롤되는 본문이 흐리게 비쳐 보여요 */
+.top-in > .tabs { background: none; box-shadow: none; clip-path: none; }
+.top { background: linear-gradient(var(--surface), var(--surface)) top / 100% calc(100% - 44px) no-repeat; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--band) 92%, transparent); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top::after { background: color-mix(in srgb, var(--band) 68%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
+}
