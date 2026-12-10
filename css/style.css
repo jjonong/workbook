@@ -450,7 +450,8 @@ mark { background: var(--marker-soft); color: inherit; border-radius: 2px; }
   .top-in > .brand small { grid-column: 1 / 3; }
 }
 .top-in > .spacer { grid-column: 3; grid-row: 1; }
-.top .top-in > .engine-pill { grid-column: 4; grid-row: 1; display: flex !important; justify-content: center; position: relative; width: 24px; height: 34px; cursor: default; }
+/* 점은 오른쪽 버튼 쪽으로 붙이고, 칸 사이 간격도 조금 줄여 버튼들과 한 묶음으로 보이게 */
+.top .top-in > .engine-pill { grid-column: 4; grid-row: 1; display: flex !important; justify-content: flex-end; position: relative; width: 24px; height: 34px; left: 6px; cursor: default; }
 .top-in > .key-btn { grid-column: 5; grid-row: 1; }
 .top-in > #theme-btn { grid-column: 6; grid-row: 1; }
 .top-in > .theme-btn { margin-left: 0; }
@@ -486,7 +487,7 @@ html { overflow-y: scroll; }
   .top-in { grid-template-columns: minmax(0, 1fr) 20px 34px 34px; column-gap: 8px; }
   .top-in > .brand { grid-column: 1; }
   .top-in > .spacer { display: none; }
-  .top .top-in > .engine-pill { grid-column: 2; }
+  .top .top-in > .engine-pill { grid-column: 2; left: -4px; }
   .top-in > .key-btn { grid-column: 3; }
   .top-in > #theme-btn { grid-column: 4; }
   .top-in > .cat { grid-column: 1 / -1; grid-row: 2; justify-self: start; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: -6px; }
