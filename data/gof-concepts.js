@@ -1,8 +1,8 @@
-// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.concepts = String.raw`
-<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Bridge · Strategy · Observer · Memento · Flyweight</h1>
-<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 9 Bridge</strong>, <strong>Part 10 Strategy</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
+<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Bridge · Strategy · Facade · Mediator · Observer · Memento · Flyweight</h1>
+<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 9 Bridge</strong>, <strong>Part 10 Strategy</strong>, <strong>Part 15 Facade</strong>, <strong>Part 16 Mediator</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
 <blockquote>
 <p>📌 <strong>표시 안내</strong></p>
 <ul>
@@ -75,6 +75,22 @@ WGF.concepts = String.raw`
 </tbody>
 </table></div>
 <p>💡 한 줄 비유: Bridge는 <strong>리모컨과 TV</strong>(리모컨 기능을 늘려도, TV 제조사를 바꿔도 서로 영향 없음), Strategy는 <strong>머리에 꽂는 플러그</strong>(같은 머리에 다른 전략을 갈아 끼움)예요. 📝 세미나: Bridge = 상속(Template Method) + 주입(Strategy).</p>
+<p>Facade·Mediator는 <strong>“많은 클래스가 얽혔을 때 누구를 통해 일을 처리할까”</strong>를 다뤄요. 둘 다 사이에 <strong>창구·중재자</strong>를 하나 두지만, 통신 방향이 달라요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th></th><th>Facade (Part 15)</th><th>Mediator (Part 16)</th></tr>
+</thead>
+<tbody>
+<tr><td>부제</td><td>단순한 창구를 만든다</td><td>중재자를 통해 처리한다</td></tr>
+<tr><td>핵심 동작</td><td>PageMaker가 Database·HtmlWriter를 <strong>올바른 순서로</strong> 불러, 외부에는 <code>makeWelcomePage</code> 하나만 보여 줌</td><td>Colleague가 상태 변화를 <code>colleagueChanged()</code>로 보고하면, LoginFrame이 판단해 <code>setColleagueEnabled</code>로 지시</td></tr>
+<tr><td>통신 방향</td><td><strong>단방향</strong>: Client → Facade → 내부 (내부는 Facade를 모름)</td><td><strong>양방향</strong>: Colleague ↔ Mediator (멤버끼리는 통신 안 함)</td></tr>
+<tr><td>핵심 아이디어</td><td>API 수를 줄여 외부와의 결합을 느슨하게</td><td>조정 로직을 중재자 한곳에 모음</td></tr>
+<tr><td>등장인물</td><td>Facade · 그 밖의 많은 배역 · Client</td><td>Mediator · ConcreteMediator · Colleague · ConcreteColleague</td></tr>
+<tr><td>교안 예제</td><td>Database, HtmlWriter, PageMaker(pagemaker) · Main</td><td>Mediator, Colleague, ColleagueButton, ColleagueTextField, ColleagueCheckbox, LoginFrame, Main</td></tr>
+<tr><td>GoF 분류</td><td>구조 패턴</td><td>행위 패턴</td></tr>
+</tbody>
+</table></div>
+<p>💡 한 줄 비유: Facade는 <strong>여행사 창구</strong>(항공·숙소·렌터카를 순서대로 대신 예약), Mediator는 <strong>공항 관제탑</strong>(비행기끼리 말하지 않고 관제탑하고만 통신)이에요.</p>
 <hr />
 
 <h1 id="g-ch-1">Part 4. Factory Method: 하위 클래스에서 인스턴스를 만든다</h1>
@@ -1732,7 +1748,382 @@ new TreeMap&lt;&gt;(Comparator.reverseOrder())      → {3=ccc, 2=bbb, 1=aaa}
 <blockquote><p>⭐ 정리: 알고리즘을 쉽게 전환할 수 있는 Strategy 패턴을 배웠어요. 위임 덕분에 알고리즘 전환, 특히 <strong>동적 전환</strong>이 가능해졌어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-7">Part 17. Observer: 상태 변화를 알려 준다</h1>
+<h1 id="g-ch-7">Part 15. Facade: 단순한 창구를 만든다</h1>
+<h2 id="g-fa1">15.1 Facade 패턴이란 ⭐</h2>
+<p>facade는 프랑스어 façade에서 온 말로 <strong>‘건물의 정면’</strong>이라는 뜻이에요(‘파사드’라고 읽어요). 건물 뒤편이 아무리 복잡해도 손님은 정면 입구로 들어가면 돼요.</p>
+<p>프로그램은 점점 커지고, 많은 클래스가 서로 얽혀 복잡해져요. 이 클래스들을 쓰려면 관계를 이해하고 <strong>올바른 순서로</strong> 메서드를 호출해야 해요. 그래서 처리를 위한 <strong>‘창구’</strong>를 하나 두면, 많은 클래스를 하나하나 제어하지 않고 창구에 요청만 하면 돼요.</p>
+<blockquote><p>⭐ Facade를 한 줄로: 복잡하게 얽힌 내부를 정리해 <strong>높은 수준의 인터페이스(API)</strong>를 제공한다. Facade 역은 외부에 간단한 API를 보여 주고, 안에서는 각 클래스의 역할과 의존 관계를 고려해 올바른 순서로 클래스를 사용한다.</p></blockquote>
+<p>💡 비유: 여행사 창구에 ‘제주도 2박 3일’이라고만 말하면 항공권·숙소·렌터카 예약을 순서대로 대신 처리해 줘요. 손님은 각 회사에 따로 연락하지 않아도 돼요.</p>
+
+<h2 id="g-fa2">15.2 예제 프로그램: 사용자 웹 페이지 만들기</h2>
+<p>사용자의 웹 페이지를 만드는 프로그램이에요. 원래 Facade 패턴은 수많은 클래스가 있어야 실감 나지만, 예제는 짧게 하려고 클래스 3개로 된 간단한 시스템을 생각해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>패키지</th><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td>pagemaker</td><td><code>Database</code></td><td>이메일 주소에서 사용자 이름을 얻는 클래스</td></tr>
+<tr><td>pagemaker</td><td><code>HtmlWriter</code></td><td>HTML 파일을 작성하는 클래스</td></tr>
+<tr><td>pagemaker</td><td><code>PageMaker</code></td><td>이메일 주소로 사용자의 웹 페이지를 작성하는 클래스 (Facade)</td></tr>
+<tr><td>이름 없음</td><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>pagemaker 패키지
+┌──────────────────┐    ┌──────────────┐
+│ PageMaker        │───▶│ Database     │  getProperties
+│ makeWelcomePage  │    └──────────────┘
+│ (Facade)         │    ┌──────────────┐
+│                  │───▶│ HtmlWriter   │  title · paragraph · link
+└────────▲─────────┘    │              │  mailto · close
+         │ 이용          └──────────────┘
+      ┌──┴───┐
+      │ Main │  (패키지 밖)
+      └──────┘</code></pre>
+<h3>Database 클래스 (리스트 15-1)</h3>
+<p>데이터베이스 이름을 지정해 <code>Properties</code>를 만드는 클래스예요. 인스턴스를 만들지 않고 static 메서드 <code>getProperties</code>로 얻으므로, 생성자를 <code>private</code>으로 막아 두었어요. 데이터 파일 <code>maildata.txt</code>에는 ‘이메일 주소=이름’이 한 줄씩 들어 있어요.</p>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Database {
+    <span class="hl-kw">private</span> Database() {
+    }
+
+    <span class="hl-com">// 데이터베이스 이름에서 Properties를 얻는다</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> Properties getProperties(String dbname) <span class="hl-kw">throws</span> IOException {
+        String filename = dbname + <span class="hl-str">".txt"</span>;
+        Properties prop = <span class="hl-kw">new</span> Properties();
+        prop.load(<span class="hl-kw">new</span> FileReader(filename));
+        <span class="hl-kw">return</span> prop;
+    }
+}</code></pre><pre><code>maildata.txt
+hyuki@example.com=Hiroshi Yuki
+youngjin@example.com=Kim Youngjin
+dojun@example.com=dojun
+gildong@example.com=Hong Gildong</code></pre>
+
+<h3>HtmlWriter 클래스 (리스트 15-2)</h3>
+<p>간단한 웹 페이지를 만드는 클래스예요. 인스턴스를 만들 때 <code>Writer</code>를 받고, 그 Writer에 HTML을 출력해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>메서드</th><th>하는 일</th></tr>
+</thead>
+<tbody>
+<tr><td><code>title(String title)</code></td><td><code>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;…&lt;/title&gt;&lt;/head&gt;&lt;body&gt;</code>와 <code>&lt;h1&gt;</code> 제목 출력</td></tr>
+<tr><td><code>paragraph(String msg)</code></td><td><code>&lt;p&gt;msg&lt;/p&gt;</code> 출력</td></tr>
+<tr><td><code>link(String href, String caption)</code></td><td>링크를 만들어 <strong>paragraph로</strong> 출력</td></tr>
+<tr><td><code>mailto(String mailaddr, String username)</code></td><td><code>link("mailto:" + mailaddr, username)</code> 호출</td></tr>
+<tr><td><code>close()</code></td><td><code>&lt;/body&gt;&lt;/html&gt;</code>을 쓰고 Writer를 닫음</td></tr>
+</tbody>
+</table></div>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">void</span> link(String href, String caption) <span class="hl-kw">throws</span> IOException {
+    paragraph(<span class="hl-str">"&lt;a href=\""</span> + href + <span class="hl-str">"\"&gt;"</span> + caption + <span class="hl-str">"&lt;/a&gt;"</span>);
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">void</span> mailto(String mailaddr, String username) <span class="hl-kw">throws</span> IOException {
+    link(<span class="hl-str">"mailto:"</span> + mailaddr, username);
+}</code></pre>
+<blockquote><p>⚠️ HtmlWriter에는 <strong>숨은 제약</strong>이 있어요. <code>title</code>을 <strong>가장 먼저</strong> 불러야 올바른 HTML이 돼요. 이 제약은 코드에 드러나 있지 않아요. 창구인 PageMaker가 이 순서를 지키도록 만들어져 있어서, 쓰는 쪽은 몰라도 돼요.</p></blockquote>
+
+<h3>PageMaker 클래스 (리스트 15-3) — Facade ⭐</h3>
+<p>Database와 HtmlWriter를 조합해 지정한 사용자의 웹 페이지를 만들어요. 외부에 공개된 메서드는 <strong><code>makeWelcomePage</code> 하나뿐</strong>이에요. 주소와 파일 이름만 주면 페이지가 만들어져요.</p>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> PageMaker {
+    <span class="hl-kw">private</span> PageMaker() {
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> makeWelcomePage(String mailaddr, String filename) {
+        <span class="hl-kw">try</span> {
+            Properties mailprop = Database.getProperties(<span class="hl-str">"maildata"</span>);
+            String username = mailprop.getProperty(mailaddr);
+            HtmlWriter writer = <span class="hl-kw">new</span> HtmlWriter(<span class="hl-kw">new</span> FileWriter(filename));
+            writer.title(username + <span class="hl-str">"'s web page"</span>);
+            writer.paragraph(<span class="hl-str">"Welcome to "</span> + username + <span class="hl-str">"'s web page!"</span>);
+            writer.paragraph(<span class="hl-str">"Nice to meet you!"</span>);
+            writer.mailto(mailaddr, username);
+            writer.close();
+            System.out.println(filename + <span class="hl-str">" is created for "</span> + mailaddr + <span class="hl-str">" ("</span> + username + <span class="hl-str">")"</span>);
+        } <span class="hl-kw">catch</span> (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+<h3>Main 클래스 (리스트 15-4)</h3>
+<pre><code><span class="hl-kw">import</span> pagemaker.PageMaker;
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> Main {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        PageMaker.makeWelcomePage(<span class="hl-str">"hyuki@example.com"</span>, <span class="hl-str">"welcome.html"</span>);
+    }
+}</code></pre><pre><code>실행 결과 (Java로 확인)
+welcome.html is created for hyuki@example.com (Hiroshi Yuki)
+
+welcome.html
+&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;Hiroshi Yuki's web page&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Hiroshi Yuki's web page&lt;/h1&gt;
+&lt;p&gt;Welcome to Hiroshi Yuki's web page!&lt;/p&gt;
+&lt;p&gt;Nice to meet you!&lt;/p&gt;
+&lt;p&gt;&lt;a href="mailto:hyuki@example.com"&gt;Hiroshi Yuki&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+<p>💡 Main은 pagemaker 패키지에서 <strong>PageMaker만</strong> 알아요. Database나 HtmlWriter를 import하지도 않아요.</p>
+<p>⚠️ maildata.txt에 없는 주소를 주면 <code>getProperty</code>가 <code>null</code>을 돌려줘서 ‘null's web page’가 만들어져요(예외는 안 나요). 이런 경우의 처리도 창구 안에 넣어 두면 쓰는 쪽이 편해요.</p>
+
+<h2 id="g-fa3">15.3 Facade 패턴의 등장인물</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>예제</th></tr>
+</thead>
+<tbody>
+<tr><td>Facade(정면)</td><td>시스템을 구성하는 많은 역을 위한 <strong>단순한 창구</strong>. 높은 수준의 간단한 API를 외부에 제공</td><td><code>PageMaker</code></td></tr>
+<tr><td>시스템을 구성하는 그 밖의 많은 배역</td><td>각자의 일을 함. Facade를 신경 쓰지 않으며 Facade로부터 호출받을 뿐, Facade를 <strong>호출하지 않음</strong></td><td><code>Database</code>, <code>HtmlWriter</code></td></tr>
+<tr><td>Client(의뢰인)</td><td>Facade를 이용 (GoF 책에서는 패턴에 포함하지 않음)</td><td><code>Main</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="g-fa4">15.4 사고 넓히기 ⭐</h2>
+<h3>Facade 역할이 하는 일은 무엇일까?</h3>
+<p>핵심은 <strong>인터페이스(API) 수를 줄이는 것</strong>이에요. 클래스·메서드가 많이 보이면 무엇을 써야 할지 망설이고, 호출 순서에도 주의해야 해요. 주의해야 한다는 건 <strong>틀리기 쉽다</strong>는 뜻이기도 해요.</p>
+<p>API 수가 적다는 것은 <strong>외부와의 결합이 느슨하다</strong>고도 표현해요. 결합이 느슨하면 패키지(클래스 묶음)를 부품으로 재사용하기 쉬워져요.</p>
+<p>⚠️ 메서드나 필드를 너무 많이 <code>public</code>으로 두면 다른 클래스가 마음대로 쓰거나 바꿔서 클래스 내부를 고치기 어려워져요. 패키지에서 어느 클래스를 public으로 할지도 잘 생각해야 해요.</p>
+<h3>재귀적인 Facade 패턴의 적용</h3>
+<p>Facade를 가진 클래스 집합이 여러 개 있으면, 그것들을 모아 그 위에 <strong>새로운 Facade</strong>를 둘 수 있어요. 큰 시스템에서 요소요소에 창구를 두면 전체가 훨씬 쓰기 편해져요.</p>
+<h3>프로그래머가 Facade를 만들지 않는 이유 — 심리적 요인</h3>
+<p>숙련된 프로그래머는 시스템이 머릿속에 다 들어 있어서 창구가 필요 없다고 느끼거나, 다른 사람에게 ‘아는 척’을 하려고 창구를 만들지 않기도 해요. ‘이 클래스를 부르기 전에 저걸 먼저 불러야 해’라고 말로 설명하고 있다면 Facade를 도입할 신호예요. 노하우는 머릿속이 아니라 <strong>코드로</strong> 남겨야 해요.</p>
+
+<h2 id="g-fa5">15.5 관련 패턴 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Abstract Factory (Part 8)</td><td>‘객체를 만들려면 이것만 부르면 OK’라는 API를 제공 → <strong>객체 생성에 대한 Facade</strong>로 볼 수 있음</td></tr>
+<tr><td>Singleton (Part 5)</td><td>창구는 하나면 충분한 경우가 많아 Facade 역을 Singleton으로 만들기도 함</td></tr>
+<tr><td>Mediator (Part 16)</td><td>Facade는 <strong>단방향</strong>(Facade → 내부), Mediator는 <strong>양방향</strong>(Colleague ↔ Mediator)</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>문제 15-1</strong>: Database와 HtmlWriter를 패키지 밖에서 못 쓰게 하려면 → 클래스 선언에서 <code>public</code>을 뗀다(package-private). 패키지 밖에서 import하면 ‘<code>Database is not public in pagemaker; cannot be accessed from outside package</code>’ 컴파일 에러가 나요(Java로 확인).</li>
+<li><strong>문제 15-2</strong>: maildata.txt의 모든 사용자 링크 페이지를 만드는 <code>makeLinkPage</code>를 PageMaker에 추가 → <code>title</code> 후 <code>propertyNames()</code>로 돌며 <code>mailto</code>, 마지막에 <code>close</code>. ⚠️ Properties는 해시 기반이라 링크 순서가 파일 순서와 다를 수 있어요.</li>
+</ul>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> makeLinkPage(String filename) {
+    <span class="hl-kw">try</span> {
+        HtmlWriter writer = <span class="hl-kw">new</span> HtmlWriter(<span class="hl-kw">new</span> FileWriter(filename));
+        writer.title(<span class="hl-str">"Link page"</span>);
+        Properties mailprop = Database.getProperties(<span class="hl-str">"maildata"</span>);
+        Enumeration en = mailprop.propertyNames();
+        <span class="hl-kw">while</span> (en.hasMoreElements()) {
+            String mailaddr = (String) en.nextElement();
+            String username = mailprop.getProperty(mailaddr, <span class="hl-str">"(unknown)"</span>);
+            writer.mailto(mailaddr, username);
+        }
+        writer.close();
+        System.out.println(filename + <span class="hl-str">" is created."</span>);
+    } <span class="hl-kw">catch</span> (IOException e) {
+        e.printStackTrace();
+    }
+}</code></pre>
+<blockquote><p>⭐ 정리: 많은 클래스를 올바른 순서로 다루는 일을 <strong>창구 하나</strong>에 맡겨, 외부가 알아야 할 API를 줄이는 Facade 패턴을 배웠어요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-8">Part 16. Mediator: 중재자를 통해 처리한다</h1>
+<h2 id="g-md1">16.1 Mediator 패턴이란 ⭐</h2>
+<p>mediator는 <strong>‘중재자, 조정자’</strong>라는 뜻이에요. 멤버 10명이 함께 일하는데 서로 지시를 주고받으면 대혼란이 생겨요. 그래서 중재자가 나서서 이렇게 정해요.</p>
+<blockquote><p>“모두 저에게 상황을 보고하세요. 그러면 제가 모든 것을 고려해 지시를 내리겠습니다.”</p></blockquote>
+<p>이제 멤버는 <strong>중재자에게만 보고</strong>하고, <strong>중재자만 멤버에게 지시</strong>해요. 멤버끼리 서로 살피거나 지시하는 일은 없어요. GoF 책에서는 중재자를 <strong>mediator(조정자)</strong>, 각 멤버를 <strong>colleague(동료)</strong>라고 불러요.</p>
+<p>💡 비유: 공항 관제탑. 비행기끼리 직접 무전하지 않고 관제탑하고만 통신해요. 관제탑이 전체를 보고 ‘이륙하세요/기다리세요’를 지시해요.</p>
+
+<h2 id="g-md2">16.2 예제 프로그램: 로그인 대화상자</h2>
+<p>이름과 패스워드를 입력하는 로그인 대화상자예요. 화면 요소들의 <strong>활성/비활성</strong>이 서로의 상태에 따라 바뀌어요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>상황</th><th>사용자 이름</th><th>패스워드</th><th>OK</th><th>그림</th></tr>
+</thead>
+<tbody>
+<tr><td>Guest 선택(초기)</td><td>비활성</td><td>비활성</td><td>활성</td><td>16-2</td></tr>
+<tr><td>Login 선택, 이름 비어 있음</td><td>활성</td><td>비활성</td><td>비활성</td><td></td></tr>
+<tr><td>Login, 이름만 입력</td><td>활성</td><td>활성</td><td>비활성</td><td>16-3</td></tr>
+<tr><td>Login, 이름·패스워드 입력</td><td>활성</td><td>활성</td><td><strong>활성</strong></td><td>16-4</td></tr>
+<tr><td>다시 Guest 선택</td><td>비활성</td><td>비활성</td><td>활성</td><td>16-5</td></tr>
+<tr><td>Login, 패스워드는 있는데 이름을 지움</td><td>활성</td><td>비활성</td><td>비활성</td><td>16-6</td></tr>
+</tbody>
+</table></div>
+
+<p>Cancel 버튼은 언제나 활성이에요. 위 표는 예제를 가상 화면에서 직접 실행해 단계별로 확인한 결과예요.</p>
+<p>⚠️ 이런 판단 로직을 라디오 버튼·텍스트 필드·버튼 클래스에 <strong>나눠 쓰면</strong> 객체들이 서로를 통제하게 되고, 비슷한 코드가 여기저기 흩어져 만들기도 디버깅하기도 어려워요. 입력란 하나(예: 이메일 주소)만 늘어도 큰일이에요. 그래서 판단은 <strong>중재자 한 곳</strong>에 모아요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Mediator</code></td><td>‘중재자’의 API를 정하는 인터페이스</td></tr>
+<tr><td><code>Colleague</code></td><td>‘멤버’의 API를 정하는 인터페이스</td></tr>
+<tr><td><code>ColleagueButton</code></td><td>Colleague를 구현한 버튼 (<code>extends Button</code>)</td></tr>
+<tr><td><code>ColleagueTextField</code></td><td>Colleague를 구현한 텍스트 입력 (<code>extends TextField implements TextListener</code>)</td></tr>
+<tr><td><code>ColleagueCheckbox</code></td><td>Colleague를 구현한 체크 박스(예제에선 라디오 버튼) (<code>extends Checkbox implements ItemListener</code>)</td></tr>
+<tr><td><code>LoginFrame</code></td><td>Mediator를 구현한 로그인 대화상자</td></tr>
+<tr><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>          보고 colleagueChanged()
+ ColleagueButton ─┐            ┌───────────────────┐
+ ColleagueTextField ──────────▶│ LoginFrame        │
+ ColleagueCheckbox ─┘          │ (ConcreteMediator)│
+        ▲                      └─────────┬─────────┘
+        └──── 지시 setColleagueEnabled() ─┘</code></pre>
+<h3>Mediator · Colleague 인터페이스 (리스트 16-1, 16-2)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">interface</span> Mediator {
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> createColleagues();   <span class="hl-com">// 관리할 멤버 생성</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> colleagueChanged();   <span class="hl-com">// 멤버가 ‘상담’을 요청</span>
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">interface</span> Colleague {
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> setMediator(Mediator mediator);   <span class="hl-com">// “내가 중재자니까 기억해 주세요”</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> setColleagueEnabled(<span class="hl-kw">boolean</span> enabled);   <span class="hl-com">// 중재자의 ‘지시’</span>
+}</code></pre>
+<p>⭐ <code>setColleagueEnabled</code>는 중재자에게서 내려오는 지시예요. 멤버가 활성일지 <strong>스스로 판단하지 않고</strong> 중재자의 판단을 따라요.</p>
+
+<h3>ConcreteColleague 클래스들 (리스트 16-3 ~ 16-5)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> ColleagueTextField <span class="hl-kw">extends</span> TextField <span class="hl-kw">implements</span> TextListener, Colleague {
+    <span class="hl-kw">private</span> Mediator mediator;
+
+    <span class="hl-kw">public</span> ColleagueTextField(String text, <span class="hl-kw">int</span> columns) {
+        <span class="hl-kw">super</span>(text, columns);
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> setMediator(Mediator mediator) {
+        <span class="hl-kw">this</span>.mediator = mediator;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> setColleagueEnabled(<span class="hl-kw">boolean</span> enabled) {
+        setEnabled(enabled);
+        setBackground(enabled ? Color.white : Color.lightGray);
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> textValueChanged(TextEvent e) {
+        <span class="hl-com">// 문자열이 바뀌면 중재자에게 알린다</span>
+        mediator.colleagueChanged();
+    }
+}</code></pre>
+<ul>
+<li><strong>ColleagueButton</strong>: <code>setColleagueEnabled</code>에서 <code>setEnabled</code>만 불러요. 버튼은 상태가 바뀌지 않으므로 중재자에게 알리지 않아요(<code>mediator</code> 필드는 갖고 있지만 쓰지 않아요).</li>
+<li><strong>ColleagueTextField</strong>: 활성이면 배경 흰색, 비활성이면 밝은 회색. 글자가 바뀌면 <code>textValueChanged</code>에서 중재자에게 알려요.</li>
+<li><strong>ColleagueCheckbox</strong>: <code>CheckboxGroup</code>으로 묶여 라디오 버튼(Guest/Login)으로 쓰여요. 선택이 바뀌면 <code>itemStateChanged</code>에서 중재자에게 알려요.</li>
+</ul>
+<p>💡 Java는 클래스를 하나만 extends할 수 있지만 인터페이스는 여러 개 implements할 수 있어요. 그래서 AWT 부품 기능을 물려받으면서 Colleague도 될 수 있어요.</p>
+
+<h3>LoginFrame 클래스 (리스트 16-6) — ConcreteMediator ⭐</h3>
+<p>생성자에서 배경색·레이아웃(4×2 GridLayout)을 정하고, <code>createColleagues()</code>로 멤버를 만들어 배치한 뒤, <code>colleagueChanged()</code>를 한 번 불러 초기 상태를 맞추고 화면에 표시해요.</p>
+<pre><code><span class="hl-com">@Override</span>
+<span class="hl-kw">public</span> <span class="hl-kw">void</span> createColleagues() {
+    CheckboxGroup g = <span class="hl-kw">new</span> CheckboxGroup();
+    checkGuest = <span class="hl-kw">new</span> ColleagueCheckbox(<span class="hl-str">"Guest"</span>, g, <span class="hl-kw">true</span>);
+    checkLogin = <span class="hl-kw">new</span> ColleagueCheckbox(<span class="hl-str">"Login"</span>, g, <span class="hl-kw">false</span>);
+    textUser = <span class="hl-kw">new</span> ColleagueTextField(<span class="hl-str">""</span>, <span class="hl-num">10</span>);
+    textPass = <span class="hl-kw">new</span> ColleagueTextField(<span class="hl-str">""</span>, <span class="hl-num">10</span>);
+    textPass.setEchoChar(<span class="hl-str">'*'</span>);
+    buttonOk = <span class="hl-kw">new</span> ColleagueButton(<span class="hl-str">"OK"</span>);
+    buttonCancel = <span class="hl-kw">new</span> ColleagueButton(<span class="hl-str">"Cancel"</span>);
+    <span class="hl-com">// Mediator 설정: “내가 중재자야”</span>
+    checkGuest.setMediator(<span class="hl-kw">this</span>);
+    checkLogin.setMediator(<span class="hl-kw">this</span>);
+    textUser.setMediator(<span class="hl-kw">this</span>);
+    textPass.setMediator(<span class="hl-kw">this</span>);
+    buttonOk.setMediator(<span class="hl-kw">this</span>);
+    buttonCancel.setMediator(<span class="hl-kw">this</span>);
+    <span class="hl-com">// Listener 설정</span>
+    checkGuest.addItemListener(checkGuest);
+    checkLogin.addItemListener(checkLogin);
+    textUser.addTextListener(textUser);
+    textPass.addTextListener(textPass);
+    buttonOk.addActionListener(<span class="hl-kw">this</span>);
+    buttonCancel.addActionListener(<span class="hl-kw">this</span>);
+}
+
+<span class="hl-com">// Colleague의 상태가 바뀌면 호출된다 — 표시 로직은 모두 여기에</span>
+<span class="hl-com">@Override</span>
+<span class="hl-kw">public</span> <span class="hl-kw">void</span> colleagueChanged() {
+    <span class="hl-kw">if</span> (checkGuest.getState()) {
+        <span class="hl-com">// 게스트 로그인</span>
+        textUser.setColleagueEnabled(<span class="hl-kw">false</span>);
+        textPass.setColleagueEnabled(<span class="hl-kw">false</span>);
+        buttonOk.setColleagueEnabled(<span class="hl-kw">true</span>);
+    } <span class="hl-kw">else</span> {
+        <span class="hl-com">// 사용자 로그인</span>
+        textUser.setColleagueEnabled(<span class="hl-kw">true</span>);
+        userpassChanged();
+    }
+}
+
+<span class="hl-com">// textUser 또는 textPass의 변경 → 각 Colleague의 활성/비활성 판정</span>
+<span class="hl-kw">private</span> <span class="hl-kw">void</span> userpassChanged() {
+    <span class="hl-kw">if</span> (textUser.getText().length() &gt; <span class="hl-num">0</span>) {
+        textPass.setColleagueEnabled(<span class="hl-kw">true</span>);
+        <span class="hl-kw">if</span> (textPass.getText().length() &gt; <span class="hl-num">0</span>) {
+            buttonOk.setColleagueEnabled(<span class="hl-kw">true</span>);
+        } <span class="hl-kw">else</span> {
+            buttonOk.setColleagueEnabled(<span class="hl-kw">false</span>);
+        }
+    } <span class="hl-kw">else</span> {
+        textPass.setColleagueEnabled(<span class="hl-kw">false</span>);
+        buttonOk.setColleagueEnabled(<span class="hl-kw">false</span>);
+    }
+}
+
+<span class="hl-com">@Override</span>
+<span class="hl-kw">public</span> <span class="hl-kw">void</span> actionPerformed(ActionEvent e) {
+    System.out.println(e.toString());
+    System.exit(<span class="hl-num">0</span>);
+}</code></pre>
+<p>⭐ 가장 중요한 메서드는 <code>colleagueChanged</code>예요. 모든 멤버의 상태 변화가 이 메서드 하나로 <strong>모이고</strong>, 여기서 전체를 보고 지시를 내려요. <code>userpassChanged</code>는 중재자 내부에서만 쓰는 공통 처리라 <code>private</code>이에요.</p>
+
+<h2 id="g-md3">16.3 Mediator 패턴의 등장인물</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>예제</th></tr>
+</thead>
+<tbody>
+<tr><td>Mediator(조정자)</td><td>Colleague와 통신하고 조정하기 위한 API를 정의</td><td><code>Mediator</code></td></tr>
+<tr><td>ConcreteMediator(구체적인 조정자)</td><td>Mediator API를 구현해 실제로 조정</td><td><code>LoginFrame</code></td></tr>
+<tr><td>Colleague(동료)</td><td>Mediator와 통신하기 위한 API를 정의</td><td><code>Colleague</code></td></tr>
+<tr><td>ConcreteColleague(구체적인 동료)</td><td>Colleague API를 구현</td><td><code>ColleagueButton</code>, <code>ColleagueTextField</code>, <code>ColleagueCheckbox</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="g-md4">16.4 사고 넓히기 ⭐</h2>
+<h3>분산이 오히려 화를 부를 때</h3>
+<p>객체지향에서는 보통 처리를 여러 클래스로 나눠요. 하지만 분산할 것은 분산하고, <strong>집중할 것은 집중</strong>해야 해요. 표시의 활성/비활성 로직이 <code>colleagueChanged</code>에만 있으면 버그가 나도 <strong>여기만 디버깅</strong>하면 돼요.</p>
+<h3>통신 경로가 늘어난다</h3>
+<p>인스턴스끼리 서로 직접 통신하면 경로는 방향까지 세어 n×(n−1)개예요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>인스턴스 수</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+</thead>
+<tbody>
+<tr><td>통신 경로</td><td>2</td><td>6</td><td>12</td><td>20</td><td>30</td></tr>
+</tbody>
+</table></div>
+
+<p>중재자를 두면 각 멤버는 중재자하고만 통신하므로 이렇게 가파르게 늘지 않아요.</p>
+<h3>재사용할 수 있는 것은 무엇인가?</h3>
+<p>ConcreteColleague(버튼·텍스트 필드·체크 박스)에는 특정 대화상자에 기대는 코드가 없어서 다른 화면에서도 재사용할 수 있어요. 반면 애플리케이션에 의존하는 부분은 ConcreteMediator(LoginFrame)에 모여 있어 <strong>재사용하기 어려워요</strong>. 의존성이 높다는 건 재사용성이 낮다는 뜻이에요.</p>
+<h3>GUI 프로그래밍을 할 때 주의점</h3>
+<p>예제는 패턴 설명이 목적이라 조금 번거롭게 만들어졌어요. 실제로는 Mediator·Colleague 인터페이스를 거치지 않고 <strong>Listener 설정만으로</strong> 같은 기능을 만들 수 있어요. GUI 툴킷마다 방식이 있으니 패턴을 <strong>무리하게 적용하지 말라</strong>고 해요.</p>
+
+<h2 id="g-md5">16.5 관련 패턴</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Facade (Part 15)</td><td>Facade는 일방적으로 내부를 이용하는 <strong>단방향</strong>, Mediator는 보고와 지시를 주고받는 <strong>양방향</strong></td></tr>
+<tr><td>Observer (Part 17)</td><td>Mediator와 Colleague의 통신은 Observer 패턴으로 이루어질 수 있음</td></tr>
+</tbody>
+</table></div>
+
+<p>⚠️ 직접 만든 응용 문제로 연습해 보세요: ‘두 칸 모두 4자 이상일 때만 OK 활성’ 규칙을 넣으려면 어디를 고쳐야 할까요? 답: <strong>LoginFrame의 userpassChanged만</strong> 고치면 되고, Colleague 클래스들은 그대로예요.</p>
+<blockquote><p>⭐ 정리: 여러 객체가 서로 직접 얽히지 않고 <strong>중재자 하나와만</strong> 통신하게 해서, 조정 로직을 한곳에 모으는 Mediator 패턴을 배웠어요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-9">Part 17. Observer: 상태 변화를 알려 준다</h1>
 <h2 id="g-o1">17.1 Observer 패턴이란 ⭐ <small>p.308</small></h2>
 <p>observer란 관찰(observe)하는 사람, 즉 <strong>‘관찰자’</strong>라는 뜻이에요. Observer 패턴에서는 <strong>관찰 대상의 상태가 변화하면 관찰자에게 알려요</strong>. 그래서 상태 변화에 따른 처리를 기술할 때 효과적이에요.</p>
 <p>💡 유튜브 채널 ‘구독’을 떠올려 보세요. 구독자(Observer)는 채널(Subject)을 계속 들여다보지 않아요. 새 영상이 올라오면 채널이 구독자 모두에게 알림을 보내 줘요.</p>
@@ -1982,7 +2373,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 객체의 상태 변화를 다른 객체에 알려 주는 Observer 패턴을 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-8">Part 18. Memento: 상태를 저장한다</h1>
+<h1 id="g-ch-10">Part 18. Memento: 상태를 저장한다</h1>
 <h2 id="g-m1">18.1 Memento 패턴이란 ⭐ <small>p.322</small></h2>
 <p>텍스트 에디터에서 실수로 필요한 텍스트를 지워도 <strong>실행 취소(undo)</strong>를 쓰면 지우기 전 상태로 되돌릴 수 있어요. 반복하면 얼마든지 과거로 되돌릴 수 있어요.</p>
 <p>객체지향 프로그램으로 실행 취소를 만들려면 인스턴스가 가진 정보를 저장해 두어야 해요. 저장만으로는 안 되고, <strong>저장해 둔 정보로 인스턴스를 원래 상태로 복원</strong>할 수 있어야 해요.</p>
@@ -2307,7 +2698,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 현재 객체의 상태를 기록하고 저장하기 위한 Memento 패턴을 배웠어요. 객체 내부 상태를 최대한 공개하지 않고 상태를 저장하는 방법도 생각했어요. Caretaker는 Originator에 부탁해 ‘현재 상태’를 나타내는 Memento를 만들고(기념 사진을 찰칵), 내부는 모른 채 소중히 보관했다가 필요할 때 Originator에 넘겨 확실하게 복원해요. 정보를 보이게/보이지 않게 하려고 <code>public</code>, <code>protected</code>, <code>private</code> 등으로 접근을 제한하는 방법도 확인했어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-9">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
+<h1 id="g-ch-11">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
 <h2 id="g-f1">20.1 Flyweight 패턴이란 ⭐ <small>p.364</small></h2>
 <p>flyweight는 복싱에서 가장 체중이 가벼운 체급인 <strong>‘플라이급’</strong>이에요. 이 패턴은 객체를 <strong>‘가볍게’</strong> 만들기 위한 거예요.</p>
 <p>오브젝트는 컴퓨터 안에 가상으로 존재하니 실제 무게가 있는 건 아니에요. 여기서 말하는 무게는 <strong>‘메모리 사용량’</strong>이에요. 메모리를 많이 쓰는 객체는 ‘무겁다’, 적게 쓰는 객체는 ‘가볍다’고 표현해요.</p>
@@ -2577,7 +2968,7 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <blockquote><p>⭐ 정리: 메모리 소비를 줄이고자 인스턴스를 공유(share)하는 Flyweight 패턴을 배웠어요. 공유하는 인스턴스를 변경하면 여러 곳에 영향을 미치므로, 공유해야 할 <strong>intrinsic</strong>한 정보와 공유하면 안 되는 <strong>extrinsic</strong>한 정보를 의식해서 구별해야 해요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-10">종합: 패턴 비교하기</h1>
+<h1 id="g-ch-12">종합: 패턴 비교하기</h1>
 <h2 id="g-c1">어떤 상황에 어떤 패턴? ⭐</h2>
 <div class="tw"><table>
 <thead>
@@ -2601,6 +2992,8 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <tr><td>OS(실행 환경)마다 다른 부분만 갈아 끼우고 싶다</td><td>Bridge</td><td>환경 공통 API = Implementor, 환경별 ConcreteImplementor</td></tr>
 <tr><td>같은 문제를 푸는 알고리즘을 바꿔 가며 비교·교체하고 싶다</td><td>Strategy</td><td>Strategy API만 지키면 ConcreteStrategy를 위임으로 갈아 끼움</td></tr>
 <tr><td>게임 난이도, 정렬 기준처럼 실행 중에 방법을 바꾸고 싶다</td><td>Strategy</td><td>Context가 가진 strategy만 바꾸면 됨(Comparator가 대표 예)</td></tr>
+<tr><td>여러 클래스를 정해진 순서로 불러야 하는데, 쓰는 쪽은 간단히 쓰게 하고 싶다</td><td>Facade</td><td>창구 클래스가 순서를 책임지고 외부에는 메서드 몇 개만 공개</td></tr>
+<tr><td>화면 요소·참가자들이 서로의 상태에 따라 움직여야 해서 관계가 거미줄처럼 얽힌다</td><td>Mediator</td><td>모두 중재자에게만 보고하고 중재자가 지시 → 조정 로직이 한곳에</td></tr>
 </tbody>
 </table></div>
 
@@ -2628,6 +3021,13 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <li><strong>Strategy vs Template Method</strong>: 알고리즘의 일부를 바꾸는 방법이 Template Method는 <strong>상속</strong>(컴파일 시 고정), Strategy는 <strong>위임</strong>(실행 중 교체 가능)이에요. ‘상속은 강한 결합, 위임은 약한 결합’.</li>
 <li><strong>Strategy와 Builder</strong>: Director가 생성자로 Builder를 받아 쓰는 모습은 Strategy와 같은 ‘주입’이에요. 다만 Builder는 무엇을 <strong>만들지(생성)</strong>, Strategy는 어떻게 <strong>계산할지(행위)</strong>를 맡겨요.</li>
 <li><strong>Hand 속 다른 패턴</strong>: Strategy 예제의 Hand enum은 손마다 인스턴스가 하나뿐인 Singleton의 일종이고, <code>getHand</code>는 static Factory Method예요. 공유되는 인스턴스라는 점에서 Flyweight와도 닮았고, ConcreteStrategy 자체를 Flyweight로 공유할 수도 있어요.</li>
+</ul>
+<h2 id="g-c6">Facade · Mediator와 다른 패턴 ⭐</h2>
+<ul>
+<li><strong>Facade vs Mediator</strong>: 둘 다 ‘사이에 하나를 둔다’는 점은 같아요. Facade는 창구가 일방적으로 내부를 이용하고 내부는 창구를 모르는 <strong>단방향</strong>, Mediator는 멤버가 보고하고 중재자가 지시하는 <strong>양방향</strong>이에요. Facade의 목적은 <strong>쓰기 쉽게</strong>, Mediator의 목적은 <strong>얽힘을 풀기</strong>예요.</li>
+<li><strong>Facade와 Abstract Factory · Singleton</strong>: Abstract Factory는 ‘이것만 부르면 객체가 만들어진다’는 생성용 Facade로 볼 수 있어요. 창구는 하나면 되니 Facade를 Singleton으로 만들기도 해요.</li>
+<li><strong>Mediator와 Observer</strong>: 멤버가 상태 변화를 중재자에게 알리는 부분은 Observer의 통지와 같아요. 다만 Observer는 알리고 끝나지만, Mediator는 알림을 받은 뒤 전체를 보고 <strong>다른 멤버에게 지시</strong>해요.</li>
+<li><strong>Mediator의 위험</strong>: 로직을 모으는 대신 중재자가 너무 커지면 모든 걸 아는 ‘거대 클래스’가 될 수 있어요. 교안도 ConcreteMediator는 재사용이 어렵다고 해요.</li>
 </ul>
 <h2 id="g-c4">Factory Method · Builder와 다른 패턴</h2>
 <ul>

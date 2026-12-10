@@ -1,8 +1,8 @@
-// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.cheat = String.raw`
 <h1 id="gc-0">디자인 패턴 핵심 정리</h1>
-<p>스터디 직전에 훑어보는 용어·코드 모음이에요. 위 검색창에 낱말(예: create, construct, private, clone, update, wide, pool)을 넣으면 맞는 줄만 남아요. 자세한 설명은 <a href="#gof" data-goto="gof">개념 정리</a> 탭을 보세요.</p>
+<p>스터디 직전에 훑어보는 용어·코드 모음이에요. 위 검색창에 낱말(예: create, construct, private, clone, update, wide, pool, mailto, colleague)을 넣으면 맞는 줄만 남아요. 자세한 설명은 <a href="#gof" data-goto="gof">개념 정리</a> 탭을 보세요.</p>
 <h1 id="gc-ch-1">Factory Method</h1>
 <h2 id="gc-fm1">Factory Method 핵심</h2>
 <div class="tw"><table>
@@ -308,7 +308,90 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-7">Observer</h1>
+<h1 id="gc-ch-7">Facade</h1>
+<h2 id="gc-fa1">Facade 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>목적</td><td>복잡한 내부를 정리해 <strong>높은 수준의 간단한 API(창구)</strong>를 제공</td><td>단순한 창구를 만든다</td></tr>
+<tr><td>이름 뜻</td><td>facade = 건물의 정면(파사드)</td><td>프랑스어 façade</td></tr>
+<tr><td>필요한 때</td><td>클래스가 많고 얽혀서 <strong>올바른 순서로</strong> 호출하기 어려울 때</td><td></td></tr>
+<tr><td>Database</td><td><code>getProperties("maildata")</code> → maildata.txt를 Properties로 읽음. 생성자 <code>private</code></td><td>리스트 15-1</td></tr>
+<tr><td>HtmlWriter</td><td><code>title</code> · <code>paragraph</code> · <code>link</code> · <code>mailto</code> · <code>close</code></td><td>리스트 15-2</td></tr>
+<tr><td>숨은 제약</td><td><code>title</code>을 <strong>가장 먼저</strong> 호출해야 함 → PageMaker가 지켜 줌</td><td></td></tr>
+<tr><td>mailto 출력</td><td><code>&lt;p&gt;&lt;a href="mailto:주소"&gt;이름&lt;/a&gt;&lt;/p&gt;</code> (mailto → link → paragraph)</td><td>Java로 확인</td></tr>
+<tr><td>PageMaker</td><td>public 메서드는 <code>makeWelcomePage(mailaddr, filename)</code> <strong>하나</strong>. 생성자 <code>private</code></td><td>리스트 15-3</td></tr>
+<tr><td>호출 순서</td><td>getProperties → new HtmlWriter → title → paragraph ×2 → mailto → close</td><td></td></tr>
+<tr><td>Main</td><td><code>PageMaker.makeWelcomePage("hyuki@example.com", "welcome.html");</code> 한 줄</td><td>리스트 15-4</td></tr>
+<tr><td>실행 결과</td><td><code>welcome.html is created for hyuki@example.com (Hiroshi Yuki)</code></td><td></td></tr>
+<tr><td>없는 주소</td><td>getProperty → <code>null</code> → ‘null's web page’ 생성(예외 없음)</td><td>Java로 확인</td></tr>
+<tr><td>Facade 역</td><td>단순한 창구 → <code>PageMaker</code></td><td></td></tr>
+<tr><td>그 밖의 많은 배역</td><td>각자 일함. Facade를 <strong>호출하지 않음</strong> → <code>Database</code>, <code>HtmlWriter</code></td><td></td></tr>
+<tr><td>Client 역</td><td>Facade를 이용 → <code>Main</code> (GoF 책: 패턴에 포함 안 함)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-fa2">Facade 설계 힌트 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>핵심</td><td><strong>API 수를 줄인다</strong> = 외부와의 결합이 느슨 → 패키지 재사용 쉬움</td><td></td></tr>
+<tr><td>public 주의</td><td>메서드·필드·클래스를 함부로 public으로 두면 내부를 고치기 어려움</td><td></td></tr>
+<tr><td>재귀적 Facade</td><td>Facade를 가진 클래스 집합 여럿을 모아 그 위에 다시 Facade</td><td></td></tr>
+<tr><td>심리적 요인</td><td>숙련자는 머릿속에 있어서, 아는 척하려고 창구를 안 만듦 → 노하우는 <strong>코드로</strong></td><td></td></tr>
+<tr><td>문제 15-1</td><td>Database·HtmlWriter 선언에서 <code>public</code> 삭제(package-private) → 밖에서 쓰면 컴파일 에러</td><td>Java로 확인</td></tr>
+<tr><td>문제 15-2</td><td><code>makeLinkPage(filename)</code>: title("Link page") → propertyNames로 mailto 반복 → close → "is created."</td><td>순서는 해시 순</td></tr>
+<tr><td>관련 패턴</td><td>Abstract Factory(생성의 Facade) · Singleton(창구는 하나) · Mediator(단방향 vs 양방향)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-8">Mediator</h1>
+<h2 id="gc-md1">Mediator 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>목적</td><td>멤버끼리 직접 통신하지 않고 <strong>중재자하고만</strong> 통신. 조정 로직은 중재자에만</td><td>중재자를 통해 처리한다</td></tr>
+<tr><td>용어</td><td>mediator = 조정자(중재자) · colleague = 동료(멤버)</td><td>GoF 용어</td></tr>
+<tr><td>규칙</td><td>멤버는 중재자에게 <strong>보고</strong>, 중재자만 멤버에게 <strong>지시</strong></td><td></td></tr>
+<tr><td>Mediator</td><td><code>createColleagues()</code> 멤버 생성 · <code>colleagueChanged()</code> 상담 요청</td><td>리스트 16-1</td></tr>
+<tr><td>Colleague</td><td><code>setMediator(m)</code> 중재자 기억 · <code>setColleagueEnabled(b)</code> 중재자의 지시</td><td>리스트 16-2</td></tr>
+<tr><td>ColleagueButton</td><td><code>extends Button implements Colleague</code>. 상태 변화를 알리지 않음</td><td>리스트 16-3</td></tr>
+<tr><td>ColleagueTextField</td><td>+ TextListener. 활성 흰색/비활성 lightGray. <code>textValueChanged</code> → <code>mediator.colleagueChanged()</code></td><td>리스트 16-4</td></tr>
+<tr><td>ColleagueCheckbox</td><td>+ ItemListener. CheckboxGroup으로 <strong>라디오 버튼</strong>. <code>itemStateChanged</code> → 알림</td><td>리스트 16-5</td></tr>
+<tr><td>LoginFrame 생성자</td><td>배경색 · 4×2 GridLayout · createColleagues · 배치 · colleagueChanged(초기 상태) · 표시</td><td>리스트 16-6</td></tr>
+<tr><td>setMediator(this)</td><td>this = LoginFrame(중재자)</td><td></td></tr>
+<tr><td>colleagueChanged</td><td>Guest면 이름·패스워드 비활성, OK 활성 / Login이면 이름 활성 + <code>userpassChanged()</code></td><td>⭐ 로직이 모이는 곳</td></tr>
+<tr><td>userpassChanged</td><td>이름 있음 → 패스워드 활성, 패스워드도 있으면 OK 활성 / 이름 없음 → 둘 다 비활성. <code>private</code></td><td></td></tr>
+<tr><td>Cancel</td><td>항상 활성</td><td></td></tr>
+<tr><td>Mediator 역</td><td>API 정의 → <code>Mediator</code></td><td></td></tr>
+<tr><td>ConcreteMediator 역</td><td>실제 조정 → <code>LoginFrame</code></td><td></td></tr>
+<tr><td>Colleague 역</td><td>API 정의 → <code>Colleague</code></td><td></td></tr>
+<tr><td>ConcreteColleague 역</td><td>구현 → <code>ColleagueButton</code>, <code>ColleagueTextField</code>, <code>ColleagueCheckbox</code></td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-md2">Mediator 설계 힌트</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>분산이 화를 부를 때</td><td>표시 로직을 colleagueChanged 한곳에 → 버그도 <strong>여기만</strong> 디버깅</td><td></td></tr>
+<tr><td>통신 경로</td><td>n×(n−1): 2→2, 3→6, 4→12, 5→20, 6→30</td><td></td></tr>
+<tr><td>재사용</td><td>ConcreteColleague는 쉬움 / ConcreteMediator는 앱 의존이라 어려움</td><td></td></tr>
+<tr><td>GUI 주의</td><td>Listener만으로도 같은 기능 가능 → 무리하게 적용하지 말 것</td><td></td></tr>
+<tr><td>규칙 추가</td><td>‘4자 이상일 때 OK’ 같은 규칙은 LoginFrame(userpassChanged)만 수정</td><td>응용</td></tr>
+<tr><td>관련 패턴</td><td>Facade(단방향 vs 양방향) · Observer(Mediator–Colleague 통신)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-9">Observer</h1>
 <h2 id="gc-o1">Observer 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -359,7 +442,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-8">Memento</h1>
+<h1 id="gc-ch-10">Memento</h1>
 <h2 id="gc-m1">Memento 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -413,7 +496,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-9">Flyweight</h1>
+<h1 id="gc-ch-11">Flyweight</h1>
 <h2 id="gc-5">Flyweight 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -460,7 +543,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-10">패턴 비교</h1>
+<h1 id="gc-ch-12">패턴 비교</h1>
 <h2 id="gc-7">한 줄 비교</h2>
 <div class="tw"><table>
 <thead>
@@ -506,6 +589,22 @@ WGF.cheat = String.raw`
 <tr><td>결과 얻기</td><td><code>create()</code>의 반환값(Product)</td><td>ConcreteBuilder의 getResult(getTextResult, getHTMLResult)</td></tr>
 <tr><td>모르는 것</td><td>framework는 idcard 패키지를 모름</td><td>Director는 Builder의 하위 클래스를 모름</td></tr>
 <tr><td>비유</td><td>붕어빵 틀</td><td>건축 감독과 시공사</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-11">Facade · Mediator 비교</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>Facade</th><th>Mediator</th></tr>
+</thead>
+<tbody>
+<tr><td>핵심 동작</td><td>복잡한 내부를 순서대로 불러 주는 창구</td><td>멤버의 보고를 받아 판단하고 지시하는 중재자</td></tr>
+<tr><td>핵심 코드</td><td><code>PageMaker.makeWelcomePage(addr, file)</code></td><td><code>colleagueChanged()</code> · <code>setColleagueEnabled(b)</code></td></tr>
+<tr><td>통신 방향</td><td>단방향 (Client → Facade → 내부)</td><td>양방향 (Colleague ↔ Mediator)</td></tr>
+<tr><td>등장인물</td><td>Facade · 그 밖의 많은 배역 · Client</td><td>Mediator · ConcreteMediator · Colleague · ConcreteColleague</td></tr>
+<tr><td>목적</td><td>API 수를 줄여 쓰기 쉽게, 결합 느슨하게</td><td>조정 로직을 한곳에, 통신 경로 줄이기</td></tr>
+<tr><td>GoF 분류</td><td>구조 패턴</td><td>행위 패턴</td></tr>
+<tr><td>비유</td><td>여행사 창구</td><td>공항 관제탑</td></tr>
 </tbody>
 </table></div>
 
