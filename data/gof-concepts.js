@@ -1,8 +1,8 @@
-// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 개념 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 8 Abstract Factory · Part 9 Bridge · Part 10 Strategy · Part 11 Composite · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.concepts = String.raw`
-<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Bridge · Strategy · Facade · Mediator · Observer · Memento · Flyweight</h1>
-<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 9 Bridge</strong>, <strong>Part 10 Strategy</strong>, <strong>Part 15 Facade</strong>, <strong>Part 16 Mediator</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
+<h1 id="g-0">디자인 패턴 개념 정리: Factory Method · Singleton · Prototype · Builder · Abstract Factory · Bridge · Strategy · Composite · Facade · Mediator · Observer · Memento · Flyweight</h1>
+<p>『Java 언어로 배우는 디자인 패턴 입문』의 <strong>Part 4 Factory Method</strong>, <strong>Part 5 Singleton</strong>, <strong>Part 6 Prototype</strong>, <strong>Part 7 Builder</strong>, <strong>Part 8 Abstract Factory</strong>, <strong>Part 9 Bridge</strong>, <strong>Part 10 Strategy</strong>, <strong>Part 11 Composite</strong>, <strong>Part 15 Facade</strong>, <strong>Part 16 Mediator</strong>, <strong>Part 17 Observer</strong>, <strong>Part 18 Memento</strong>, <strong>Part 20 Flyweight</strong> 교안을 장·절 순서대로 정리했어요. 교안 문장을 옮긴 것이 아니라 핵심을 이해하기 쉽게 풀어 쓴 요약이고, 교안에 손으로 적힌 수업 필기도 함께 넣었어요. 항목 옆 <strong>p.숫자</strong>는 교안 쪽 번호예요.</p>
 <blockquote>
 <p>📌 <strong>표시 안내</strong></p>
 <ul>
@@ -91,6 +91,22 @@ WGF.concepts = String.raw`
 </tbody>
 </table></div>
 <p>💡 한 줄 비유: Facade는 <strong>여행사 창구</strong>(항공·숙소·렌터카를 순서대로 대신 예약), Mediator는 <strong>공항 관제탑</strong>(비행기끼리 말하지 않고 관제탑하고만 통신)이에요.</p>
+<p>Abstract Factory·Composite는 <strong>“여러 부품을 어떻게 한 세트로 만들고, 어떻게 한 덩어리로 묶을까”</strong>를 다뤄요. 둘 다 <strong>추상 클래스로 동일시</strong>해서 사용하는 쪽이 구체 클래스를 몰라도 되게 해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th></th><th>Abstract Factory (Part 8)</th><th>Composite (Part 11)</th></tr>
+</thead>
+<tbody>
+<tr><td>부제</td><td>관련 부품을 조합하여 제품을 만든다</td><td>그릇과 내용물을 동일시한다</td></tr>
+<tr><td>핵심 동작</td><td>Main이 <code>Factory.getFactory(이름)</code>로 공장을 받고 <code>createLink·createTray·createPage</code>로 부품을 만들어 조립. 공장만 바꾸면 부품 세트 전체가 바뀜</td><td>Directory가 <code>List&lt;Entry&gt;</code>를 갖고 <code>entry.getSize()</code>를 종류 구분 없이 재귀적으로 호출</td></tr>
+<tr><td>핵심 아이디어</td><td>구체적인 구현이 아니라 <strong>API에만 주목</strong>해 조립</td><td>그릇과 내용물을 <strong>같은 메서드</strong>로 다룸 (복수와 단수의 동일시)</td></tr>
+<tr><td>추가하기</td><td>구체적인 공장 추가는 쉬움 / 부품 추가는 어려움</td><td>Entry의 하위 클래스를 추가해도 Directory는 그대로</td></tr>
+<tr><td>등장인물</td><td>AbstractProduct · AbstractFactory · Client · ConcreteProduct · ConcreteFactory</td><td>Leaf · Composite · Component · Client</td></tr>
+<tr><td>교안 예제</td><td>Factory, Item, Link, Tray, Page(factory) · ListFactory…(listfactory) · DivFactory…(divfactory) · Main</td><td>Entry, File, Directory, Main</td></tr>
+<tr><td>GoF 분류</td><td>생성 패턴</td><td>구조 패턴</td></tr>
+</tbody>
+</table></div>
+<p>💡 한 줄 비유: Abstract Factory는 <strong>가구 브랜드</strong>(원목 브랜드 공장은 원목 세트, 철제 브랜드 공장은 철제 세트), Composite는 <strong>택배 상자</strong>(상자 안에 물건도, 작은 상자도 넣을 수 있고 무게는 다 더해서)예요.</p>
 <hr />
 
 <h1 id="g-ch-1">Part 4. Factory Method: 하위 클래스에서 인스턴스를 만든다</h1>
@@ -1092,7 +1108,354 @@ HTML파일 Greeting.html이 작성되었습니다.</code></pre>
 <blockquote><p>⭐ 정리: 구조를 가진 인스턴스를 구축해 가는 Builder 패턴을 배웠어요. 구축 과정에 관한 자세한 내용은 Director 역에 의해 감추어져요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-5">Part 9. Bridge: 기능 계층과 구현 계층을 나눈다</h1>
+<h1 id="g-ch-5">Part 8. Abstract Factory: 관련 부품을 조합하여 제품을 만든다</h1>
+<h2 id="g-af1">8.1 Abstract Factory 패턴이란 ⭐</h2>
+<p>abstract는 <strong>‘추상적인’</strong>, factory는 <strong>‘공장’</strong>이라는 뜻이에요. 그래서 abstract factory는 ‘추상적인 공장’이에요.</p>
+<p>공장은 부품을 조합해 제품을 만드는 아주 구체적인 곳인데, ‘추상적인 공장’이라니 이상하게 들리죠. Abstract Factory 패턴에는 공장뿐 아니라 <strong>추상적인 부품</strong>과 <strong>추상적인 제품</strong>도 함께 등장해요.</p>
+<blockquote><p>⭐ 한 줄 정리: <strong>추상적인 공장</strong>에서 <strong>추상적인 부품</strong>을 조합하여 <strong>추상적인 제품</strong>을 만든다. 부품의 구체적인 구현에는 주목하지 않고 인터페이스(API)에만 주목해서, 그 API만으로 부품을 조립하고 제품을 완성한다.</p></blockquote>
+<p>💡 객체지향에서 ‘추상적’이란 ‘구체적으로 어떻게 구현됐는지는 생각하지 않고 <strong>인터페이스(API)에만 주목하는 상태</strong>’를 말해요. 추상 메서드가 본체 없이 이름과 시그니처만 정해진 메서드였던 것과 같아요.</p>
+<p>Template Method(Part 3)나 Builder(Part 7)처럼, Abstract Factory도 <strong>하위 클래스 단계에서</strong> 구체적으로 구현해요. 하위 클래스에서는 구체적인 공장이 구체적인 부품을 조합해 구체적인 제품을 만들어요.</p>
+<p>💡 비유: 가구 브랜드. ‘책상·의자·서랍장을 만든다’는 약속(추상적인 공장)은 같지만, 원목 브랜드 공장에서는 원목 세트가, 철제 브랜드 공장에서는 철제 세트가 나와요. 같은 공장에서 나온 가구끼리는 디자인이 잘 어울려요.</p>
+
+<h2 id="g-af2">8.2 예제 프로그램: 링크 페이지 만들기</h2>
+<p>계층 구조를 가진 링크 모음을 HTML 파일로 만드는 프로그램이에요. 추상적인 쪽(factory 패키지)과 구체적인 쪽(listfactory 패키지)으로 나뉘어 있어요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>패키지</th><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td>factory</td><td><code>Factory</code></td><td>추상적인 공장 (Link, Tray, Page를 만든다)</td></tr>
+<tr><td>factory</td><td><code>Item</code></td><td>Link와 Tray를 동일시하기 위한 클래스</td></tr>
+<tr><td>factory</td><td><code>Link</code></td><td>추상적인 부품: HTML 링크</td></tr>
+<tr><td>factory</td><td><code>Tray</code></td><td>추상적인 부품: Link나 Tray를 모은 것</td></tr>
+<tr><td>factory</td><td><code>Page</code></td><td>추상적인 제품: HTML 페이지</td></tr>
+<tr><td>listfactory</td><td><code>ListFactory</code></td><td>구체적인 공장 (ListLink, ListTray, ListPage를 만든다)</td></tr>
+<tr><td>listfactory</td><td><code>ListLink</code> · <code>ListTray</code> · <code>ListPage</code></td><td>구체적인 부품·제품 (&lt;ul&gt;·&lt;li&gt;로 표현)</td></tr>
+<tr><td>이름 없음</td><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>factory 패키지 (추상)
+  Item ◁── Link            Page          Factory
+   △  ◁── Tray ◇── Item                  getFactory · createLink
+                                          createTray · createPage
+───────────────────────────────────────────────────────────
+listfactory 패키지 (구체)
+  ListLink   ListTray   ListPage   ListFactory ── creates ──▶ 세 부품·제품</code></pre>
+<p>⚠️ 컴파일은 <code>javac Main.java listfactory/ListFactory.java</code>로 해요. Main은 factory 패키지만 쓰고 listfactory는 직접 쓰지 않아서, Main.java만 컴파일하면 List 계열 클래스가 컴파일되지 않아요(Java로 확인했어요). 실행은 <code>java Main list.html listfactory.ListFactory</code>이고, ‘<code>list.html 파일을 작성했습니다.</code>’가 출력돼요.</p>
+
+<h3>추상적인 부품: Item · Link · Tray (리스트 8-1 ~ 8-3)</h3>
+<pre><code><span class="hl-kw">package</span> factory;
+
+<span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Item {
+    <span class="hl-kw">protected</span> String caption;          <span class="hl-com">// 항목의 ‘표제어’</span>
+
+    <span class="hl-kw">public</span> Item(String caption) {
+        <span class="hl-kw">this</span>.caption = caption;
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> String makeHTML(); <span class="hl-com">// HTML 문자열을 돌려준다</span>
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Link <span class="hl-kw">extends</span> Item {
+    <span class="hl-kw">protected</span> String url;
+
+    <span class="hl-kw">public</span> Link(String caption, String url) {
+        <span class="hl-kw">super</span>(caption);
+        <span class="hl-kw">this</span>.url = url;
+    }
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Tray <span class="hl-kw">extends</span> Item {
+    <span class="hl-kw">protected</span> List&lt;Item&gt; tray = <span class="hl-kw">new</span> ArrayList&lt;&gt;();
+
+    <span class="hl-kw">public</span> Tray(String caption) {
+        <span class="hl-kw">super</span>(caption);
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> add(Item item) {       <span class="hl-com">// ‘Link나 Tray’를 받으려고 Item으로</span>
+        tray.add(item);
+    }
+}</code></pre>
+<ul>
+<li><strong>Item</strong>(항목): Link와 Tray의 상위 클래스로, 둘을 <strong>동일시</strong>해요.</li>
+<li><strong>Link</strong>: 하이퍼링크를 추상적으로 표현해요. 추상 메서드가 없어 보이지만 makeHTML을 <strong>구현하지 않았으므로</strong> 추상 클래스예요.</li>
+<li><strong>Tray</strong>(쟁반): 여러 Link나 Tray를 모아 한데 묶어요. 쟁반 위에 항목을 하나하나 올려놓는다고 생각하면 돼요. 이것도 makeHTML을 구현하지 않아 추상 클래스예요.</li>
+</ul>
+
+<h3>추상적인 제품: Page (리스트 8-4)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Page {
+    <span class="hl-kw">protected</span> String title;
+    <span class="hl-kw">protected</span> String author;
+    <span class="hl-kw">protected</span> List&lt;Item&gt; content = <span class="hl-kw">new</span> ArrayList&lt;&gt;();
+
+    <span class="hl-kw">public</span> Page(String title, String author) {
+        <span class="hl-kw">this</span>.title = title;
+        <span class="hl-kw">this</span>.author = author;
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> add(Item item) {
+        content.add(item);
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> output(String filename) {
+        <span class="hl-kw">try</span> {
+            Files.writeString(Path.of(filename), makeHTML(),
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE);
+            System.out.println(filename + <span class="hl-str">" 파일을 작성했습니다."</span>);
+        } <span class="hl-kw">catch</span> (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> String makeHTML();
+}</code></pre>
+<p>Link·Tray가 추상적인 ‘부품’이라면 Page는 추상적인 ‘제품’이에요. output은 makeHTML로 만든 HTML을 <code>Files.writeString</code>으로 파일에 써요. 옵션은 ‘없으면 새로 만든다(CREATE)’, ‘있으면 크기를 0으로 한다(TRUNCATE_EXISTING)’, ‘기록한다(WRITE)’예요.</p>
+
+<h3>추상적인 공장: Factory (리스트 8-5) ⭐</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Factory {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> Factory getFactory(String classname) {
+        Factory factory = <span class="hl-kw">null</span>;
+        <span class="hl-kw">try</span> {
+            factory = (Factory)Class.forName(classname).getDeclaredConstructor().newInstance();
+        } <span class="hl-kw">catch</span> (ClassNotFoundException e) {
+            System.out.println(classname + <span class="hl-str">" 클래스가 발견되지 않았습니다."</span>);
+        } <span class="hl-kw">catch</span> (Exception e) {
+            e.printStackTrace();
+        }
+        <span class="hl-kw">return</span> factory;
+    }
+
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> Link createLink(String caption, String url);
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> Tray createTray(String caption);
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> Page createPage(String title, String author);
+}</code></pre>
+<ul>
+<li><code>getFactory</code>는 <code>"listfactory.ListFactory"</code> 같은 클래스 이름 <strong>문자열</strong>로 구체적인 공장을 만들어요. <code>Class.forName</code>으로 클래스를 가져오고, <code>getDeclaredConstructor</code>로 생성자를 얻어 <code>newInstance</code>로 인스턴스를 만들어요. 프로그램이 클래스·생성자 같은 구성 요소를 스스로 다루는 이런 처리를 <strong>리플렉션(reflection)</strong>이라고 해요.</li>
+<li>⚠️ 만드는 것은 구체적인 공장이지만, <strong>반환 타입은 추상적인 공장(Factory)</strong>이에요.</li>
+<li>createLink·createTray·createPage는 모두 추상 메서드예요. 실제 생성은 하위 클래스에 맡기고(subclass responsibility), 이름과 시그니처만 여기서 정해요.</li>
+<li>⚠️ 없는 클래스 이름을 주면 메시지를 출력하고 null을 돌려줘요. Main이 그대로 createLink를 부르면 NullPointerException이 나요(Java로 확인).</li>
+</ul>
+
+<h3>Main 클래스 (리스트 8-6)</h3>
+<pre><code><span class="hl-kw">import</span> factory.*;     <span class="hl-com">// factory 패키지만!</span>
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> Main {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        ...
+        String filename = args[<span class="hl-num">0</span>];
+        String classname = args[<span class="hl-num">1</span>];
+
+        Factory factory = Factory.getFactory(classname);
+
+        Link blog1 = factory.createLink(<span class="hl-str">"Blog 1"</span>, <span class="hl-str">"https://example.com/blog1"</span>);
+        ...
+        Tray blogTray = factory.createTray(<span class="hl-str">"Blog Site"</span>);
+        blogTray.add(blog1);
+        ...
+        Tray news3 = factory.createTray(<span class="hl-str">"News 3"</span>);
+        news3.add(factory.createLink(<span class="hl-str">"News 3 (US)"</span>, <span class="hl-str">"https://example.com/news3us"</span>));
+        news3.add(factory.createLink(<span class="hl-str">"News 3 (Korea)"</span>, <span class="hl-str">"https://example.com/news3kr"</span>));
+        ...
+        Page page = factory.createPage(<span class="hl-str">"Blog and News"</span>, <span class="hl-str">"Youngjin.com"</span>);
+        page.add(blogTray);
+        page.add(newsTray);
+
+        page.output(filename);
+    }
+}</code></pre>
+<p>⭐ Main은 추상적인 공장으로 추상적인 부품을 만들고 추상적인 제품을 조립해요. <strong>구체적인 부품·제품·공장은 전혀 이용하지 않아요.</strong> 어느 구체적인 공장을 쓸지는 명령줄 인수(args[1])로 정해요.</p>
+
+<h3>구체적인 공장과 부품: listfactory (리스트 8-7 ~ 8-10)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> ListFactory <span class="hl-kw">extends</span> Factory {
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> Link createLink(String caption, String url) {
+        <span class="hl-kw">return</span> <span class="hl-kw">new</span> ListLink(caption, url);
+    }
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> Tray createTray(String caption) {
+        <span class="hl-kw">return</span> <span class="hl-kw">new</span> ListTray(caption);
+    }
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> Page createPage(String title, String author) {
+        <span class="hl-kw">return</span> <span class="hl-kw">new</span> ListPage(title, author);
+    }
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> ListLink <span class="hl-kw">extends</span> Link {
+    <span class="hl-kw">public</span> ListLink(String caption, String url) {
+        <span class="hl-kw">super</span>(caption, url);
+    }
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String makeHTML() {
+        <span class="hl-kw">return</span> <span class="hl-str">"  &lt;li&gt;&lt;a href=\""</span> + url + <span class="hl-str">"\"&gt;"</span> + caption + <span class="hl-str">"&lt;/a&gt;&lt;/li&gt;\n"</span>;
+    }
+}
+
+<span class="hl-kw">public</span> <span class="hl-kw">class</span> ListTray <span class="hl-kw">extends</span> Tray {
+    ...
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String makeHTML() {
+        StringBuilder sb = <span class="hl-kw">new</span> StringBuilder();
+        sb.append(<span class="hl-str">"&lt;li&gt;\n"</span>);
+        sb.append(caption);
+        sb.append(<span class="hl-str">"\n&lt;ul&gt;\n"</span>);
+        <span class="hl-kw">for</span> (Item item: tray) {
+            sb.append(item.makeHTML());   <span class="hl-com">// 종류를 따지지 않고 그냥 부른다</span>
+        }
+        sb.append(<span class="hl-str">"&lt;/ul&gt;\n"</span>);
+        sb.append(<span class="hl-str">"&lt;/li&gt;\n"</span>);
+        <span class="hl-kw">return</span> sb.toString();
+    }
+}</code></pre>
+<blockquote><p>⚠️ ListTray에서 item이 실제로 무엇인지 조사해서 <strong>switch문이나 if문을 쓰면 안 돼요.</strong> 매우 비객체지향적인 프로그램이 돼요. item은 Item형이고 Item에는 makeHTML이 선언되어 있으니 안심하고 부르면 돼요. 어떻게 처리할지는 item이라는 인스턴스가 알고 있어요. 이것이 객체지향의 장점이에요.</p></blockquote>
+<p>ListPage는 title과 author로 페이지를 구성하고, 저자는 <code>&lt;address&gt;</code>로 표현해요. for 문을 <code>&lt;ul&gt;…&lt;/ul&gt;</code> 사이에 둔 이유는 item.makeHTML()의 결과가 &lt;ul&gt; 안에 들어가는 것을 전제로 하기 때문이에요. ListLink·ListTray의 makeHTML은 반드시 &lt;li&gt;가 바깥쪽에 와요. 💡 교안은 이것을 한 쌍의 <strong>볼트와 너트</strong>에 비유해요. 같은 공장의 부품끼리 잘 맞물려요.</p>
+<pre><code>실행 결과 list.html (Java로 확인)
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;title&gt;Blog and News&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Blog and News&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;
+Blog Site
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://example.com/blog1"&gt;Blog 1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://example.com/blog2"&gt;Blog 2&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://example.com/blog3"&gt;Blog 3&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+News Site
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://example.com/news1"&gt;News 1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://example.com/news2"&gt;News 2&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;
+News 3
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://example.com/news3us"&gt;News 3 (US)&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://example.com/news3kr"&gt;News 3 (Korea)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;&lt;address&gt;Youngjin.com&lt;/address&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+
+<h2 id="g-af3">8.3 다른 구체적인 공장 추가하기: divfactory</h2>
+<p>단순히 링크 페이지를 만드는 것이 목적이라면 너무 거창하고, 구체적인 공장이 하나뿐이면 추상·구체로 나눌 필요도 없어요. 그래서 &lt;div&gt;와 CSS로 디자인한 <strong>divfactory</strong> 패키지를 추가해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>패키지</th><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td>divfactory</td><td><code>DivFactory</code></td><td>구체적인 공장 (DivLink, DivTray, DivPage를 만든다)</td></tr>
+<tr><td>divfactory</td><td><code>DivLink</code></td><td>구체적인 부품: <code>&lt;div class="LINK"&gt;</code>로 링크</td></tr>
+<tr><td>divfactory</td><td><code>DivTray</code></td><td>구체적인 부품: <code>&lt;p&gt;&lt;b&gt;표제&lt;/b&gt;&lt;/p&gt;</code> + <code>&lt;div class="TRAY"&gt;</code></td></tr>
+<tr><td>divfactory</td><td><code>DivPage</code></td><td>구체적인 제품: &lt;style&gt;로 CSS를 넣은 HTML 페이지</td></tr>
+</tbody>
+</table></div>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> DivTray <span class="hl-kw">extends</span> Tray {
+    ...
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String makeHTML() {
+        StringBuilder sb = <span class="hl-kw">new</span> StringBuilder();
+        sb.append(<span class="hl-str">"&lt;p&gt;&lt;b&gt;"</span>);
+        sb.append(caption);
+        sb.append(<span class="hl-str">"&lt;/b&gt;&lt;/p&gt;\n"</span>);
+        sb.append(<span class="hl-str">"&lt;div class=\"TRAY\"&gt;"</span>);
+        <span class="hl-kw">for</span> (Item item: tray) {
+            sb.append(item.makeHTML());
+        }
+        sb.append(<span class="hl-str">"&lt;/div&gt;\n"</span>);
+        <span class="hl-kw">return</span> sb.toString();
+    }
+}</code></pre><pre><code>javac Main.java divfactory/DivFactory.java
+java Main div.html divfactory.DivFactory
+div.html 파일을 작성했습니다.
+
+div.html (앞부분, Java로 확인)
+&lt;h1&gt;Blog and News&lt;/h1&gt;
+&lt;p&gt;&lt;b&gt;Blog Site&lt;/b&gt;&lt;/p&gt;
+&lt;div class="TRAY"&gt;&lt;div class="LINK"&gt;&lt;a href="https://example.com/blog1"&gt;Blog 1&lt;/a&gt;&lt;/div&gt;
+&lt;div class="LINK"&gt;&lt;a href="https://example.com/blog2"&gt;Blog 2&lt;/a&gt;&lt;/div&gt;
+...</code></pre>
+<p>⭐ Main은 한 줄도 고치지 않았어요. 명령줄에서 공장 이름만 바꾸면 전혀 다른 모양의 페이지가 나와요.</p>
+
+<h2 id="g-af4">8.4 Abstract Factory 패턴의 등장인물</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>예제</th></tr>
+</thead>
+<tbody>
+<tr><td>AbstractProduct(추상적인 제품)</td><td>AbstractFactory가 만드는 추상적인 부품·제품의 API를 정함</td><td><code>Link</code>, <code>Tray</code>, <code>Page</code></td></tr>
+<tr><td>AbstractFactory(추상적인 공장)</td><td>AbstractProduct의 인스턴스를 만들기 위한 API를 정함</td><td><code>Factory</code></td></tr>
+<tr><td>Client(의뢰자)</td><td>AbstractFactory와 AbstractProduct의 API만 써서 작업. 구체적인 것은 모름 (그림 8-9에서는 생략)</td><td><code>Main</code></td></tr>
+<tr><td>ConcreteProduct(구체적인 제품)</td><td>AbstractProduct의 API를 구현</td><td><code>ListLink</code>·<code>ListTray</code>·<code>ListPage</code> / <code>DivLink</code>·<code>DivTray</code>·<code>DivPage</code></td></tr>
+<tr><td>ConcreteFactory(구체적인 공장)</td><td>AbstractFactory의 API를 구현</td><td><code>ListFactory</code> / <code>DivFactory</code></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="g-af5">8.5 사고 넓히기 ⭐</h2>
+<h3>구체적인 공장을 새로 추가하는 것은 간단하다</h3>
+<p>‘간단하다’는 건 <strong>어떤 클래스를 만들고 어떤 메서드를 구현해야 하는지가 분명하다</strong>는 뜻이에요. Factory·Link·Tray·Page의 하위 클래스를 만들고 각 추상 메서드를 구현하면 돼요. 아무리 구체적인 공장을 추가하거나 그 버그를 고쳐도 <strong>추상적인 공장이나 Main은 수정할 필요가 전혀 없어요.</strong></p>
+<h3>부품을 새로 추가하는 것은 어렵다</h3>
+<p>factory 패키지에 이미지를 나타내는 부품 Picture를 추가하면, 이미 있는 구체적인 공장 <strong>전부</strong>를 Picture에 대응하도록 고쳐야 해요. listfactory라면 ListFactory에 createPicture를 추가하고 ListPicture를 새로 만들어야 해요. 이미 만든 구체적인 공장이 많을수록 힘든 작업이 돼요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>추가하는 것</th><th>난이도</th><th>고칠 곳</th></tr>
+</thead>
+<tbody>
+<tr><td>새 구체적인 공장 (예: TableFactory)</td><td>쉬움</td><td>새 패키지에 하위 클래스 4개만 추가. 기존 코드는 그대로</td></tr>
+<tr><td>새 부품 (예: Picture)</td><td>어려움</td><td>Factory에 createPicture 추가 + <strong>모든</strong> 구체적인 공장과 부품 추가</td></tr>
+</tbody>
+</table></div>
+
+
+<h2 id="g-af6">8.6 관련 패턴 · 보강 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Builder (Part 7)</td><td>Abstract Factory는 API가 정해진 추상 부품을 조합해 복잡한 인스턴스를 만들고, Builder는 <strong>단계적으로</strong> 큰 인스턴스를 만든다</td></tr>
+<tr><td>Factory Method (Part 4)</td><td>제품이나 부품을 만드는 부분이 Factory Method가 되는 경우가 있다</td></tr>
+<tr><td>Composite (Part 11)</td><td>Abstract Factory로 만들어지는 제품이 Composite가 되는 경우가 있다 (예제의 Item·Link·Tray가 바로 그 모양)</td></tr>
+<tr><td>Singleton (Part 5)</td><td>구체적인 공장은 Singleton이 되는 경우가 있다</td></tr>
+</tbody>
+</table></div>
+
+<h3>보강: 인스턴스를 만드는 다양한 방법</h3>
+<div class="tw"><table>
+<thead>
+<tr><th>방법</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td><code>new</code></td><td><code>Something obj = new Something();</code> 클래스 이름(Something)을 소스 안에 적어야 함</td></tr>
+<tr><td><code>clone</code></td><td>Prototype(Part 6)처럼 이미 있는 인스턴스(this)를 바탕으로 새 인스턴스를 만듦. 생성자는 호출되지 않음</td></tr>
+<tr><td><code>newInstance</code></td><td>Class의 인스턴스를 바탕으로 그 클래스의 인스턴스를 만듦 (리스트 8-5의 getFactory)</td></tr>
+</tbody>
+</table></div>
+
+<p>💡 지은이는 디자인 패턴을 처음 배울 때 Abstract Factory가 가장 어려웠다고 해요. 클래스가 단 하나뿐인 Singleton이 ‘일인극’이라면, Abstract Factory는 ‘군무’ 같은 느낌이래요.</p>
+<ul>
+<li><strong>문제 8-1</strong>: Tray의 tray 필드를 private으로 바꾸면? 장점은 하위 클래스가 tray에 의존하지 않아 Tray 내부를 바꾸기 쉬워진다는 것, 단점은 항목을 꺼낼 메서드를 따로 만들어야 한다는 것이에요. 그대로 바꾸면 ListTray에서 ‘<code>tray has private access in Tray</code>’ 컴파일 에러가 나요(Java로 확인).</li>
+<li><strong>문제 8-2</strong>: Factory에 구상 메서드 <code>createNaverPage()</code>를 추가해요. 안에서 추상 메서드 createLink·createPage만 쓰므로 <strong>구체적인 공장이나 부품은 고칠 필요가 없어요</strong>(DivFactory로 실행해 확인).</li>
+<li><strong>문제 8-3</strong>: ListLink의 생성자가 super만 부르는데도 필요한 이유 → Java에서 <strong>생성자는 상속되지 않고</strong>, Link에는 인수 없는 생성자가 없기 때문이에요. 지우면 컴파일 에러가 나요(Java로 확인).</li>
+<li><strong>문제 8-4</strong>: Page를 Tray의 하위 클래스로 하지 않은 이유 → Page는 부품이 아니라 <strong>제품</strong>이기 때문이에요. Tray의 하위 클래스면 Item이 되어 Tray 안에 Page를 넣을 수 있게 돼요.</li>
+</ul>
+<pre><code><span class="hl-com">// 문제 8-2: Factory에 추가하는 구상 메서드</span>
+<span class="hl-kw">public</span> Page createNaverPage() {
+    Link link = createLink(<span class="hl-str">"Naver"</span>, <span class="hl-str">"https://www.naver.com/"</span>);
+    Page page = createPage(<span class="hl-str">"Naver"</span>, <span class="hl-str">"Naver"</span>);
+    page.add(link);
+    <span class="hl-kw">return</span> page;
+}</code></pre>
+<blockquote><p>⭐ 정리: 추상적인 부품을 조합하여 추상적인 제품을 만드는 <strong>추상적인 공장</strong>, Abstract Factory 패턴을 배웠어요. 공장을 바꾸면 부품 세트 전체가 함께 바뀌어요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-6">Part 9. Bridge: 기능 계층과 구현 계층을 나눈다</h1>
 <h2 id="g-br1">9.1 Bridge 패턴이란 ⭐ <small>p.172</small></h2>
 <p>bridge는 <strong>‘다리’</strong>라는 뜻이에요. 현실의 다리가 강 양쪽을 연결하듯, Bridge 패턴도 두 장소를 연결해요. 그 두 장소는 <strong>‘기능의 클래스 계층’</strong>과 <strong>‘구현의 클래스 계층’</strong>이에요. 강 양쪽 땅을 이해하지 않으면 다리의 의의도 이해할 수 없으니, 두 계층부터 볼게요.</p>
 
@@ -1355,7 +1718,7 @@ HTML파일 Greeting.html이 작성되었습니다.</code></pre>
 <blockquote><p>⭐ 정리: 두 종류의 클래스 계층에 다리를 놓는 Bridge 패턴을 배웠어요. 두 종류의 클래스 계층을 분리함으로써 클래스의 확장을 쉽게 예측할 수 있어요. 또한 클래스를 느슨하게 연결하는 위임에 대해서도 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-6">Part 10. Strategy: 알고리즘을 모두 바꾼다</h1>
+<h1 id="g-ch-7">Part 10. Strategy: 알고리즘을 모두 바꾼다</h1>
 <h2 id="g-st1">10.1 Strategy 패턴이란 ⭐ <small>p.186</small></h2>
 <p>strategy란 <strong>‘전략’</strong>이라는 뜻이에요. 적을 해치우는 작전, 군대를 움직이는 방안, 문제를 풀어나가는 방법 등의 의미가 있어요. 프로그래밍에서는 <strong>‘알고리즘’</strong>이라고 생각해도 좋아요.</p>
 <p>모든 프로그램은 문제를 해결하고자 만들어지며, 문제를 풀기 위한 특정 알고리즘으로 구현돼요. Strategy 패턴에서는 <strong>구현한 알고리즘을 보조리 교환</strong>할 수 있어요. 스위치를 전환하듯 알고리즘(전략, 작전, 방안)을 바꿔서, 같은 문제를 다른 방법으로 해결하기 쉽게 만들어 주는 패턴이에요.</p>
@@ -1748,7 +2111,270 @@ new TreeMap&lt;&gt;(Comparator.reverseOrder())      → {3=ccc, 2=bbb, 1=aaa}
 <blockquote><p>⭐ 정리: 알고리즘을 쉽게 전환할 수 있는 Strategy 패턴을 배웠어요. 위임 덕분에 알고리즘 전환, 특히 <strong>동적 전환</strong>이 가능해졌어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-7">Part 15. Facade: 단순한 창구를 만든다</h1>
+<h1 id="g-ch-8">Part 11. Composite: 그릇과 내용물을 동일시한다</h1>
+<h2 id="g-cp1">11.1 Composite 패턴이란 ⭐</h2>
+<p>컴퓨터의 파일 시스템에는 디렉터리(폴더)가 있어요. 디렉터리 안에는 파일이나 다른 디렉터리(하위 디렉터리)가 들어가고, 그 안에 또 파일이나 디렉터리가 들어가요. 이렇게 ‘중첩된’ 구조, <strong>재귀적인 구조</strong>가 만들어져요.</p>
+<p>디렉터리와 파일은 서로 다르지만, 둘 다 ‘디렉터리 안에 넣을 수 있는 것’이에요. 그래서 둘을 합쳐 <strong>디렉터리 엔트리</strong>라고 부르기도 해요. 이 이름으로 디렉터리와 파일을 같은 종류로 간주(동일시)하는 거예요.</p>
+<blockquote><p>⭐ 한 줄 정리: <strong>그릇과 내용물을 동일시</strong>하여 재귀적인 구조를 만든다. 그릇 안에는 내용물도, 더 작은 그릇도 넣을 수 있다. composite는 ‘혼합물’, ‘복합물’이라는 뜻이다.</p></blockquote>
+<p>💡 비유: 택배 상자. 상자 안에 물건을 넣을 수도, 더 작은 상자를 넣을 수도 있어요. ‘무게를 재 줘’라고 하면 물건은 자기 무게를, 상자는 안에 든 것의 무게를 모두 더해서 알려 줘요.</p>
+
+<h2 id="g-cp2">11.2 예제 프로그램: 파일과 디렉터리</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>이름</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Entry</code></td><td>File과 Directory를 동일시하는 추상 클래스</td></tr>
+<tr><td><code>File</code></td><td>파일을 나타내는 클래스</td></tr>
+<tr><td><code>Directory</code></td><td>디렉터리를 나타내는 클래스</td></tr>
+<tr><td><code>Main</code></td><td>동작 테스트용 클래스</td></tr>
+</tbody>
+</table></div>
+<pre><code>        Entry (추상)
+  getName · getSize · printList
+           △          ◁──────────┐
+     ┌─────┴─────┐               │ (여러 개를 가짐)
+   File       Directory ◇────────┘
+ name, size   name, directory
+              add</code></pre>
+<h3>Entry 클래스 (리스트 11-1)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">class</span> Entry {
+    <span class="hl-com">// 이름을 얻는다</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> String getName();
+
+    <span class="hl-com">// 크기를 얻는다</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">abstract</span> <span class="hl-kw">int</span> getSize();
+
+    <span class="hl-com">// 목록을 표시한다</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">void</span> printList() {
+        printList(<span class="hl-str">""</span>);
+    }
+
+    <span class="hl-com">// prefix를 앞에 붙여서 목록을 표시한다</span>
+    <span class="hl-kw">protected</span> <span class="hl-kw">abstract</span> <span class="hl-kw">void</span> printList(String prefix);
+
+    <span class="hl-com">// 문자열 표시</span>
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String toString() {
+        <span class="hl-kw">return</span> getName() + <span class="hl-str">" ("</span> + getSize() + <span class="hl-str">")"</span>;
+    }
+}</code></pre>
+<ul>
+<li>getName·getSize는 추상 메서드로, 구현을 하위 클래스에 맡겨요(subclass responsibility).</li>
+<li>인수 없는 <code>printList()</code>와 인수 있는 <code>printList(String)</code>처럼 이름이 같고 인수가 다른 메서드를 두는 것을 <strong>오버로드(다중정의)</strong>라고 해요. printList()는 public, printList(String)은 protected로 하위 클래스에서만 써요.</li>
+<li>toString은 아직 구현되지 않은 getName·getSize를 호출해요. 하위 클래스가 구현하기를 기대하는 이 모양이 <strong>Template Method 패턴</strong>이에요.</li>
+</ul>
+
+<h3>File 클래스 (리스트 11-2)</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> File <span class="hl-kw">extends</span> Entry {
+    <span class="hl-kw">private</span> String name;
+    <span class="hl-kw">private</span> <span class="hl-kw">int</span> size;
+
+    <span class="hl-kw">public</span> File(String name, <span class="hl-kw">int</span> size) {
+        <span class="hl-kw">this</span>.name = name;
+        <span class="hl-kw">this</span>.size = size;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String getName() {
+        <span class="hl-kw">return</span> name;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">int</span> getSize() {
+        <span class="hl-kw">return</span> size;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">protected</span> <span class="hl-kw">void</span> printList(String prefix) {
+        System.out.println(prefix + <span class="hl-str">"/"</span> + <span class="hl-kw">this</span>);
+    }
+}</code></pre>
+<p><code>new File("readme.txt", 1000)</code>처럼 이름과 크기로 만들어요(가상의 파일이에요). <code>prefix + "/" + this</code>처럼 문자열과 객체를 +로 이으면 그 객체의 <strong>toString이 자동으로 호출</strong>돼요. 추상 메서드를 모두 구현했으므로 File은 추상 클래스가 아니에요.</p>
+
+<h3>Directory 클래스 (리스트 11-3) ⭐</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Directory <span class="hl-kw">extends</span> Entry {
+    <span class="hl-kw">private</span> String name;
+    <span class="hl-kw">private</span> List&lt;Entry&gt; directory = <span class="hl-kw">new</span> ArrayList&lt;&gt;();
+
+    <span class="hl-kw">public</span> Directory(String name) {
+        <span class="hl-kw">this</span>.name = name;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> String getName() {
+        <span class="hl-kw">return</span> name;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">public</span> <span class="hl-kw">int</span> getSize() {
+        <span class="hl-kw">int</span> size = <span class="hl-num">0</span>;
+        <span class="hl-kw">for</span> (Entry entry: directory) {
+            size += entry.getSize();     <span class="hl-com">// File이든 Directory든 같은 메서드로</span>
+        }
+        <span class="hl-kw">return</span> size;
+    }
+
+    <span class="hl-com">@Override</span>
+    <span class="hl-kw">protected</span> <span class="hl-kw">void</span> printList(String prefix) {
+        System.out.println(prefix + <span class="hl-str">"/"</span> + <span class="hl-kw">this</span>);
+        <span class="hl-kw">for</span> (Entry entry: directory) {
+            entry.printList(prefix + <span class="hl-str">"/"</span> + name);
+        }
+    }
+
+    <span class="hl-com">// 디렉터리 엔트리를 디렉터리에 추가한다</span>
+    <span class="hl-kw">public</span> Entry add(Entry entry) {
+        directory.add(entry);
+        <span class="hl-kw">return</span> <span class="hl-kw">this</span>;
+    }
+}</code></pre>
+<ul>
+<li>size 필드가 없어요. 디렉터리 크기는 <strong>그때그때 계산</strong>해서 구하기 때문이에요.</li>
+<li><code>new ArrayList&lt;&gt;()</code>의 &lt;&gt;는 <strong>다이아몬드 연산자</strong>예요. 컴파일러가 ArrayList&lt;Entry&gt;로 추론해 줘요.</li>
+<li>⭐ <code>size += entry.getSize();</code>에서 entry는 File일지 Directory일지 몰라요. 그래도 <strong>같은 메서드 getSize</strong>로 크기를 얻을 수 있어요. 이것이 ‘그릇과 내용물을 같은 것으로 본다’는 의미예요. 나중에 Entry의 하위 클래스가 새로 생겨도 Directory는 고칠 필요가 없어요.</li>
+<li>entry가 Directory면 그 안에서 다시 getSize가 불려요. <strong>Composite의 재귀적 구조가 그대로 getSize의 재귀적 호출에 대응</strong>해요. printList도 마찬가지예요.</li>
+<li>add는 entry가 File인지 Directory인지 <strong>조사하지 않고</strong> 추가해요.</li>
+<li>⚠️ add는 <code>this</code>를 돌려주지만 반환 타입이 Entry라서 <code>rootdir.add(bindir).add(tmpdir)</code>처럼 이어 쓰면 컴파일 에러가 나요(Entry에는 add가 없어요. Java로 확인).</li>
+</ul>
+
+<h3>Main 클래스 (리스트 11-4)와 실행 결과</h3>
+<pre><code><span class="hl-kw">public</span> <span class="hl-kw">class</span> Main {
+    <span class="hl-kw">public</span> <span class="hl-kw">static</span> <span class="hl-kw">void</span> main(String[] args) {
+        System.out.println(<span class="hl-str">"Making root entries..."</span>);
+        Directory rootdir = <span class="hl-kw">new</span> Directory(<span class="hl-str">"root"</span>);
+        Directory bindir = <span class="hl-kw">new</span> Directory(<span class="hl-str">"bin"</span>);
+        Directory tmpdir = <span class="hl-kw">new</span> Directory(<span class="hl-str">"tmp"</span>);
+        Directory usrdir = <span class="hl-kw">new</span> Directory(<span class="hl-str">"usr"</span>);
+        rootdir.add(bindir);
+        rootdir.add(tmpdir);
+        rootdir.add(usrdir);
+        bindir.add(<span class="hl-kw">new</span> File(<span class="hl-str">"vi"</span>, <span class="hl-num">10000</span>));
+        bindir.add(<span class="hl-kw">new</span> File(<span class="hl-str">"latex"</span>, <span class="hl-num">20000</span>));
+        rootdir.printList();
+        System.out.println();
+
+        System.out.println(<span class="hl-str">"Making user entries..."</span>);
+        Directory youngjin = <span class="hl-kw">new</span> Directory(<span class="hl-str">"youngjin"</span>);
+        Directory gildong = <span class="hl-kw">new</span> Directory(<span class="hl-str">"gildong"</span>);
+        Directory dojun = <span class="hl-kw">new</span> Directory(<span class="hl-str">"dojun"</span>);
+        usrdir.add(youngjin);
+        usrdir.add(gildong);
+        usrdir.add(dojun);
+        youngjin.add(<span class="hl-kw">new</span> File(<span class="hl-str">"diary.html"</span>, <span class="hl-num">100</span>));
+        youngjin.add(<span class="hl-kw">new</span> File(<span class="hl-str">"Composite.java"</span>, <span class="hl-num">200</span>));
+        gildong.add(<span class="hl-kw">new</span> File(<span class="hl-str">"memo.tex"</span>, <span class="hl-num">300</span>));
+        dojun.add(<span class="hl-kw">new</span> File(<span class="hl-str">"game.doc"</span>, <span class="hl-num">400</span>));
+        dojun.add(<span class="hl-kw">new</span> File(<span class="hl-str">"junk.mail"</span>, <span class="hl-num">500</span>));
+        rootdir.printList();
+    }
+}</code></pre><pre><code>실행 결과 (Java로 확인, 그림 11-2와 같아요)
+Making root entries...
+/root (30000)
+/root/bin (30000)
+/root/bin/vi (10000)
+/root/bin/latex (20000)
+/root/tmp (0)
+/root/usr (0)
+
+Making user entries...
+/root (31500)
+/root/bin (30000)
+/root/bin/vi (10000)
+/root/bin/latex (20000)
+/root/tmp (0)
+/root/usr (1500)
+/root/usr/youngjin (300)
+/root/usr/youngjin/diary.html (100)
+/root/usr/youngjin/Composite.java (200)
+/root/usr/gildong (300)
+/root/usr/gildong/memo.tex (300)
+/root/usr/dojun (900)
+/root/usr/dojun/game.doc (400)
+/root/usr/dojun/junk.mail (500)</code></pre>
+<p>💡 사용자 파일을 만든 뒤 root 크기가 30000 → 31500으로 정확히 늘었어요. usr = youngjin 300 + gildong 300 + dojun 900 = 1500이에요.</p>
+
+<h2 id="g-cp3">11.3 Composite 패턴의 등장인물</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>역할</th><th>하는 일</th><th>예제</th></tr>
+</thead>
+<tbody>
+<tr><td>Leaf(잎)</td><td>‘내용물’. 이 안에는 다른 것을 넣을 수 없음</td><td><code>File</code></td></tr>
+<tr><td>Composite(복합체)</td><td>‘그릇’. Leaf나 Composite를 넣을 수 있음</td><td><code>Directory</code></td></tr>
+<tr><td>Component</td><td>Leaf와 Composite를 동일시하기 위한 공통 상위 클래스</td><td><code>Entry</code></td></tr>
+<tr><td>Client(의뢰자)</td><td>Composite 패턴의 사용자</td><td><code>Main</code></td></tr>
+</tbody>
+</table></div>
+
+<p>그림 11-3에서는 Composite가 포함하는 Component(Leaf나 Composite)를 ‘자식’으로 보고, <code>getChild</code>는 Component로부터 자식을 얻는 메서드예요.</p>
+
+<h2 id="g-cp4">11.4 사고 넓히기 ⭐</h2>
+<h3>복수와 단수 동일시하기</h3>
+<p>Composite는 그릇과 내용물을 동일시하는데, 이를 <strong>복수와 단수의 동일시</strong>라고도 해요. 여러 개를 모아서 마치 하나처럼 다루는 거예요.</p>
+<ul>
+<li>테스트: KeyboardTest·FileTest·NetworkTest를 모아 InputTest라는 ‘입력 테스트’ 하나로, 출력 테스트를 모아 OutputTest로, 둘을 합쳐 InputOutputTest까지 만들 수 있어요.</li>
+<li>그래픽 툴: 삼각형·원 같은 도형 여러 개를 묶어 ‘그룹’을 만들고, 그룹을 하나의 도형처럼 편집해요. 그룹을 묶어 더 큰 그룹도 만들어요.</li>
+</ul>
+<h3>add는 어디에 두어야 할까</h3>
+<p>예제는 디렉터리 엔트리를 추가할 수 있는 것이 디렉터리뿐이라서 add를 <strong>Directory(Composite)</strong>에 두었고, 이 판단은 타당해요. 그림 11-3도 add·remove·getChild를 Composite에 두었어요. 반면 GoF 책은 자식을 조작하는 메서드를 <strong>Component</strong>에 두는데, 그 경우 Leaf에 자식 조작 요청이 오면 <strong>오류 처리</strong>가 필요해요.</p>
+<div class="tw"><table>
+<thead>
+<tr><th>add를 두는 곳</th><th>장점</th><th>단점</th></tr>
+</thead>
+<tbody>
+<tr><td>Composite (예제)</td><td>Leaf에 add를 부르는 실수가 컴파일 단계에서 막힘</td><td>Component 타입 변수로는 add를 부를 수 없음 (add 연쇄 호출 불가)</td></tr>
+<tr><td>Component (GoF 책)</td><td>모든 노드를 같은 타입으로 다루기 더 쉬움</td><td>Leaf에서 add가 오면 실행 중 오류 처리 필요</td></tr>
+</tbody>
+</table></div>
+
+<p>💡 결국 이것은 ‘<strong>Entry 클래스란 무엇인가?</strong>’라는 질문에 답하는 일이에요. 그 클래스가 가져야 할 메서드를 정하는 것은 그 클래스의 <strong>책무</strong>를 명확히 하는 일이에요.</p>
+<h3>재귀적 구조는 모든 장면에서 등장한다</h3>
+<p>윈도 시스템의 자식 윈도, 문장의 글머리 기호 항목 안의 하위 항목, 명령을 모은 매크로 명령(매크로의 매크로)이 모두 재귀적 구조예요. 일반적으로 <strong>트리 구조로 된 데이터 구조</strong>는 Composite에 해당해요.</p>
+
+<h2 id="g-cp5">11.5 관련 패턴 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>패턴</th><th>관계</th></tr>
+</thead>
+<tbody>
+<tr><td>Command (Part 22)</td><td>Command로 ‘매크로 명령’을 만들 때 Composite가 사용된다</td></tr>
+<tr><td>Visitor (Part 13)</td><td>Composite를 돌아다니며 처리하는 데 사용한다</td></tr>
+<tr><td>Decorator (Part 12)</td><td>Composite는 그릇(Composite)과 내용(Leaf)을 Component로, Decorator는 장식 틀과 내용물을 동일시한다</td></tr>
+<tr><td>Abstract Factory (Part 8)</td><td>Abstract Factory로 만든 제품이 Composite가 되기도 한다 (Item·Link·Tray)</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li><strong>문제 11-1</strong>: 파일 시스템 말고 Composite가 맞는 예 → 메뉴와 하위 메뉴, HTML 문서(DOM), 회사 조직도(부서 안에 팀), 그래픽 툴의 도형 그룹, 테스트 묶음 등이에요. ‘그릇 안에 그릇’이 들어가고 둘을 같은 메서드로 다룰 수 있으면 돼요.</li>
+<li><strong>문제 11-2</strong>: 전체 경로(<code>"/root/usr/youngjin/Composite.java"</code>)를 얻는 기능 → Entry에 부모를 기억하는 <code>parent</code> 필드와 <code>getFullName()</code>을 추가하고, Directory의 add에서 <code>entry.parent = this;</code>로 부모를 설정해요.</li>
+</ul>
+<pre><code><span class="hl-com">// 문제 11-2: Entry에 추가</span>
+<span class="hl-kw">protected</span> Entry parent;
+
+<span class="hl-kw">public</span> String getFullName() {
+    StringBuilder fullname = <span class="hl-kw">new</span> StringBuilder();
+    Entry entry = <span class="hl-kw">this</span>;
+    <span class="hl-kw">do</span> {
+        fullname.insert(<span class="hl-num">0</span>, entry.getName());
+        fullname.insert(<span class="hl-num">0</span>, <span class="hl-str">"/"</span>);
+        entry = entry.parent;
+    } <span class="hl-kw">while</span> (entry != <span class="hl-kw">null</span>);
+    <span class="hl-kw">return</span> fullname.toString();
+}
+
+<span class="hl-com">// Directory의 add</span>
+<span class="hl-kw">public</span> Entry add(Entry entry) {
+    directory.add(entry);
+    entry.parent = <span class="hl-kw">this</span>;
+    <span class="hl-kw">return</span> <span class="hl-kw">this</span>;
+}</code></pre><pre><code>실행해 본 결과 (Java로 확인)
+file = /root/usr/youngjin/Composite.java
+youngjin = /root/usr/youngjin</code></pre>
+<blockquote><p>⭐ 정리: 그릇과 내용물을 동일시하여 재귀적인 구조를 만드는 Composite 패턴을 배웠어요. 그릇이든 내용물이든 <strong>같은 메서드로 부르면</strong>, 나머지는 재귀가 알아서 처리해요.</p></blockquote>
+<hr />
+
+<h1 id="g-ch-9">Part 15. Facade: 단순한 창구를 만든다</h1>
 <h2 id="g-fa1">15.1 Facade 패턴이란 ⭐</h2>
 <p>facade는 프랑스어 façade에서 온 말로 <strong>‘건물의 정면’</strong>이라는 뜻이에요(‘파사드’라고 읽어요). 건물 뒤편이 아무리 복잡해도 손님은 정면 입구로 들어가면 돼요.</p>
 <p>프로그램은 점점 커지고, 많은 클래스가 서로 얽혀 복잡해져요. 이 클래스들을 쓰려면 관계를 이해하고 <strong>올바른 순서로</strong> 메서드를 호출해야 해요. 그래서 처리를 위한 <strong>‘창구’</strong>를 하나 두면, 많은 클래스를 하나하나 제어하지 않고 창구에 요청만 하면 돼요.</p>
@@ -1921,7 +2547,7 @@ welcome.html
 <blockquote><p>⭐ 정리: 많은 클래스를 올바른 순서로 다루는 일을 <strong>창구 하나</strong>에 맡겨, 외부가 알아야 할 API를 줄이는 Facade 패턴을 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-8">Part 16. Mediator: 중재자를 통해 처리한다</h1>
+<h1 id="g-ch-10">Part 16. Mediator: 중재자를 통해 처리한다</h1>
 <h2 id="g-md1">16.1 Mediator 패턴이란 ⭐</h2>
 <p>mediator는 <strong>‘중재자, 조정자’</strong>라는 뜻이에요. 멤버 10명이 함께 일하는데 서로 지시를 주고받으면 대혼란이 생겨요. 그래서 중재자가 나서서 이렇게 정해요.</p>
 <blockquote><p>“모두 저에게 상황을 보고하세요. 그러면 제가 모든 것을 고려해 지시를 내리겠습니다.”</p></blockquote>
@@ -2123,7 +2749,7 @@ welcome.html
 <blockquote><p>⭐ 정리: 여러 객체가 서로 직접 얽히지 않고 <strong>중재자 하나와만</strong> 통신하게 해서, 조정 로직을 한곳에 모으는 Mediator 패턴을 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-9">Part 17. Observer: 상태 변화를 알려 준다</h1>
+<h1 id="g-ch-11">Part 17. Observer: 상태 변화를 알려 준다</h1>
 <h2 id="g-o1">17.1 Observer 패턴이란 ⭐ <small>p.308</small></h2>
 <p>observer란 관찰(observe)하는 사람, 즉 <strong>‘관찰자’</strong>라는 뜻이에요. Observer 패턴에서는 <strong>관찰 대상의 상태가 변화하면 관찰자에게 알려요</strong>. 그래서 상태 변화에 따른 처리를 기술할 때 효과적이에요.</p>
 <p>💡 유튜브 채널 ‘구독’을 떠올려 보세요. 구독자(Observer)는 채널(Subject)을 계속 들여다보지 않아요. 새 영상이 올라오면 채널이 구독자 모두에게 알림을 보내 줘요.</p>
@@ -2373,7 +2999,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 객체의 상태 변화를 다른 객체에 알려 주는 Observer 패턴을 배웠어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-10">Part 18. Memento: 상태를 저장한다</h1>
+<h1 id="g-ch-12">Part 18. Memento: 상태를 저장한다</h1>
 <h2 id="g-m1">18.1 Memento 패턴이란 ⭐ <small>p.322</small></h2>
 <p>텍스트 에디터에서 실수로 필요한 텍스트를 지워도 <strong>실행 취소(undo)</strong>를 쓰면 지우기 전 상태로 되돌릴 수 있어요. 반복하면 얼마든지 과거로 되돌릴 수 있어요.</p>
 <p>객체지향 프로그램으로 실행 취소를 만들려면 인스턴스가 가진 정보를 저장해 두어야 해요. 저장만으로는 안 되고, <strong>저장해 둔 정보로 인스턴스를 원래 상태로 복원</strong>할 수 있어야 해요.</p>
@@ -2698,7 +3324,7 @@ Observer로 통지
 <blockquote><p>⭐ 정리: 현재 객체의 상태를 기록하고 저장하기 위한 Memento 패턴을 배웠어요. 객체 내부 상태를 최대한 공개하지 않고 상태를 저장하는 방법도 생각했어요. Caretaker는 Originator에 부탁해 ‘현재 상태’를 나타내는 Memento를 만들고(기념 사진을 찰칵), 내부는 모른 채 소중히 보관했다가 필요할 때 Originator에 넘겨 확실하게 복원해요. 정보를 보이게/보이지 않게 하려고 <code>public</code>, <code>protected</code>, <code>private</code> 등으로 접근을 제한하는 방법도 확인했어요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-11">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
+<h1 id="g-ch-13">Part 20. Flyweight: 같은 것은 공유해서 낭비를 없앤다</h1>
 <h2 id="g-f1">20.1 Flyweight 패턴이란 ⭐ <small>p.364</small></h2>
 <p>flyweight는 복싱에서 가장 체중이 가벼운 체급인 <strong>‘플라이급’</strong>이에요. 이 패턴은 객체를 <strong>‘가볍게’</strong> 만들기 위한 거예요.</p>
 <p>오브젝트는 컴퓨터 안에 가상으로 존재하니 실제 무게가 있는 건 아니에요. 여기서 말하는 무게는 <strong>‘메모리 사용량’</strong>이에요. 메모리를 많이 쓰는 객체는 ‘무겁다’, 적게 쓰는 객체는 ‘가볍다’고 표현해요.</p>
@@ -2968,7 +3594,7 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <blockquote><p>⭐ 정리: 메모리 소비를 줄이고자 인스턴스를 공유(share)하는 Flyweight 패턴을 배웠어요. 공유하는 인스턴스를 변경하면 여러 곳에 영향을 미치므로, 공유해야 할 <strong>intrinsic</strong>한 정보와 공유하면 안 되는 <strong>extrinsic</strong>한 정보를 의식해서 구별해야 해요.</p></blockquote>
 <hr />
 
-<h1 id="g-ch-12">종합: 패턴 비교하기</h1>
+<h1 id="g-ch-14">종합: 패턴 비교하기</h1>
 <h2 id="g-c1">어떤 상황에 어떤 패턴? ⭐</h2>
 <div class="tw"><table>
 <thead>
@@ -2992,6 +3618,8 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <tr><td>OS(실행 환경)마다 다른 부분만 갈아 끼우고 싶다</td><td>Bridge</td><td>환경 공통 API = Implementor, 환경별 ConcreteImplementor</td></tr>
 <tr><td>같은 문제를 푸는 알고리즘을 바꿔 가며 비교·교체하고 싶다</td><td>Strategy</td><td>Strategy API만 지키면 ConcreteStrategy를 위임으로 갈아 끼움</td></tr>
 <tr><td>게임 난이도, 정렬 기준처럼 실행 중에 방법을 바꾸고 싶다</td><td>Strategy</td><td>Context가 가진 strategy만 바꾸면 됨(Comparator가 대표 예)</td></tr>
+<tr><td>서로 잘 맞물려야 하는 부품 세트(링크·묶음·페이지)를 디자인별로 통째로 바꾸고 싶다</td><td>Abstract Factory</td><td>공장 하나가 한 디자인의 부품을 모두 만듦. Main은 공장 이름만 바꿈</td></tr>
+<tr><td>폴더 안의 폴더, 메뉴 안의 메뉴처럼 그릇 안에 그릇이 들어가는 트리 구조를 다룬다</td><td>Composite</td><td>그릇과 내용물을 같은 상위 클래스로 동일시하고 재귀 호출</td></tr>
 <tr><td>여러 클래스를 정해진 순서로 불러야 하는데, 쓰는 쪽은 간단히 쓰게 하고 싶다</td><td>Facade</td><td>창구 클래스가 순서를 책임지고 외부에는 메서드 몇 개만 공개</td></tr>
 <tr><td>화면 요소·참가자들이 서로의 상태에 따라 움직여야 해서 관계가 거미줄처럼 얽힌다</td><td>Mediator</td><td>모두 중재자에게만 보고하고 중재자가 지시 → 조정 로직이 한곳에</td></tr>
 </tbody>
@@ -3028,6 +3656,15 @@ System.out.println(<span class="hl-str">"사용 메모리 = "</span> + used);</c
 <li><strong>Facade와 Abstract Factory · Singleton</strong>: Abstract Factory는 ‘이것만 부르면 객체가 만들어진다’는 생성용 Facade로 볼 수 있어요. 창구는 하나면 되니 Facade를 Singleton으로 만들기도 해요.</li>
 <li><strong>Mediator와 Observer</strong>: 멤버가 상태 변화를 중재자에게 알리는 부분은 Observer의 통지와 같아요. 다만 Observer는 알리고 끝나지만, Mediator는 알림을 받은 뒤 전체를 보고 <strong>다른 멤버에게 지시</strong>해요.</li>
 <li><strong>Mediator의 위험</strong>: 로직을 모으는 대신 중재자가 너무 커지면 모든 걸 아는 ‘거대 클래스’가 될 수 있어요. 교안도 ConcreteMediator는 재사용이 어렵다고 해요.</li>
+</ul>
+<h2 id="g-c7">Abstract Factory · Composite와 다른 패턴 ⭐</h2>
+<ul>
+<li><strong>생성 패턴 세 가지</strong>: Factory Method는 제품 <strong>하나</strong>를 무엇으로 만들지 하위 클래스에 맡기고, Builder는 <strong>단계적으로</strong> 큰 인스턴스를 조립하고, Abstract Factory는 서로 맞물리는 <strong>부품 세트</strong>를 한 공장에서 만들어요. Abstract Factory의 createLink 같은 메서드 하나하나가 Factory Method 모양이에요.</li>
+<li><strong>Abstract Factory 예제 속 Composite</strong>: Item(Component)·Link(Leaf)·Tray(Composite) 구조예요. ListTray의 makeHTML이 <code>item.makeHTML()</code>을 재귀적으로 부르는 것은 Directory의 getSize와 같은 모양이에요.</li>
+<li><strong>Abstract Factory와 Singleton</strong>: 구체적인 공장은 하나면 충분해서 Singleton이 되는 경우가 있어요. Facade 관련 패턴에서는 Abstract Factory를 ‘생성을 위한 Facade’로 보기도 했어요.</li>
+<li><strong>Composite와 Template Method</strong>: Entry의 toString이 하위 클래스가 구현할 getName·getSize를 부르는 것은 Template Method예요.</li>
+<li><strong>Composite와 Decorator</strong>: Composite는 그릇과 내용물을, Decorator는 장식 틀과 내용물을 동일시해요. Composite는 Command(매크로 명령)와 Visitor(돌아다니며 처리)에도 쓰여요.</li>
+<li><strong>if/switch 대신 다형성</strong>: ListTray와 Directory 모두 안에 든 것이 무엇인지 조사하지 않고 같은 메서드만 불러요. 새 종류가 생겨도 고칠 곳이 없어요.</li>
 </ul>
 <h2 id="g-c4">Factory Method · Builder와 다른 패턴</h2>
 <ul>
