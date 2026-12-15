@@ -1,8 +1,8 @@
-// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// 디자인 패턴 핵심 정리 탭 (HTML) · Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 8 Abstract Factory · Part 9 Bridge · Part 10 Strategy · Part 11 Composite · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
 var WGF = window.WGF = window.WGF || {};
 WGF.cheat = String.raw`
 <h1 id="gc-0">디자인 패턴 핵심 정리</h1>
-<p>스터디 직전에 훑어보는 용어·코드 모음이에요. 위 검색창에 낱말(예: create, construct, private, clone, update, wide, pool, mailto, colleague)을 넣으면 맞는 줄만 남아요. 자세한 설명은 <a href="#gof" data-goto="gof">개념 정리</a> 탭을 보세요.</p>
+<p>스터디 직전에 훑어보는 용어·코드 모음이에요. 위 검색창에 낱말(예: create, construct, private, clone, update, wide, pool, mailto, colleague, makeHTML, getSize)을 넣으면 맞는 줄만 남아요. 자세한 설명은 <a href="#gof" data-goto="gof">개념 정리</a> 탭을 보세요.</p>
 <h1 id="gc-ch-1">Factory Method</h1>
 <h2 id="gc-fm1">Factory Method 핵심</h2>
 <div class="tw"><table>
@@ -201,7 +201,56 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-5">Bridge</h1>
+<h1 id="gc-ch-5">Abstract Factory</h1>
+<h2 id="gc-af1">Abstract Factory 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>목적</td><td>추상적인 공장에서 추상적인 부품을 조합해 추상적인 제품을 만든다</td><td>관련 부품을 조합하여 제품을 만든다</td></tr>
+<tr><td>‘추상적’의 뜻</td><td>구현은 생각하지 않고 인터페이스(API)에만 주목하는 상태</td><td></td></tr>
+<tr><td>factory 패키지</td><td>Factory(공장) · Item · Link · Tray(부품) · Page(제품)</td><td>모두 추상 클래스</td></tr>
+<tr><td>listfactory 패키지</td><td>ListFactory · ListLink · ListTray · ListPage</td><td>&lt;ul&gt;·&lt;li&gt;</td></tr>
+<tr><td>divfactory 패키지</td><td>DivFactory · DivLink · DivTray · DivPage</td><td>&lt;div&gt;·CSS</td></tr>
+<tr><td>Item</td><td>Link와 Tray를 동일시. caption(표제어), 추상 makeHTML</td><td>리스트 8-1</td></tr>
+<tr><td>Link · Tray가 추상인 이유</td><td>makeHTML을 구현하지 않았기 때문</td><td></td></tr>
+<tr><td>Tray.add(Item)</td><td>‘Link나 Tray’를 받으려고 Item으로 받음</td><td>tray = 쟁반</td></tr>
+<tr><td>Page.output</td><td><code>Files.writeString(Path.of(filename), makeHTML(), CREATE, TRUNCATE_EXISTING, WRITE)</code></td><td>리스트 8-4</td></tr>
+<tr><td>getFactory</td><td><code>Class.forName(classname).getDeclaredConstructor().newInstance()</code> = 리플렉션</td><td>반환 타입은 Factory</td></tr>
+<tr><td>없는 클래스 이름</td><td>‘클래스가 발견되지 않았습니다.’ 출력 후 null → Main에서 NullPointerException</td><td>Java로 확인</td></tr>
+<tr><td>create 메서드</td><td>createLink · createTray · createPage 모두 추상 (subclass responsibility)</td><td></td></tr>
+<tr><td>Main</td><td><code>import factory.*;</code>만. 구체적인 부품·제품·공장은 전혀 안 씀</td><td>공장 이름은 args[1]</td></tr>
+<tr><td>컴파일</td><td><code>javac Main.java listfactory/ListFactory.java</code></td><td>Main만 컴파일하면 List 계열이 안 됨</td></tr>
+<tr><td>실행</td><td><code>java Main list.html listfactory.ListFactory</code> → ‘list.html 파일을 작성했습니다.’</td><td></td></tr>
+<tr><td>ListTray 금지 사항</td><td>item 종류를 if/switch로 조사하지 말고 <code>item.makeHTML()</code>만 부른다</td><td>다형성</td></tr>
+<tr><td>볼트와 너트</td><td>ListPage의 for는 &lt;ul&gt; 안: ListLink·ListTray 출력이 &lt;li&gt;로 시작하므로</td><td></td></tr>
+<tr><td>AbstractProduct 역</td><td>Link · Tray · Page</td><td></td></tr>
+<tr><td>AbstractFactory 역</td><td>Factory</td><td></td></tr>
+<tr><td>Client 역</td><td>Main (그림 8-9에서는 생략)</td><td></td></tr>
+<tr><td>ConcreteProduct 역</td><td>ListLink·ListTray·ListPage / DivLink·DivTray·DivPage</td><td></td></tr>
+<tr><td>ConcreteFactory 역</td><td>ListFactory / DivFactory</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-af2">Abstract Factory 설계 힌트 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>공장 추가</td><td><strong>쉬움</strong>: 만들 클래스와 구현할 메서드가 분명. 추상 공장·Main 수정 없음</td><td></td></tr>
+<tr><td>부품 추가</td><td><strong>어려움</strong>: Picture를 추가하면 모든 구체적인 공장을 고쳐야 함</td><td>공장이 많을수록 힘듦</td></tr>
+<tr><td>관련 패턴</td><td>Builder(단계적 vs 부품 조합) · Factory Method(생성 부분) · Composite(제품) · Singleton(구체적인 공장)</td><td></td></tr>
+<tr><td>인스턴스 만드는 법</td><td>new(클래스 이름을 소스에) · clone(생성자 호출 안 됨) · newInstance(Class로부터)</td><td>보강</td></tr>
+<tr><td>문제 8-1</td><td>tray를 private으로: 결합↓·내부 변경 쉬움 / 꺼낼 메서드 필요. 그대로면 컴파일 에러</td><td>Java로 확인</td></tr>
+<tr><td>문제 8-2</td><td>Factory에 <code>createNaverPage()</code> 구상 메서드. createLink·createPage만 사용 → 구체 쪽 수정 불필요</td><td>Java로 확인</td></tr>
+<tr><td>문제 8-3</td><td>생성자는 상속되지 않음. Link에 인수 없는 생성자가 없어 ListLink 생성자 필요</td><td>Java로 확인</td></tr>
+<tr><td>문제 8-4</td><td>Page는 부품이 아니라 제품. Tray 하위면 Item이 되어 Tray에 넣을 수 있게 됨</td><td>is-a</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-6">Bridge</h1>
 <h2 id="gc-br1">Bridge 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -250,7 +299,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-6">Strategy</h1>
+<h1 id="gc-ch-7">Strategy</h1>
 <h2 id="gc-st1">Strategy 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -308,7 +357,48 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-7">Facade</h1>
+<h1 id="gc-ch-8">Composite</h1>
+<h2 id="gc-cp1">Composite 핵심</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>목적</td><td>그릇과 내용물을 동일시해 재귀적인 구조를 만든다</td><td>그릇과 내용물을 동일시한다</td></tr>
+<tr><td>이름 뜻</td><td>composite = 혼합물, 복합물</td><td></td></tr>
+<tr><td>디렉터리 엔트리</td><td>디렉터리와 파일을 합친 말 = 둘을 같은 종류로 간주</td><td></td></tr>
+<tr><td>Entry</td><td>getName · getSize(추상) · printList() public · printList(String) protected 추상 · toString</td><td>리스트 11-1</td></tr>
+<tr><td>오버로드</td><td>printList()와 printList(String): 이름 같고 인수 다름</td><td>다중정의</td></tr>
+<tr><td>toString</td><td><code>getName() + " (" + getSize() + ")"</code> → Template Method</td><td></td></tr>
+<tr><td>File</td><td>name · size. <code>prefix + "/" + this</code> (toString 자동 호출). 추상 아님</td><td>리스트 11-2</td></tr>
+<tr><td>Directory</td><td>name · <code>List&lt;Entry&gt; directory = new ArrayList&lt;&gt;()</code> (다이아몬드 연산자). size 필드 없음</td><td>리스트 11-3</td></tr>
+<tr><td>getSize</td><td><code>size += entry.getSize();</code> File이든 Directory든 같은 메서드 → 재귀 호출</td><td>⭐</td></tr>
+<tr><td>printList</td><td>자신 출력 후 <code>entry.printList(prefix + "/" + name)</code></td><td></td></tr>
+<tr><td>add</td><td>종류를 조사하지 않고 <code>directory.add(entry); return this;</code></td><td>반환 타입 Entry → 연쇄 호출 불가</td></tr>
+<tr><td>실행 결과</td><td>root 30000 → 31500, usr 1500, youngjin 300, gildong 300, dojun 900</td><td>Java로 확인</td></tr>
+<tr><td>Leaf 역</td><td>내용물 → <code>File</code></td><td></td></tr>
+<tr><td>Composite 역</td><td>그릇 → <code>Directory</code></td><td></td></tr>
+<tr><td>Component 역</td><td>둘을 동일시하는 상위 클래스 → <code>Entry</code></td><td></td></tr>
+<tr><td>Client 역</td><td>사용자 → <code>Main</code></td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-cp2">Composite 설계 힌트 · 연습 문제</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>내용</th><th>메모</th></tr>
+</thead>
+<tbody>
+<tr><td>복수와 단수 동일시</td><td>여러 개를 모아 하나처럼: InputTest, 도형 그룹</td><td></td></tr>
+<tr><td>add의 위치</td><td>예제: Composite(Directory) / GoF: Component에 두고 Leaf는 오류 처리</td><td>클래스의 책무</td></tr>
+<tr><td>재귀 구조 예</td><td>윈도 시스템 · 글머리 기호 · 매크로 명령 · 트리 구조 데이터 전반</td><td></td></tr>
+<tr><td>관련 패턴</td><td>Command(매크로) · Visitor(돌아다니며 처리) · Decorator(장식 틀과 내용물 동일시)</td><td></td></tr>
+<tr><td>문제 11-1</td><td>메뉴, DOM, 조직도, 도형 그룹, 테스트 묶음 등</td><td></td></tr>
+<tr><td>문제 11-2</td><td>Entry에 <code>parent</code> + <code>getFullName()</code>, Directory.add에서 <code>entry.parent = this</code></td><td>Java로 확인</td></tr>
+</tbody>
+</table></div>
+
+<h1 id="gc-ch-9">Facade</h1>
 <h2 id="gc-fa1">Facade 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -349,7 +439,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-8">Mediator</h1>
+<h1 id="gc-ch-10">Mediator</h1>
 <h2 id="gc-md1">Mediator 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -391,7 +481,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-9">Observer</h1>
+<h1 id="gc-ch-11">Observer</h1>
 <h2 id="gc-o1">Observer 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -442,7 +532,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-10">Memento</h1>
+<h1 id="gc-ch-12">Memento</h1>
 <h2 id="gc-m1">Memento 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -496,7 +586,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-11">Flyweight</h1>
+<h1 id="gc-ch-13">Flyweight</h1>
 <h2 id="gc-5">Flyweight 핵심</h2>
 <div class="tw"><table>
 <thead>
@@ -543,7 +633,7 @@ WGF.cheat = String.raw`
 </tbody>
 </table></div>
 
-<h1 id="gc-ch-12">패턴 비교</h1>
+<h1 id="gc-ch-14">패턴 비교</h1>
 <h2 id="gc-7">한 줄 비교</h2>
 <div class="tw"><table>
 <thead>
@@ -589,6 +679,34 @@ WGF.cheat = String.raw`
 <tr><td>결과 얻기</td><td><code>create()</code>의 반환값(Product)</td><td>ConcreteBuilder의 getResult(getTextResult, getHTMLResult)</td></tr>
 <tr><td>모르는 것</td><td>framework는 idcard 패키지를 모름</td><td>Director는 Builder의 하위 클래스를 모름</td></tr>
 <tr><td>비유</td><td>붕어빵 틀</td><td>건축 감독과 시공사</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-12">Factory Method · Builder · Abstract Factory 비교</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>Factory Method</th><th>Builder</th><th>Abstract Factory</th></tr>
+</thead>
+<tbody>
+<tr><td>만드는 것</td><td>제품 하나</td><td>복잡한 인스턴스 하나</td><td>서로 맞물리는 부품 세트</td></tr>
+<tr><td>핵심 코드</td><td><code>create()</code> → <code>createProduct()</code></td><td><code>construct()</code> → <code>makeTitle()</code>…</td><td><code>getFactory(이름)</code> → <code>createLink · createTray · createPage</code></td></tr>
+<tr><td>구체 클래스를 고르는 법</td><td>하위 클래스(ConcreteCreator)</td><td>Director에 넘기는 ConcreteBuilder</td><td>명령줄 문자열 + 리플렉션(<code>newInstance</code>)</td></tr>
+<tr><td>추가하기 쉬운 것</td><td>새 제품 종류</td><td>새 출력 형식</td><td>새 구체적인 공장 (새 부품은 어려움)</td></tr>
+<tr><td>비유</td><td>붕어빵 틀</td><td>건축 감독과 시공사</td><td>가구 브랜드</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="gc-13">Composite 한눈에</h2>
+<div class="tw"><table>
+<thead>
+<tr><th>찾는 것</th><th>Composite</th><th>비교 대상</th></tr>
+</thead>
+<tbody>
+<tr><td>핵심 동작</td><td>그릇(Directory)과 내용물(File)을 Entry로 동일시, 같은 메서드로 재귀 호출</td><td>Abstract Factory의 Item·Link·Tray도 같은 구조</td></tr>
+<tr><td>핵심 코드</td><td><code>size += entry.getSize();</code></td><td><code>sb.append(item.makeHTML());</code></td></tr>
+<tr><td>등장인물</td><td>Leaf · Composite · Component · Client</td><td>Decorator: 장식 틀과 내용물을 동일시</td></tr>
+<tr><td>GoF 분류</td><td>구조 패턴</td><td></td></tr>
+<tr><td>비유</td><td>택배 상자</td><td></td></tr>
 </tbody>
 </table></div>
 

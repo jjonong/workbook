@@ -1,5 +1,5 @@
-// 디자인 패턴 실습 문제 (329문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 9 Bridge · Part 10 Strategy · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
-// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Bridge · 6 Strategy · 7 Facade · 8 Mediator · 9 Observer · 10 Memento · 11 Flyweight · 12 종합), lv: 1 기초 · 2 응용 · 3 심화
+// 디자인 패턴 실습 문제 (389문제) · Java 언어로 배우는 디자인 패턴 입문 Part 4 Factory Method · Part 5 Singleton · Part 6 Prototype · Part 7 Builder · Part 8 Abstract Factory · Part 9 Bridge · Part 10 Strategy · Part 11 Composite · Part 15 Facade · Part 16 Mediator · Part 17 Observer · Part 18 Memento · Part 20 Flyweight
+// n: 번호(기록 저장에 쓰여요. 바꾸지 마세요), ch: 장(1 Factory Method · 2 Singleton · 3 Prototype · 4 Builder · 5 Abstract Factory · 6 Bridge · 7 Strategy · 8 Composite · 9 Facade · 10 Mediator · 11 Observer · 12 Memento · 13 Flyweight · 14 종합), lv: 1 기초 · 2 응용 · 3 심화
 // t: 'mc' 객관식(ans = 정답 보기 번호, 0부터) · 'self' 서술·코드(answer = 모범 답안, kw = 핵심 키워드)
 var WGF = window.WGF = window.WGF || {};
 WGF.chapters = [
@@ -29,48 +29,60 @@ WGF.chapters = [
  },
  {
   "no": 5,
+  "title": "Part 8 Abstract Factory: 관련 부품을 조합하여 제품을 만든다",
+  "short": "Abstract Factory",
+  "part": "P8"
+ },
+ {
+  "no": 6,
   "title": "Part 9 Bridge: 기능 계층과 구현 계층을 나눈다",
   "short": "Bridge",
   "part": "P9"
  },
  {
-  "no": 6,
+  "no": 7,
   "title": "Part 10 Strategy: 알고리즘을 모두 바꾼다",
   "short": "Strategy",
   "part": "P10"
  },
  {
-  "no": 7,
+  "no": 8,
+  "title": "Part 11 Composite: 그릇과 내용물을 동일시한다",
+  "short": "Composite",
+  "part": "P11"
+ },
+ {
+  "no": 9,
   "title": "Part 15 Facade: 단순한 창구를 만든다",
   "short": "Facade",
   "part": "P15"
  },
  {
-  "no": 8,
+  "no": 10,
   "title": "Part 16 Mediator: 중재자를 통해 처리한다",
   "short": "Mediator",
   "part": "P16"
  },
  {
-  "no": 9,
+  "no": 11,
   "title": "Part 17 Observer: 상태 변화를 알려 준다",
   "short": "Observer",
   "part": "P17"
  },
  {
-  "no": 10,
+  "no": 12,
   "title": "Part 18 Memento: 상태를 저장한다",
   "short": "Memento",
   "part": "P18"
  },
  {
-  "no": 11,
+  "no": 13,
   "title": "Part 20 Flyweight: 같은 것은 공유해서 낭비를 없앤다",
   "short": "Flyweight",
   "part": "P20"
  },
  {
-  "no": 12,
+  "no": 14,
   "title": "종합: 패턴 비교하기",
   "short": "패턴 비교",
   "part": "종합"
@@ -898,7 +910,7 @@ WGF.problems = [
  },
  {
   "n": 54,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "flyweight라는 이름의 뜻과 이 패턴이 말하는 ‘무게’를 바르게 짝지은 것은?",
@@ -913,7 +925,7 @@ WGF.problems = [
  },
  {
   "n": 55,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴에서 사용하는 기법을 한 줄로 요약한 것은?",
@@ -928,7 +940,7 @@ WGF.problems = [
  },
  {
   "n": 56,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 네 클래스와 설명을 바르게 짝지은 것은?",
@@ -943,7 +955,7 @@ WGF.problems = [
  },
  {
   "n": 57,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "Flyweight 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -958,7 +970,7 @@ WGF.problems = [
  },
  {
   "n": 58,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "BigCharFactory에서 이미 만든 BigChar를 관리하는 <code>pool</code> 필드의 선언으로 알맞은 것은?",
@@ -973,7 +985,7 @@ WGF.problems = [
  },
  {
   "n": 59,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "다음 <code>getBigChar</code>의 동작 설명으로 옳은 것은?",
@@ -989,7 +1001,7 @@ WGF.problems = [
  },
  {
   "n": 60,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "BigCharFactory 자체를 Singleton 패턴으로 구현한 이유는?",
@@ -1004,7 +1016,7 @@ WGF.problems = [
  },
  {
   "n": 61,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제를 바탕으로 다음 코드를 실행했을 때 출력은? (BigChar는 생성자에서 created를 1 늘려요. 줄바꿈은 / 로 표시)",
@@ -1020,7 +1032,7 @@ WGF.problems = [
  },
  {
   "n": 62,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제의 코드 뒤에 다음을 이어서 실행하면 마지막에 출력되는 <code>BigChar.created</code> 값은?",
@@ -1036,7 +1048,7 @@ WGF.problems = [
  },
  {
   "n": 63,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "BigString 생성자의 for문을 다음처럼 바꾸면 어떻게 되나요?",
@@ -1052,7 +1064,7 @@ WGF.problems = [
  },
  {
   "n": 64,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "BigChar 생성자가 인수로 <code>'3'</code>을 받았을 때 읽는 파일 이름과, 파일이 없을 때 fontdata에 들어가는 값은?",
@@ -1067,7 +1079,7 @@ WGF.problems = [
  },
  {
   "n": 65,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "intrinsic한 정보와 extrinsic한 정보에 대한 설명으로 옳은 것은?",
@@ -1082,7 +1094,7 @@ WGF.problems = [
  },
  {
   "n": 66,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제에서 <b>extrinsic</b>한 정보에 해당하는 것은?",
@@ -1097,7 +1109,7 @@ WGF.problems = [
  },
  {
   "n": 67,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "mc",
   "q": "공유하고 있는 BigChar('3')의 fontdata를 프로그램 실행 중에 바꾸면 어떻게 되나요?",
@@ -1112,7 +1124,7 @@ WGF.problems = [
  },
  {
   "n": 68,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "mc",
   "q": "‘색이 있는 큰 문자열’을 만들려고 해요. ‘색’ 정보를 둘 곳에 대한 설명으로 옳은 것은?",
@@ -1127,7 +1139,7 @@ WGF.problems = [
  },
  {
   "n": 69,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "‘관리되는 인스턴스는 가비지 컬렉션되지 않는다’는 말이 나오는 이유는?",
@@ -1142,7 +1154,7 @@ WGF.problems = [
  },
  {
   "n": 70,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "mc",
   "q": "pool로 관리되는 BigChar를 가비지 컬렉션 대상으로 만들려면 어떻게 해야 하나요?",
@@ -1157,7 +1169,7 @@ WGF.problems = [
  },
  {
   "n": 71,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘메모리 이외의 리소스’에서 인스턴스 공유로 줄일 수 있다고 든 리소스가 <b>아닌</b> 것은?",
@@ -1172,7 +1184,7 @@ WGF.problems = [
  },
  {
   "n": 72,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "교안에서 <b>static Factory Method</b>의 예로 든 메서드를 모두 고른 것은?",
@@ -1187,7 +1199,7 @@ WGF.problems = [
  },
  {
   "n": 73,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시) 자바 표준 라이브러리 안의 Flyweight를 떠올려 보세요.",
@@ -1203,7 +1215,7 @@ WGF.problems = [
  },
  {
   "n": 74,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight의 관련 패턴 설명으로 옳은 것은?",
@@ -1218,7 +1230,7 @@ WGF.problems = [
  },
  {
   "n": 75,
-  "ch": 11,
+  "ch": 13,
   "lv": 1,
   "t": "mc",
   "q": "교안 ‘주의’에서 설명한 GoF 책의 역할과의 관계로 옳은 것은?",
@@ -1233,7 +1245,7 @@ WGF.problems = [
  },
  {
   "n": 76,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-1] BigString 클래스에 다음 생성자를 추가하세요. <code>shared</code>가 true면 BigChar를 공유하고, false면 공유하지 않아요.",
@@ -1249,7 +1261,7 @@ WGF.problems = [
  },
  {
   "n": 77,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 20-2] 문제 20-1의 BigString으로 BigChar를 공유할 때와 공유하지 않을 때의 <b>메모리 소비량</b>을 비교하는 Main을 작성하세요. 참고: <code>Runtime.getRuntime().gc()</code>로 가비지 컬렉션을 요청한 뒤 <code>totalMemory() - freeMemory()</code>를 재요.",
@@ -1266,7 +1278,7 @@ WGF.problems = [
  },
  {
   "n": 78,
-  "ch": 11,
+  "ch": 13,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 20-3] BigCharFactory의 <code>getBigChar</code>는 <code>synchronized</code> 메서드예요. synchronized로 만든 경우와 그렇지 않은 경우의 차이는 무엇일까요?",
@@ -1283,7 +1295,7 @@ WGF.problems = [
  },
  {
   "n": 79,
-  "ch": 11,
+  "ch": 13,
   "lv": 2,
   "t": "mc",
   "q": "Flyweight를 적용하면 좋은 경우로 가장 알맞은 것은?",
@@ -1298,7 +1310,7 @@ WGF.problems = [
  },
  {
   "n": 80,
-  "ch": 12,
+  "ch": 14,
   "lv": 1,
   "t": "mc",
   "q": "GoF 분류에서 세 패턴을 바르게 나눈 것은?",
@@ -1313,7 +1325,7 @@ WGF.problems = [
  },
  {
   "n": 81,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“프로그램 전체에서 쓰는 <b>현재 시스템 설정</b> 객체가 둘 이상 생기면 설정 값이 어긋나는 버그가 생긴다.”",
@@ -1328,7 +1340,7 @@ WGF.problems = [
  },
  {
   "n": 82,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그래픽 편집기에서 사용자가 마우스로 그린 도형과 <b>똑같은 도형</b>을 하나 더 만들고 싶다.”",
@@ -1343,7 +1355,7 @@ WGF.problems = [
  },
  {
   "n": 83,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“문서 편집기에서 수십만 개의 글자를 화면에 그리는데, 같은 글자의 글꼴 모양 데이터를 글자마다 따로 들고 있어 메모리가 부족하다.”",
@@ -1358,7 +1370,7 @@ WGF.problems = [
  },
  {
   "n": 84,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "세 패턴에서 ‘인스턴스가 몇 개 생기는가’를 바르게 정리한 것은?",
@@ -1373,7 +1385,7 @@ WGF.problems = [
  },
  {
   "n": 85,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "세 패턴에 대한 설명으로 <b>틀린</b> 것은?",
@@ -1388,7 +1400,7 @@ WGF.problems = [
  },
  {
   "n": 86,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "교안 Flyweight 예제 하나 안에 함께 쓰인 패턴을 모두 고른 것은?",
@@ -1403,7 +1415,7 @@ WGF.problems = [
  },
  {
   "n": 87,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "self",
   "q": "스터디 발표용으로 세 패턴을 각각 <b>한 문장</b>으로 설명하고, 교안 예제에서 그 패턴의 핵심이 되는 코드 한 줄을 쓰세요.",
@@ -1420,7 +1432,7 @@ WGF.problems = [
  },
  {
   "n": 88,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "self",
   "q": "도형 편집기를 만들어요. <code>Shape</code>(Cloneable, <code>Shape copy()</code> 메서드 보유)를 원형으로 등록·복제하는 <code>ShapeRegistry</code>를 만드세요. 조건: ① ShapeRegistry는 프로그램에 <b>하나만</b> 존재(Singleton) ② <code>register(String name, Shape s)</code>로 원형 등록 ③ <code>create(String name)</code>은 등록된 원형의 <b>복사본</b>을 반환(Prototype).",
@@ -1437,7 +1449,7 @@ WGF.problems = [
  },
  {
   "n": 89,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "다음 중 Flyweight로 공유하면 <b>위험한</b> 정보는?",
@@ -1452,7 +1464,7 @@ WGF.problems = [
  },
  {
   "n": 90,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1467,7 +1479,7 @@ WGF.problems = [
  },
  {
   "n": 91,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 프로그램(표 17-1)의 클래스와 설명을 바르게 짝지은 것은?",
@@ -1482,7 +1494,7 @@ WGF.problems = [
  },
  {
   "n": 92,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "교안의 <code>Observer</code> 인터페이스가 선언하는 메서드는?",
@@ -1498,7 +1510,7 @@ WGF.problems = [
  },
  {
   "n": 93,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안의 Observer 인터페이스와 <code>java.util.Observer</code>의 관계로 옳은 것은?",
@@ -1513,7 +1525,7 @@ WGF.problems = [
  },
  {
   "n": 94,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "NumberGenerator의 <code>observers</code> 필드 선언으로 알맞은 것은?",
@@ -1528,7 +1540,7 @@ WGF.problems = [
  },
  {
   "n": 95,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator의 <code>notifyObservers</code>가 하는 일로 알맞은 것은?",
@@ -1544,7 +1556,7 @@ WGF.problems = [
  },
  {
   "n": 96,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "NumberGenerator에서 <code>getNumber</code>와 <code>execute</code>가 추상 메서드인 이유는?",
@@ -1559,7 +1571,7 @@ WGF.problems = [
  },
  {
   "n": 97,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "RandomNumberGenerator의 <code>execute</code>가 하는 일로 알맞은 것은?",
@@ -1575,7 +1587,7 @@ WGF.problems = [
  },
  {
   "n": 98,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "GraphObserver의 update에 <code>getNumber()</code>가 3인 NumberGenerator가 넘어오면 출력은?",
@@ -1591,7 +1603,7 @@ WGF.problems = [
  },
  {
   "n": 99,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "DigitObserver와 GraphObserver의 update 안에 있는 <code>Thread.sleep(100)</code>의 역할은?",
@@ -1606,7 +1618,7 @@ WGF.problems = [
  },
  {
   "n": 100,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "Observer 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -1621,7 +1633,7 @@ WGF.problems = [
  },
  {
   "n": 101,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴의 클래스 다이어그램(그림 17-3)에서 Subject 역이 가진 메서드로 <b>알맞지 않은</b> 것은?",
@@ -1636,7 +1648,7 @@ WGF.problems = [
  },
  {
   "n": 102,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. FixedGenerator는 execute에서 3, 1을 차례로 number에 넣고 그때마다 notifyObservers를 불러요.)",
@@ -1652,7 +1664,7 @@ WGF.problems = [
  },
  {
   "n": 103,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "앞 문제에 이어 다음 코드를 실행하면 출력은? (줄바꿈은 / 로 표시)",
@@ -1668,7 +1680,7 @@ WGF.problems = [
  },
  {
   "n": 104,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Observer의 순서’에서 말하는, ConcreteObserver를 설계할 때 지켜야 할 것은?",
@@ -1683,7 +1695,7 @@ WGF.problems = [
  },
  {
   "n": 105,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’에서 경고하는 상황은?",
@@ -1698,7 +1710,7 @@ WGF.problems = [
  },
  {
   "n": 106,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "update 메서드의 인수 형태 (1)~(3)에 대한 설명으로 옳은 것은?",
@@ -1714,7 +1726,7 @@ WGF.problems = [
  },
  {
   "n": 107,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "‘관찰’하기보다 ‘전달’받기를 기다린다는 말과 관계있는 Observer 패턴의 다른 이름은?",
@@ -1729,7 +1741,7 @@ WGF.problems = [
  },
  {
   "n": 108,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "MVC 구조와 Observer 패턴의 관계로 옳은 것은?",
@@ -1744,7 +1756,7 @@ WGF.problems = [
  },
  {
   "n": 109,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘여기에도 교환 가능성이 등장한다’의 요점으로 알맞은 것은?",
@@ -1759,7 +1771,7 @@ WGF.problems = [
  },
  {
   "n": 110,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "mc",
   "q": "Observer 패턴과 Mediator 패턴을 비교한 설명으로 옳은 것은?",
@@ -1774,7 +1786,7 @@ WGF.problems = [
  },
  {
   "n": 111,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "mc",
   "q": "IncrementalNumberGenerator(문제 17-1 방식)를 다음처럼 쓰면 출력은? (줄바꿈은 / 로 표시. 종료하는 수는 포함하지 않아요.)",
@@ -1790,7 +1802,7 @@ WGF.problems = [
  },
  {
   "n": 112,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-1] NumberGenerator를 확장해 수가 점점 증가하는 <code>IncrementalNumberGenerator</code>를 만드세요. 생성자 인수는 ① 시작하는 수 ② 종료하는 수(포함하지 않음) ③ 증갓값이에요. <code>new IncrementalNumberGenerator(10, 50, 5)</code>면 10, 15, …, 45가 차례로 관찰자에게 통지돼야 해요.",
@@ -1808,7 +1820,7 @@ WGF.problems = [
  },
  {
   "n": 113,
-  "ch": 9,
+  "ch": 11,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 17-2] 예제 프로그램에 추가하는 형태로 새로운 ConcreteObserver 역을 자유롭게 만들고, Main을 바꿔 활용하세요. (예: 수가 짝수인지 홀수인지 표시하는 Observer)",
@@ -1823,7 +1835,7 @@ WGF.problems = [
  },
  {
   "n": 114,
-  "ch": 9,
+  "ch": 11,
   "lv": 3,
   "t": "self",
   "q": "교안 ‘Observer의 행위가 Subject에 영향을 미칠 때’처럼, Observer가 update 안에서 Subject의 상태를 바꾸는 바람에 통지가 끝없이 반복되는 문제를 막는 방법을 한 가지 이상 쓰세요.",
@@ -1839,7 +1851,7 @@ WGF.problems = [
  },
  {
   "n": 115,
-  "ch": 9,
+  "ch": 11,
   "lv": 1,
   "t": "mc",
   "q": "교안 Main(리스트 17-6)에서 관찰자를 등록하는 메서드와 수 생성을 시작하는 메서드를 차례로 고른 것은?",
@@ -1854,7 +1866,7 @@ WGF.problems = [
  },
  {
   "n": 116,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴에 대한 설명으로 가장 알맞은 것은?",
@@ -1869,7 +1881,7 @@ WGF.problems = [
  },
  {
   "n": 117,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "memento라는 낱말의 뜻으로 알맞은 것은?",
@@ -1884,7 +1896,7 @@ WGF.problems = [
  },
  {
   "n": 118,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안이 말하는 ‘캡슐화의 파괴’란?",
@@ -1899,7 +1911,7 @@ WGF.problems = [
  },
  {
   "n": 119,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "교안에서 Memento 패턴으로 할 수 있는 일로 든 것이 <b>아닌</b> 것은?",
@@ -1914,7 +1926,7 @@ WGF.problems = [
  },
  {
   "n": 120,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 ‘과일 모으기 주사위 게임’의 규칙으로 옳지 <b>않은</b> 것은?",
@@ -1929,7 +1941,7 @@ WGF.problems = [
  },
  {
   "n": 121,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 bet에서 주사위 눈에 따른 변화로 옳은 것은?",
@@ -1944,7 +1956,7 @@ WGF.problems = [
  },
  {
   "n": 122,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 클래스 배치로 옳은 것은?",
@@ -1959,7 +1971,7 @@ WGF.problems = [
  },
  {
   "n": 123,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Memento 클래스의 필드와 메서드 중 <code>public</code>이 붙은 것은?",
@@ -1974,7 +1986,7 @@ WGF.problems = [
  },
  {
   "n": 124,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "game 패키지 밖에 있는 Main에서 다음 코드를 쓰면 어떻게 되나요?",
@@ -1990,7 +2002,7 @@ WGF.problems = [
  },
  {
   "n": 125,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "자바의 네 가지 접근 제한자(표 18-2)를 바르게 설명한 것은?",
@@ -2005,7 +2017,7 @@ WGF.problems = [
  },
  {
   "n": 126,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 <code>getFruits()</code>가 <code>return new ArrayList&lt;&gt;(fruits);</code>처럼 새 리스트를 만들어 반환하는 이유로 가장 알맞은 것은?",
@@ -2020,7 +2032,7 @@ WGF.problems = [
  },
  {
   "n": 127,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Gamer의 createMemento에서 과일에 대해 하는 일은?",
@@ -2036,7 +2048,7 @@ WGF.problems = [
  },
  {
   "n": 128,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "다음 프로그램의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시. 테스트를 위해 bet에 주사위 눈과 받을 과일을 직접 넣도록 바꾼 Gamer예요.)",
@@ -2052,7 +2064,7 @@ WGF.problems = [
  },
  {
   "n": 129,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "교안 Main의 Memento 취급 규칙을 따르는 다음 코드의 출력은? (줄바꿈은 / 로 표시. 주사위 눈 1은 +100, 2는 절반이에요.)",
@@ -2068,7 +2080,7 @@ WGF.problems = [
  },
  {
   "n": 130,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "Memento 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -2083,7 +2095,7 @@ WGF.problems = [
  },
  {
   "n": 131,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Memento 역이 가진 두 종류의 인터페이스(API)에 대한 설명으로 옳은 것은?",
@@ -2098,7 +2110,7 @@ WGF.problems = [
  },
  {
   "n": 132,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안 예제의 Memento 메서드를 wide와 narrow로 바르게 나눈 것은?",
@@ -2113,7 +2125,7 @@ WGF.problems = [
  },
  {
   "n": 133,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "public이 붙은 getMoney를 ‘좁은’ 인터페이스라고 부르는 까닭은?",
@@ -2128,7 +2140,7 @@ WGF.problems = [
  },
  {
   "n": 134,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Caretaker 역(Main)이 Memento에 대해 할 수 있는 일로 옳은 것은?",
@@ -2143,7 +2155,7 @@ WGF.problems = [
  },
  {
   "n": 135,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Memento 패턴의 클래스 다이어그램(그림 18-4)에 대한 설명으로 옳은 것은?",
@@ -2158,7 +2170,7 @@ WGF.problems = [
  },
  {
   "n": 136,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘Caretaker 역할과 Originator 역할을 나누는 이유’로 가장 알맞은 것은?",
@@ -2173,7 +2185,7 @@ WGF.problems = [
  },
  {
   "n": 137,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘Memento를 몇 개 가질까?’와 ‘Memento의 유효기한은?’에 대한 설명으로 옳은 것은?",
@@ -2188,7 +2200,7 @@ WGF.problems = [
  },
  {
   "n": 138,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "mc",
   "q": "Memento의 관련 패턴 설명으로 옳은 것은?",
@@ -2203,7 +2215,7 @@ WGF.problems = [
  },
  {
   "n": 139,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "mc",
   "q": "<code>java.io.Serializable</code> 직렬화로 Memento를 파일에 저장하는 것에 대한 교안의 주의로 옳은 것은?",
@@ -2218,7 +2230,7 @@ WGF.problems = [
  },
  {
   "n": 140,
-  "ch": 10,
+  "ch": 12,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 18-1] Caretaker 역은 좁은 인터페이스(API)를 통해서만 Memento 역을 조작할 수 있어요. Caretaker 역이 Memento 역을 자유롭게 조작할 수 있다면 어떤 단점이 있을까요?",
@@ -2234,7 +2246,7 @@ WGF.problems = [
  },
  {
   "n": 141,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-2] 예제에서는 소지금과 과일만이 상태를 결정하는 정보였어요. 그러나 저장해야 할 정보가 많으면 Memento 인스턴스를 저장하려고 큰 메모리 공간과 디스크 공간이 필요해요. 이 문제를 해결할 방법을 생각해 보세요.",
@@ -2249,7 +2261,7 @@ WGF.problems = [
  },
  {
   "n": 142,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-3] Memento 클래스에 <code>int number;</code> 필드를 추가해요. 다음 제어를 하려면 어떻게 구현하면 될까요?<br>· Memento 클래스는 number의 값을 얻거나 변경할 수 있다<br>· Gamer 클래스는 number의 값을 얻을 수 있지만 변경할 수는 없다<br>· Main 클래스는 number의 값을 얻을 수도 변경할 수도 없다",
@@ -2265,7 +2277,7 @@ WGF.problems = [
  },
  {
   "n": 143,
-  "ch": 10,
+  "ch": 12,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 18-4] Memento를 파일에 저장해 봅시다. Memento의 클래스 메서드로 다음 두 가지를 구현하세요. 직렬화(Serializable)는 쓰지 말고, Memento가 가진 정보를 줄 바꿈으로 구분한 문자열로 저장해요.<br>· <code>boolean saveToFile(String filename, Memento memento)</code>: 성공하면 true, 실패하면 false<br>· <code>Memento loadFromFile(String filename)</code>: 읽기에 실패하면 null",
@@ -2282,7 +2294,7 @@ WGF.problems = [
  },
  {
   "n": 144,
-  "ch": 10,
+  "ch": 12,
   "lv": 1,
   "t": "mc",
   "q": "Main(Caretaker)에서 Memento 인스턴스가 필요할 때 하는 방법으로 옳은 것은?",
@@ -2297,7 +2309,7 @@ WGF.problems = [
  },
  {
   "n": 145,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“그림판에서 사용자가 실수하면 Ctrl+Z로 몇 단계든 이전 상태로 되돌리고 싶다. 단, 그림 객체의 내부 필드를 바깥에 공개하고 싶지는 않다.”",
@@ -2312,7 +2324,7 @@ WGF.problems = [
  },
  {
   "n": 146,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주가 데이터가 바뀔 때마다 표, 꺾은선 그래프, 알림 창이 모두 함께 갱신되어야 한다. 앞으로 표시 방법은 더 늘어날 수 있다.”",
@@ -2327,7 +2339,7 @@ WGF.problems = [
  },
  {
   "n": 147,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "‘상태’를 다루는 방식에 대한 비교로 <b>틀린</b> 것은?",
@@ -2342,7 +2354,7 @@ WGF.problems = [
  },
  {
   "n": 148,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "교안 다섯 패턴의 등장인물을 바르게 짝지은 것은?",
@@ -3186,7 +3198,7 @@ WGF.problems = [
  },
  {
   "n": 203,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“주문서를 화면용 HTML, 이메일용 텍스트, 인쇄용 PDF로 만들어야 한다. 주문서에 들어갈 내용과 순서는 같고 표현 형식만 다르다.”",
@@ -3201,7 +3213,7 @@ WGF.problems = [
  },
  {
   "n": 204,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“결제 프레임워크는 ‘결제 수단을 만들고 → 검증·등록한다’는 절차를 고정하고, 카드·계좌이체 등 실제 결제 수단 클래스는 앞으로 계속 늘어난다. 프레임워크 코드는 고치고 싶지 않다.”",
@@ -3216,7 +3228,7 @@ WGF.problems = [
  },
  {
   "n": 205,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "Factory Method와 Builder의 비교로 옳은 것은?",
@@ -3231,7 +3243,7 @@ WGF.problems = [
  },
  {
   "n": 206,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "교안 일곱 패턴 중 GoF 분류가 <b>생성 패턴</b>인 것을 모두 고른 것은?",
@@ -3246,7 +3258,7 @@ WGF.problems = [
  },
  {
   "n": 207,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "‘교체 가능성’이 드러난 장면으로 짝이 <b>맞지 않는</b> 것은?",
@@ -3261,7 +3273,7 @@ WGF.problems = [
  },
  {
   "n": 208,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "Bridge 패턴이 다리를 놓아 연결하는 두 장소는?",
@@ -3276,7 +3288,7 @@ WGF.problems = [
  },
  {
   "n": 209,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "‘기능의 클래스 계층’을 만드는 목적으로 알맞은 것은?",
@@ -3291,7 +3303,7 @@ WGF.problems = [
  },
  {
   "n": 210,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "‘구현의 클래스 계층’에 대한 설명으로 옳은 것은?",
@@ -3306,7 +3318,7 @@ WGF.problems = [
  },
  {
   "n": 211,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "하위 클래스를 만들 때 스스로에게 던져야 할 질문으로 교안이 강조한 것은?",
@@ -3321,7 +3333,7 @@ WGF.problems = [
  },
  {
   "n": 212,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제의 클래스를 ‘다리의 어느 쪽인가’로 바르게 나눈 것은?",
@@ -3336,7 +3348,7 @@ WGF.problems = [
  },
  {
   "n": 213,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "Display 클래스에서 두 클래스 계층의 ‘다리’ 역할을 하는 것은?",
@@ -3352,7 +3364,7 @@ WGF.problems = [
  },
  {
   "n": 214,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "Display의 open, print, close가 하는 일로 옳은 것은?",
@@ -3367,7 +3379,7 @@ WGF.problems = [
  },
  {
   "n": 215,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "Display의 display()에 대한 설명으로 옳은 것은?",
@@ -3382,7 +3394,7 @@ WGF.problems = [
  },
  {
   "n": 216,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "CountDisplay의 multiDisplay가 사용하는 메서드는?",
@@ -3398,7 +3410,7 @@ WGF.problems = [
  },
  {
   "n": 217,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "DisplayImpl의 rawOpen, rawPrint, rawClose는 Display의 어느 메서드에 대응하나요?",
@@ -3413,7 +3425,7 @@ WGF.problems = [
  },
  {
   "n": 218,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "StringDisplayImpl의 printLine이 width 필드를 쓰는 이유는?",
@@ -3428,7 +3440,7 @@ WGF.problems = [
  },
  {
   "n": 219,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
@@ -3444,7 +3456,7 @@ WGF.problems = [
  },
  {
   "n": 220,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "교안 Main(리스트 9-5)에서 <code>d3.multiDisplay(5)</code>는 되지만 <code>d2.multiDisplay(5)</code>는 안 되는 이유는?",
@@ -3460,7 +3472,7 @@ WGF.problems = [
  },
  {
   "n": 221,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
@@ -3476,7 +3488,7 @@ WGF.problems = [
  },
  {
   "n": 222,
-  "ch": 5,
+  "ch": 6,
   "lv": 1,
   "t": "mc",
   "q": "Bridge 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -3491,7 +3503,7 @@ WGF.problems = [
  },
  {
   "n": 223,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "Bridge 패턴의 클래스 다이어그램(그림 9-3)에서 두 계층을 중개하는 것은?",
@@ -3506,7 +3518,7 @@ WGF.problems = [
  },
  {
   "n": 224,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘분리해 두면 확장이 편해진다’에서 기능을 추가할 때 일어나는 일로 옳은 것은?",
@@ -3521,7 +3533,7 @@ WGF.problems = [
  },
  {
   "n": 225,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "실행 환경(A·B·C 버전 OS)에 따라 달라지는 부분을 Bridge로 다룰 때 옳은 설계는?",
@@ -3536,7 +3548,7 @@ WGF.problems = [
  },
  {
   "n": 226,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘상속은 강한 결합이고 위임은 약한 결합이다’의 내용으로 옳은 것은?",
@@ -3551,7 +3563,7 @@ WGF.problems = [
  },
  {
   "n": 227,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "StringDisplayImpl 말고 다른 ConcreteImplementor로 구현을 바꾸려면 어디를 고쳐야 하나요?",
@@ -3566,7 +3578,7 @@ WGF.problems = [
  },
  {
   "n": 228,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "mc",
   "q": "Bridge의 관련 패턴 설명으로 <b>틀린</b> 것은?",
@@ -3581,7 +3593,7 @@ WGF.problems = [
  },
  {
   "n": 229,
-  "ch": 5,
+  "ch": 6,
   "lv": 3,
   "t": "mc",
   "q": "📝 세미나 슬라이드 ‘Bridge – 상속 & 주입을 동시에’의 의미로 가장 알맞은 것은?",
@@ -3596,7 +3608,7 @@ WGF.problems = [
  },
  {
   "n": 230,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 9-1] 예제 프로그램에 클래스를 추가하여 ‘랜덤 횟수만큼 표시하는 처리’를 실현하세요. 이때 어떤 클래스를 확장할지 생각해 봅시다. (힌트: 표시 메서드는 <code>void randomDisplay(int times)</code>이고, 0 이상 times 미만인 경우에만 랜덤으로 표시한다고 가정해요.)",
@@ -3612,7 +3624,7 @@ WGF.problems = [
  },
  {
   "n": 231,
-  "ch": 5,
+  "ch": 6,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 9-2] 예제 프로그램에 클래스를 추가하여 ‘텍스트 파일 내용을 표시하는 처리’를 실현하세요. 이때 어떤 클래스를 확장할지 생각해 봅시다.",
@@ -3629,7 +3641,7 @@ WGF.problems = [
  },
  {
   "n": 232,
-  "ch": 5,
+  "ch": 6,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 9-3] 아래 그림 9-4·9-5 같은 모양을 표시하는 클래스를 예제 프로그램에 추가하려고 해요. 이 모양은 ‘시작 문자 → 장식 문자 여러 번 → 끝 문자와 줄 바꿈’을 한 줄로 해서 여러 줄 반복하고, 반복할 때마다 장식 문자 개수가 늘어나요. 기능 계층과 구현 계층 중 어디에 넣어야 할까요? Bridge 패턴에 맞게 설계해 보세요.",
@@ -3647,7 +3659,7 @@ WGF.problems = [
  },
  {
   "n": 233,
-  "ch": 5,
+  "ch": 6,
   "lv": 3,
   "t": "mc",
   "q": "문제 9-3 해답의 IncreaseDisplay를 다음처럼 쓰면 출력은? (줄바꿈은 / 로 표시)",
@@ -3663,7 +3675,7 @@ WGF.problems = [
  },
  {
   "n": 234,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Strategy 패턴을 가장 잘 설명한 것은?",
@@ -3678,7 +3690,7 @@ WGF.problems = [
  },
  {
   "n": 235,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "교안 예제 ‘가위바위보’의 두 전략을 바르게 짝지은 것은?",
@@ -3693,7 +3705,7 @@ WGF.problems = [
  },
  {
   "n": 236,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Hand가 enum형인 이유로 교안이 설명한 것은?",
@@ -3708,7 +3720,7 @@ WGF.problems = [
  },
  {
   "n": 237,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Hand의 <code>getHand(int handvalue)</code>에 대해 교안이 말한 것으로 옳은 것은?",
@@ -3724,7 +3736,7 @@ WGF.problems = [
  },
  {
   "n": 238,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Hand의 fight에서 <code>(this.handvalue + 1) % 3 == h.handvalue</code>가 true인 경우는?",
@@ -3739,7 +3751,7 @@ WGF.problems = [
  },
  {
   "n": 239,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은?",
@@ -3755,7 +3767,7 @@ WGF.problems = [
  },
  {
   "n": 240,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Hand에 대해 교안이 말한 것으로 옳은 것은? (📝 필기: ‘그렇다면 일반 클래스로 해도 될 듯?’)",
@@ -3770,7 +3782,7 @@ WGF.problems = [
  },
  {
   "n": 241,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Strategy 인터페이스(리스트 10-2)에 선언된 두 메서드의 역할로 옳은 것은?",
@@ -3786,7 +3798,7 @@ WGF.problems = [
  },
  {
   "n": 242,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "WinningStrategy의 nextHand가 하는 일로 옳은 것은?",
@@ -3801,7 +3813,7 @@ WGF.problems = [
  },
  {
   "n": 243,
-  "ch": 6,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "WinningStrategy와 같은 규칙(이기면 같은 손, 지면 새 손)인 Copycat을 만들었어요. ‘새 손’은 난수 대신 바위→가위→보 순서로 돌려요. 승부 결과가 차례로 [짐, 이김, 이김, 짐, 짐]이면 낸 손은?",
@@ -3817,7 +3829,7 @@ WGF.problems = [
  },
  {
   "n": 244,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "ProbStrategy의 history 필드에 대한 설명으로 옳은 것은?",
@@ -3832,7 +3844,7 @@ WGF.problems = [
  },
  {
   "n": 245,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "직전에 바위를 냈고 history[0]이 {3, 5, 7}일 때 ProbStrategy가 다음 손을 정하는 방법은?",
@@ -3847,7 +3859,7 @@ WGF.problems = [
  },
  {
   "n": 246,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "ProbStrategy의 study가 하는 일로 옳은 것은?",
@@ -3862,7 +3874,7 @@ WGF.problems = [
  },
  {
   "n": 247,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Player 클래스의 nextHand에 대한 설명으로 옳은 것은?",
@@ -3877,7 +3889,7 @@ WGF.problems = [
  },
  {
   "n": 248,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Player가 strategy 필드를 통해 study를 호출하는 경우는?",
@@ -3892,7 +3904,7 @@ WGF.problems = [
  },
  {
   "n": 249,
-  "ch": 6,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (Fixed는 정해 둔 손을 차례로 내고, study가 불리면 ‘study(true)’처럼 출력하는 Strategy예요. 줄바꿈은 / 로 표시)",
@@ -3908,7 +3920,7 @@ WGF.problems = [
  },
  {
   "n": 250,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 Main 실행 결과의 두 번째 줄이 <code>Winner:[LEE:1 games, 0 win, 0 lose]</code>예요. LEE가 이겼는데 ‘0 win’인 이유는?",
@@ -3923,7 +3935,7 @@ WGF.problems = [
  },
  {
   "n": 251,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 Main을 <code>java Main 314 15</code>로 여러 번 실행하면 결과는?",
@@ -3938,7 +3950,7 @@ WGF.problems = [
  },
  {
   "n": 252,
-  "ch": 6,
+  "ch": 7,
   "lv": 1,
   "t": "mc",
   "q": "Strategy 패턴의 역할과 교안 예제 클래스를 바르게 짝지은 것은?",
@@ -3953,7 +3965,7 @@ WGF.problems = [
  },
  {
   "n": 253,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘일부러 Strategy 역할을 만들 필요가 있을까?’의 답으로 옳은 것은?",
@@ -3968,7 +3980,7 @@ WGF.problems = [
  },
  {
   "n": 254,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘실행 중 교체도 가능’에서 든 예로 옳은 것은?",
@@ -3983,7 +3995,7 @@ WGF.problems = [
  },
  {
   "n": 255,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "교안 ‘다양한 난수 생성기’ 설명으로 옳은 것은?",
@@ -3998,7 +4010,7 @@ WGF.problems = [
  },
  {
   "n": 256,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Strategy와 State 패턴의 차이로 옳은 것은?",
@@ -4013,7 +4025,7 @@ WGF.problems = [
  },
  {
   "n": 257,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "Strategy의 관련 패턴 설명으로 옳은 것은?",
@@ -4028,7 +4040,7 @@ WGF.problems = [
  },
  {
   "n": 258,
-  "ch": 6,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "📝 세미나 ‘Strategy – 주입 받아서 완성’에서 TreeMap이 Comparator를 생성자로 받아 필드(IV)에 저장하는 이유로 필기에 적힌 것은?",
@@ -4044,7 +4056,7 @@ WGF.problems = [
  },
  {
   "n": 259,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은? (줄바꿈은 / 로 표시)",
@@ -4060,7 +4072,7 @@ WGF.problems = [
  },
  {
   "n": 260,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "[교안 문제 10-2] Hand의 fight에서 무승부를 <code>this.handvalue == h.handvalue</code>가 아니라 <code>this == h</code>로 판정해도 잘 동작하는 이유는?",
@@ -4075,7 +4087,7 @@ WGF.problems = [
  },
  {
   "n": 261,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "mc",
   "q": "[교안 문제 10-3] WinningStrategy의 won 필드를 <code>private boolean won;</code>으로 써도 <code>= false</code>를 붙였을 때와 똑같이 동작한 이유는?",
@@ -4090,7 +4102,7 @@ WGF.problems = [
  },
  {
   "n": 262,
-  "ch": 6,
+  "ch": 7,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 10-1] 무작위로 다음 손을 내는 <code>RandomStrategy</code> 클래스를 만드세요.",
@@ -4106,7 +4118,7 @@ WGF.problems = [
  },
  {
   "n": 263,
-  "ch": 6,
+  "ch": 7,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 10-4] 리스트 10-7은 <code>List&lt;String&gt;</code>을 사전순으로 ‘작은 순서’와 ‘큰 순서’로 정렬해 표시하는 프로그램이에요. <code>/* 미구현 */</code> 부분을 완성하세요. (힌트: <code>java.util.Comparator</code>의 compare 메서드와 <code>String</code>의 compareTo 메서드)",
@@ -4123,7 +4135,7 @@ WGF.problems = [
  },
  {
   "n": 264,
-  "ch": 6,
+  "ch": 7,
   "lv": 3,
   "t": "mc",
   "q": "다음 코드의 출력으로 알맞은 것은?",
@@ -4139,7 +4151,7 @@ WGF.problems = [
  },
  {
   "n": 265,
-  "ch": 12,
+  "ch": 14,
   "lv": 1,
   "t": "mc",
   "q": "📝 세미나 슬라이드 ‘분리’에서 설계의 세 가지 분리 기준으로 든 것은?",
@@ -4154,7 +4166,7 @@ WGF.problems = [
  },
  {
   "n": 266,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "📝 세미나 필기에서 ‘관심사(SRP)’ 분리에 대해 적은 것으로 알맞은 것은?",
@@ -4169,7 +4181,7 @@ WGF.problems = [
  },
  {
   "n": 267,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "📝 세미나 ‘변하는 것의 분리 – Strategy’ 그림이 말하는 것은?",
@@ -4184,7 +4196,7 @@ WGF.problems = [
  },
  {
   "n": 268,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "Bridge와 Strategy를 비교한 설명으로 옳은 것은?",
@@ -4199,7 +4211,7 @@ WGF.problems = [
  },
  {
   "n": 269,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“지도 앱의 길 찾기에서 ‘최단 거리’, ‘최소 환승’, ‘도보 우선’ 방식을 사용자가 고르면 바로 바꿔서 계산해야 한다.”",
@@ -4214,7 +4226,7 @@ WGF.problems = [
  },
  {
   "n": 270,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "다음 상황에 가장 알맞은 패턴은?<br>“리모컨(기본 리모컨, 음성 리모컨…)과 기기(TV, 에어컨…)가 계속 늘어난다. 모든 조합마다 클래스를 만들면 리모컨 수 × 기기 수만큼 클래스가 필요하다.”",
@@ -4229,7 +4241,7 @@ WGF.problems = [
  },
  {
   "n": 271,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Facade 패턴의 부제로 알맞은 것은?",
@@ -4244,7 +4256,7 @@ WGF.problems = [
  },
  {
   "n": 272,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "facade라는 낱말의 뜻으로 알맞은 것은?",
@@ -4259,7 +4271,7 @@ WGF.problems = [
  },
  {
   "n": 273,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Facade 패턴이 필요해지는 상황으로 교안이 설명한 것은?",
@@ -4274,7 +4286,7 @@ WGF.problems = [
  },
  {
   "n": 274,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Facade 역할이 하는 일로 알맞은 것은?",
@@ -4289,7 +4301,7 @@ WGF.problems = [
  },
  {
   "n": 275,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "예제 프로그램(웹 페이지 작성) 클래스와 하는 일을 바르게 짝지은 것은?",
@@ -4304,7 +4316,7 @@ WGF.problems = [
  },
  {
   "n": 276,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Database.getProperties(\"maildata\")가 하는 일로 옳은 것은?",
@@ -4320,7 +4332,7 @@ WGF.problems = [
  },
  {
   "n": 277,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Database와 PageMaker의 생성자가 <code>private</code>인 이유로 가장 알맞은 것은?",
@@ -4335,7 +4347,7 @@ WGF.problems = [
  },
  {
   "n": 278,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "HtmlWriter에 숨겨진 ‘제약’으로 교안이 지적한 것은?",
@@ -4350,7 +4362,7 @@ WGF.problems = [
  },
  {
   "n": 279,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "HtmlWriter의 mailto(\"hyuki@example.com\", \"Hiroshi Yuki\")가 출력하는 한 줄은?",
@@ -4366,7 +4378,7 @@ WGF.problems = [
  },
  {
   "n": 280,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "PageMaker 클래스에서 외부에 공개된(public) 메서드는?",
@@ -4381,7 +4393,7 @@ WGF.problems = [
  },
  {
   "n": 281,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "makeWelcomePage 안에서 일어나는 일의 순서로 옳은 것은?",
@@ -4396,7 +4408,7 @@ WGF.problems = [
  },
  {
   "n": 282,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Main 클래스가 웹 페이지를 만들려고 작성한 코드는?",
@@ -4411,7 +4423,7 @@ WGF.problems = [
  },
  {
   "n": 283,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Main을 실행했을 때 콘솔에 출력되는 결과는?",
@@ -4426,7 +4438,7 @@ WGF.problems = [
  },
  {
   "n": 284,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "maildata.txt에 없는 주소로 <code>makeWelcomePage(\"nobody@example.com\", \"x.html\")</code>을 부르면?",
@@ -4441,7 +4453,7 @@ WGF.problems = [
  },
  {
   "n": 285,
-  "ch": 7,
+  "ch": 9,
   "lv": 1,
   "t": "mc",
   "q": "Facade 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
@@ -4456,7 +4468,7 @@ WGF.problems = [
  },
  {
   "n": 286,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "‘시스템을 구성하는 그 밖의 많은 배역’에 대한 설명으로 옳은 것은?",
@@ -4471,7 +4483,7 @@ WGF.problems = [
  },
  {
   "n": 287,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "GoF 책 기준으로 Client 역에 대한 설명으로 옳은 것은?",
@@ -4486,7 +4498,7 @@ WGF.problems = [
  },
  {
   "n": 288,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "교안이 말한 Facade 역할의 핵심은?",
@@ -4501,7 +4513,7 @@ WGF.problems = [
  },
  {
   "n": 289,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "‘API의 수가 적다’는 것을 교안은 무엇이라고 표현했나요?",
@@ -4516,7 +4528,7 @@ WGF.problems = [
  },
  {
   "n": 290,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "메서드나 필드를 너무 많이 public으로 선언하면 생기는 문제는?",
@@ -4531,7 +4543,7 @@ WGF.problems = [
  },
  {
   "n": 291,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "‘재귀적인 Facade 패턴의 적용’이란?",
@@ -4546,7 +4558,7 @@ WGF.problems = [
  },
  {
   "n": 292,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "mc",
   "q": "교안이 말한 ‘프로그래머가 Facade를 만들지 않는 이유 – 심리적 요인’으로 알맞은 것은?",
@@ -4561,7 +4573,7 @@ WGF.problems = [
  },
  {
   "n": 293,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Facade와 관련된 패턴 설명으로 옳은 것은?",
@@ -4576,7 +4588,7 @@ WGF.problems = [
  },
  {
   "n": 294,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "mc",
   "q": "Facade 역을 Singleton으로 만드는 이유로 가장 알맞은 것은?",
@@ -4591,7 +4603,7 @@ WGF.problems = [
  },
  {
   "n": 295,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "[교안 문제 15-1] 클래스 설계자는 앞으로의 확장이나 프로그램 개선에 대비해 PageMaker 클래스만 pagemaker 패키지 밖에서 이용할 수 있게 하고 싶어요. Database 클래스와 HtmlWriter 클래스를 pagemaker 패키지 밖에서 이용할 수 없게 하려면 예제 프로그램을 어떻게 바꿔야 할까요?",
@@ -4607,7 +4619,7 @@ WGF.problems = [
  },
  {
   "n": 296,
-  "ch": 7,
+  "ch": 9,
   "lv": 3,
   "t": "self",
   "q": "[교안 문제 15-2] maildata.txt에 포함된 사용자의 이메일 주소 링크 페이지를 만드는 makeLinkPage 메서드를 PageMaker 클래스에 추가하세요. 호출은 <code>PageMaker.makeLinkPage(\"linkpage.html\");</code>처럼 하고, 실행하면 <code>linkpage.html is created.</code>가 출력되어야 해요.",
@@ -4624,7 +4636,7 @@ WGF.problems = [
  },
  {
   "n": 297,
-  "ch": 7,
+  "ch": 9,
   "lv": 2,
   "t": "self",
   "q": "Facade 패턴을 쓰지 않았다면 Main에서 웹 페이지를 만들기 위해 무엇을 알고 있어야 했을지 설명하고, Facade를 쓰면 무엇이 달라지는지 정리해 보세요.",
@@ -4641,7 +4653,7 @@ WGF.problems = [
  },
  {
   "n": 298,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Mediator 패턴의 부제로 알맞은 것은?",
@@ -4656,7 +4668,7 @@ WGF.problems = [
  },
  {
   "n": 299,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Mediator 패턴에서 ‘중재자’와 ‘각 멤버’를 부르는 이름은?",
@@ -4671,7 +4683,7 @@ WGF.problems = [
  },
  {
   "n": 300,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "교안의 ‘갈등을 빚는 그룹’ 이야기에서 중재자가 정한 규칙은?",
@@ -4686,7 +4698,7 @@ WGF.problems = [
  },
  {
   "n": 301,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Mediator 패턴이 등장할 차례로 교안이 말한 상황은?",
@@ -4701,7 +4713,7 @@ WGF.problems = [
  },
  {
   "n": 302,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "예제 프로그램(로그인 대화상자)이 게스트 로그인일 때의 상태로 옳은 것은?",
@@ -4716,7 +4728,7 @@ WGF.problems = [
  },
  {
   "n": 303,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "사용자 로그인을 선택하고 사용자 이름에 ‘Y’ 한 글자만 입력했을 때 상태는?",
@@ -4731,7 +4743,7 @@ WGF.problems = [
  },
  {
   "n": 304,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "패스워드가 입력된 상태에서 사용자 이름을 지우면 어떻게 되나요?",
@@ -4746,7 +4758,7 @@ WGF.problems = [
  },
  {
   "n": 305,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "교안이 이 로직을 각 클래스(라디오 버튼, 텍스트 필드, 버튼)에 나눠 쓰면 안 된다고 한 이유는?",
@@ -4761,7 +4773,7 @@ WGF.problems = [
  },
  {
   "n": 306,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Mediator 인터페이스에 선언된 두 메서드와 역할을 바르게 짝지은 것은?",
@@ -4777,7 +4789,7 @@ WGF.problems = [
  },
  {
   "n": 307,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Colleague 인터페이스의 setColleagueEnabled(boolean enabled)에 대한 설명으로 옳은 것은?",
@@ -4792,7 +4804,7 @@ WGF.problems = [
  },
  {
   "n": 308,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "setMediator 메서드의 의미로 교안이 설명한 것은?",
@@ -4807,7 +4819,7 @@ WGF.problems = [
  },
  {
   "n": 309,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "ColleagueButton의 선언 <code>class ColleagueButton extends Button implements Colleague</code>에서 알 수 있는 것은?",
@@ -4822,7 +4834,7 @@ WGF.problems = [
  },
  {
   "n": 310,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "ColleagueTextField의 setColleagueEnabled가 setEnabled 외에 하는 일은?",
@@ -4838,7 +4850,7 @@ WGF.problems = [
  },
  {
   "n": 311,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "ColleagueTextField의 textValueChanged가 하는 일은?",
@@ -4853,7 +4865,7 @@ WGF.problems = [
  },
  {
   "n": 312,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "예제에서 ColleagueCheckbox가 실제로 사용되는 모습은?",
@@ -4868,7 +4880,7 @@ WGF.problems = [
  },
  {
   "n": 313,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "LoginFrame 생성자에서 하는 일에 포함되지 <b>않는</b> 것은?",
@@ -4883,7 +4895,7 @@ WGF.problems = [
  },
  {
   "n": 314,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "createColleagues 안의 <code>checkGuest.setMediator(this);</code>에서 this가 가리키는 것은?",
@@ -4898,7 +4910,7 @@ WGF.problems = [
  },
  {
   "n": 315,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "이 프로그램에서 가장 중요한 메서드로 교안이 꼽은 것은?",
@@ -4913,7 +4925,7 @@ WGF.problems = [
  },
  {
   "n": 316,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "LoginFrame의 colleagueChanged를 보고, 사용자 로그인 상태에서 호출되는 메서드는?",
@@ -4929,7 +4941,7 @@ WGF.problems = [
  },
  {
   "n": 317,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "userpassChanged가 private인 이유로 가장 알맞은 것은?",
@@ -4944,7 +4956,7 @@ WGF.problems = [
  },
  {
   "n": 318,
-  "ch": 8,
+  "ch": 10,
   "lv": 1,
   "t": "mc",
   "q": "Mediator 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
@@ -4959,7 +4971,7 @@ WGF.problems = [
  },
  {
   "n": 319,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "인스턴스 5개가 서로 통신할 때 통신 경로의 수로 교안이 든 값은?",
@@ -4974,7 +4986,7 @@ WGF.problems = [
  },
  {
   "n": 320,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "‘분산이 오히려 화를 부를 때’에서 교안이 말한 내용은?",
@@ -4989,7 +5001,7 @@ WGF.problems = [
  },
  {
   "n": 321,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "‘재사용할 수 있는 것은 무엇인가?’에 대한 교안의 결론은?",
@@ -5004,7 +5016,7 @@ WGF.problems = [
  },
  {
   "n": 322,
-  "ch": 8,
+  "ch": 10,
   "lv": 2,
   "t": "mc",
   "q": "Mediator와 관련된 패턴 설명으로 옳은 것은?",
@@ -5019,7 +5031,7 @@ WGF.problems = [
  },
  {
   "n": 323,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "mc",
   "q": "교안 ‘GUI 프로그래밍을 할 때 주의점’에서 말한 내용으로 옳은 것은?",
@@ -5034,7 +5046,7 @@ WGF.problems = [
  },
  {
   "n": 324,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "[응용] 로그인 대화상자에 ‘사용자 이름과 패스워드가 모두 4자 이상일 때만 OK 버튼을 활성화한다’는 규칙을 추가하려고 해요. 어느 클래스의 어디를 고치면 될까요? 코드로 써 보세요.",
@@ -5049,7 +5061,7 @@ WGF.problems = [
  },
  {
   "n": 325,
-  "ch": 8,
+  "ch": 10,
   "lv": 3,
   "t": "self",
   "q": "[응용] 로그인 대화상자에 ‘이메일 주소’ 입력란을 추가하고, 사용자 로그인일 때 사용자 이름·패스워드·이메일이 모두 채워져야 OK가 활성화되게 하려면 무엇을 바꿔야 할까요? 바꿀 곳을 정리해 보세요.",
@@ -5065,7 +5077,7 @@ WGF.problems = [
  },
  {
   "n": 326,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "Facade와 Mediator를 비교한 설명으로 옳은 것은?",
@@ -5080,7 +5092,7 @@ WGF.problems = [
  },
  {
   "n": 327,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 중 Facade 패턴이 가장 잘 맞는 상황은?",
@@ -5095,7 +5107,7 @@ WGF.problems = [
  },
  {
   "n": 328,
-  "ch": 12,
+  "ch": 14,
   "lv": 2,
   "t": "mc",
   "q": "다음 중 Mediator 패턴이 가장 잘 맞는 상황은?",
@@ -5110,7 +5122,7 @@ WGF.problems = [
  },
  {
   "n": 329,
-  "ch": 12,
+  "ch": 14,
   "lv": 3,
   "t": "mc",
   "q": "Mediator와 Observer의 관계에 대한 설명으로 가장 알맞은 것은?",
@@ -5122,5 +5134,918 @@ WGF.problems = [
   ],
   "ans": 1,
   "exp": "ColleagueTextField가 문자열이 바뀌면 colleagueChanged를 호출하는 모습은 Observer의 ‘상태 변화 통지’와 같아요. 그래서 교안은 Mediator와 Colleague의 통신을 Observer로 구현할 수 있다고 해요. 다만 Mediator는 알림을 받은 뒤 전체 상황을 판단해 <b>다른 멤버에게 지시</b>하는 조정 역할까지 맡아요."
+ },
+ {
+  "n": 330,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Abstract Factory 패턴의 부제로 알맞은 것은?",
+  "choices": [
+   "그릇과 내용물을 동일시한다",
+   "복잡한 인스턴스를 조립한다",
+   "관련 부품을 조합하여 제품을 만든다",
+   "하위 클래스에서 인스턴스를 만든다"
+  ],
+  "ans": 2,
+  "exp": "Part 8 Abstract Factory의 부제는 ‘관련 부품을 조합하여 제품을 만든다’예요. ‘복잡한 인스턴스를 조립한다’는 Builder, ‘하위 클래스에서 인스턴스를 만든다’는 Factory Method, ‘그릇과 내용물을 동일시한다’는 Composite예요."
+ },
+ {
+  "n": 331,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Abstract Factory 패턴을 한 문장으로 설명한 것으로 알맞은 것은?",
+  "choices": [
+   "이미 있는 인스턴스를 복사해서 새로운 인스턴스를 만들어 낸다",
+   "추상적인 공장에서 추상적인 부품을 조합해 추상적인 제품을 만든다",
+   "인스턴스를 단 하나만 만들고 모든 곳에서 그것을 함께 쓴다",
+   "구체적인 공장에서 구체적인 부품을 하나씩 직접 new 해서 만든다"
+  ],
+  "ans": 1,
+  "exp": "Abstract Factory 패턴에는 ‘추상적인 공장’뿐 아니라 ‘추상적인 부품’과 ‘추상적인 제품’도 등장해요. <b>추상적인 공장에서 추상적인 부품을 조합하여 추상적인 제품을 만든다</b>는 것이 이 패턴의 핵심이에요."
+ },
+ {
+  "n": 332,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "객체지향에서 ‘추상적’이라는 말의 뜻으로 교안이 설명한 것은?",
+  "choices": [
+   "구현은 생각하지 않고 인터페이스(API)에만 주목하는 상태",
+   "실행할 때마다 결과가 달라져서 미리 예측할 수 없는 상태",
+   "아직 코드를 한 줄도 쓰지 않아 실행조차 해 볼 수 없는 상태",
+   "여러 클래스를 하나로 합쳐서 크기가 매우 커진 상태"
+  ],
+  "ans": 0,
+  "exp": "‘추상적’이라는 말은 ‘구체적으로 어떻게 구현되어 있는지 생각하지 않고 <b>인터페이스(API)에만 주목하는 상태</b>’를 뜻해요. 추상 메서드는 본체 없이 이름과 시그니처(인수의 형과 개수)만 정해진 메서드였죠. 그래서 Abstract Factory는 부품의 구체적인 구현 대신 API만 사용해서 부품을 조립하고 제품으로 완성해요."
+ },
+ {
+  "n": 333,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안이 ‘추상 메서드를 사용해 프로그래밍하는 의미’를 이미 다뤘다고 한 패턴 두 개는?",
+  "choices": [
+   "Prototype과 Flyweight",
+   "Observer와 Mediator",
+   "Template Method와 Builder",
+   "Abstract Factory와 Singleton"
+  ],
+  "ans": 2,
+  "exp": "교안은 구체적인 메서드 내용은 잊어버리고(잊은 척하고) 추상 메서드로 프로그래밍하는 의미를 Template Method(Part 3)와 Builder(Part 7)에서도 조금 언급했다고 해요. 두 패턴처럼 Abstract Factory도 <b>하위 클래스 단계에서 구체적으로 구현</b>해요. 하위 클래스에서는 구체적인 공장이 등장해 구체적인 부품을 조합하고 구체적인 제품을 만들어요."
+ },
+ {
+  "n": 334,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "예제 프로그램의 패키지와 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "factory: Factory·Item·Link·Tray·Page / listfactory: ListFactory·ListLink·ListTray·ListPage",
+   "factory: ListFactory·ListLink·ListTray·ListPage / listfactory: Factory·Item·Link·Tray·Page",
+   "factory: Main·Factory / listfactory: Item·Link·Tray·Page·ListFactory",
+   "factory: Factory·ListFactory / listfactory: Item·Link·Tray·Page·Main"
+  ],
+  "ans": 0,
+  "exp": "추상적인 공장·부품·제품(Factory, Item, Link, Tray, Page)은 <b>factory</b> 패키지에, 구체적인 공장·부품·제품(ListFactory, ListLink, ListTray, ListPage)은 <b>listfactory</b> 패키지에 있어요. Main은 이름 없는 패키지에 있어요(그림 8-3, 8-4)."
+ },
+ {
+  "n": 335,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "예제를 컴파일할 때 <code>javac Main.java listfactory/ListFactory.java</code>처럼 ListFactory.java를 따로 지정한 이유는?",
+  "choices": [
+   "Main은 factory 패키지만 쓰고 listfactory 패키지는 직접 쓰지 않아서",
+   "ListFactory.java가 Main.java보다 먼저 컴파일되어야 하기 때문에",
+   "listfactory 패키지는 Java 표준 라이브러리에 포함되지 않아서",
+   "ListFactory 안에 main 메서드가 있어서 따로 실행해야 하기 때문에"
+  ],
+  "ans": 0,
+  "exp": "지금까지는 Main.java만 컴파일하면 필요한 클래스가 모두 컴파일됐어요. 하지만 이번에는 Main 클래스가 <b>factory 패키지만 사용</b>하고 listfactory 패키지는 직접 사용하지 않아요. 그래서 Main.java만 컴파일하면 Factory·Item·Link·Tray·Page만 컴파일되고 List 계열은 컴파일되지 않아요(Java로 확인). 그래서 인수에 추가했어요."
+ },
+ {
+  "n": 336,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "<code>java Main list.html listfactory.ListFactory</code>를 실행했을 때 콘솔에 나오는 결과는?",
+  "choices": [
+   "<code>Usage: java Main filename.html class.name.of.ConcreteFactory</code>",
+   "<code>list.html 파일을 작성했습니다.</code>",
+   "아무것도 출력되지 않고 list.html만 조용히 만들어진다",
+   "<code>listfactory.ListFactory 클래스가 발견되지 않았습니다.</code>"
+  ],
+  "ans": 1,
+  "exp": "Page의 output 메서드가 파일을 쓴 뒤 <code>filename + \" 파일을 작성했습니다.\"</code>를 출력해요(그림 8-5). list.html을 브라우저로 열면 Blog Site와 News Site가 &lt;ul&gt; 목록으로 보여요. 인수가 2개가 아니면 Usage 안내가 나오고, 클래스 이름이 틀리면 ‘클래스가 발견되지 않았습니다.’가 나와요. (Java로 실행해 확인했어요.)"
+ },
+ {
+  "n": 337,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Item 클래스에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Link와 Tray의 상위 클래스로, 둘을 동일시하기 위한 추상 클래스이다",
+   "Page의 상위 클래스로, 페이지 전체를 HTML 파일로 출력하는 클래스이다",
+   "Main에서만 쓰는 클래스로, 명령줄 인수를 읽어 저장하는 클래스이다",
+   "Factory의 하위 클래스로, 부품을 하나씩 만들어 돌려주는 클래스이다"
+  ],
+  "ans": 0,
+  "exp": "Item(항목)은 Link와 Tray의 상위 클래스로, <b>Link와 Tray를 동일시</b>하기 위한 클래스예요. caption 필드는 항목의 ‘표제어’이고, makeHTML은 HTML 문자열을 돌려주는 추상 메서드라서 하위 클래스가 구현해야 해요.",
+  "code": "package factory;\n\npublic abstract class Item {\n    protected String caption;\n\n    public Item(String caption) {\n        this.caption = caption;\n    }\n\n    public abstract String makeHTML();\n}"
+ },
+ {
+  "n": 338,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Link 클래스에는 추상 메서드가 하나도 없어 보이는데 abstract 클래스인 이유는?",
+  "choices": [
+   "url 필드가 protected라서 abstract로 선언해야만 컴파일되기 때문에",
+   "factory 패키지의 클래스는 규칙상 모두 abstract로 선언해야 해서",
+   "생성자에서 super(caption)을 호출하는 클래스는 모두 추상이기 때문에",
+   "상위 클래스 Item의 추상 메서드 makeHTML을 구현하지 않았기 때문에"
+  ],
+  "ans": 3,
+  "exp": "Link에는 추상 메서드가 전혀 등장하지 않는 것처럼 보이지만, 상위 클래스 Item의 추상 메서드 makeHTML을 <b>구현하지 않았어요</b>. 그래서 Link도 추상 클래스가 돼요. Tray도 마찬가지로 makeHTML을 구현하지 않아서 추상 클래스예요."
+ },
+ {
+  "n": 339,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Tray 클래스의 add 메서드가 인수로 Item을 받는 이유는?",
+  "choices": [
+   "Java의 List에는 추상 클래스 타입만 넣을 수 있다는 규칙이 있기 때문이다",
+   "‘Link나 Tray’라는 부분을 표현하려고, 둘의 상위 클래스인 Item으로 받는다",
+   "Item만 makeHTML을 구현하고 있어서, Item만 Tray에 넣을 수 있기 때문이다",
+   "Page를 Tray 안에 넣을 수 있게 하려고 Page의 상위 클래스로 받는 것이다"
+  ],
+  "ans": 1,
+  "exp": "Tray(쟁반)는 여러 Link나 Tray를 모아서 한데 묶는 클래스예요. 쟁반 위에 항목을 하나하나 올려놓는다고 상상하면 돼요. ‘Link나 Tray’라는 부분을 표현하려고 add는 <b>둘의 상위 클래스인 Item</b>을 인수로 받아요. Page는 Item의 하위 클래스가 아니라서 Tray에 넣을 수 없어요."
+ },
+ {
+  "n": 340,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Page 클래스의 output 메서드가 하는 일로 옳은 것은?",
+  "choices": [
+   "makeHTML을 부르지 않고 title과 author만 콘솔에 한 줄로 출력한다",
+   "Factory.getFactory를 불러 구체적인 공장에 출력을 대신 맡긴다",
+   "makeHTML의 결과를 Files.writeString으로 파일에 기록한다",
+   "content의 Item들을 하나씩 꺼내 각각 다른 파일로 나누어 저장한다"
+  ],
+  "ans": 2,
+  "exp": "output 안에서는 제목을 바탕으로 파일명을 결정하고, makeHTML로 자신의 HTML 내용을 만들어 파일에 기록해요. 기록할 때는 <code>java.nio.file.Files.writeString(Path.of(filename), makeHTML(), …)</code>을 써요. makeHTML은 추상 메서드라서 실제 HTML은 하위 클래스(ListPage, DivPage)가 만들어요. Template Method와 같은 모양이에요."
+ },
+ {
+  "n": 341,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "Files.writeString의 세 번째 인수부터 지정한 StandardOpenOption의 의미로 옳은 것은?",
+  "choices": [
+   "CREATE: 없으면 새로 만든다 · TRUNCATE_EXISTING: 있으면 크기를 0으로 · WRITE: 기록한다",
+   "CREATE: 폴더를 만든다 · TRUNCATE_EXISTING: 파일을 지운다 · WRITE: 복사한다",
+   "CREATE: 있으면 오류를 낸다 · TRUNCATE_EXISTING: 내용을 지운다 · WRITE: 잠근다",
+   "CREATE: 항상 새 이름으로 만든다 · TRUNCATE_EXISTING: 뒤에 덧붙인다 · WRITE: 읽는다"
+  ],
+  "ans": 0,
+  "exp": "세 번째 인수부터는 파일을 여는 옵션이에요. ‘존재하지 않으면 새로 만든다(CREATE)’, ‘존재하면 크기를 일단 0으로 한다(TRUNCATE_EXISTING)’, ‘기록한다(WRITE)’를 StandardOpenOption으로 지정해요. 그래서 같은 이름으로 다시 실행하면 내용이 새로 덮어써져요."
+ },
+ {
+  "n": 342,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Factory.getFactory(classname)에서 구체적인 공장의 인스턴스를 만드는 방법은?",
+  "choices": [
+   "Class.forName으로 가져와 newInstance로 만든다",
+   "Main이 미리 만들어 넘겨준 공장 인스턴스를 그대로 돌려준다",
+   "classname과 같은 이름의 클래스를 switch 문으로 골라 new로 만든다",
+   "이미 만들어 둔 공장 인스턴스를 clone 메서드로 복사해서 돌려준다"
+  ],
+  "ans": 0,
+  "exp": "getFactory 안에서는 <code>Class.forName(classname)</code>으로 해당 클래스를 동적으로 가져오고, <code>getDeclaredConstructor()</code>로 생성자를 얻어 <code>newInstance()</code>로 인스턴스를 만들어요. 이처럼 클래스나 생성자 같은 프로그램의 구성 요소를 (컴파일러가 아니라) 프로그램 자신이 다루는 처리를 <b>리플렉션(reflection)</b>이라고 해요.",
+  "code": "public static Factory getFactory(String classname) {\n    Factory factory = null;\n    try {\n        factory = (Factory)Class.forName(classname).getDeclaredConstructor().newInstance();\n    } catch (ClassNotFoundException e) {\n        System.out.println(classname + \" 클래스가 발견되지 않았습니다.\");\n    } catch (Exception e) {\n        e.printStackTrace();\n    }\n    return factory;\n}"
+ },
+ {
+  "n": 343,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "getFactory의 반환값에 대해 교안이 주의하라고 한 점은?",
+  "choices": [
+   "구체적인 공장을 만들지만, 반환 타입은 추상적인 공장(Factory)이다",
+   "항상 null을 돌려주므로 Main에서 공장을 다시 만들어야 한다",
+   "추상적인 공장을 만들지만, 반환 타입은 구체적인 공장(ListFactory)이다",
+   "반환값이 String이라 Main에서 Factory로 형 변환해야 한다"
+  ],
+  "ans": 0,
+  "exp": "getFactory는 ListFactory 같은 <b>구체적인 공장의 인스턴스</b>를 만들지만, 반환값의 타입은 <b>추상적인 공장(Factory)</b>이에요. 그래서 Main은 어떤 구체적인 공장을 받았는지 몰라도 Factory의 API만으로 일할 수 있어요."
+ },
+ {
+  "n": 344,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "<code>java Main x.html nope.NoFactory</code>처럼 없는 클래스 이름을 주면 어떻게 되나요?",
+  "choices": [
+   "클래스를 못 찾았다는 메시지 뒤 NullPointerException이 난다",
+   "자동으로 listfactory.ListFactory가 대신 쓰여 x.html이 만들어진다",
+   "컴파일 단계에서 오류가 나서 프로그램이 아예 실행되지 않는다",
+   "‘클래스가 발견되지 않았습니다.’만 출력되고 정상적으로 끝난다"
+  ],
+  "ans": 0,
+  "exp": "ClassNotFoundException을 잡아 메시지를 출력하지만 factory는 null 그대로 반환돼요. Main은 이를 확인하지 않고 <code>factory.createLink(…)</code>를 부르므로 NullPointerException이 나요(Java로 확인). 클래스 이름은 실행할 때 문자열로 정해지므로 컴파일 오류는 나지 않아요."
+ },
+ {
+  "n": 345,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Factory의 createLink, createTray, createPage에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "모두 추상 메서드이고, 실제 부품·제품 생성은 하위 클래스에 맡긴다",
+   "createPage만 구현되어 있고 나머지 두 개는 추상 메서드이다",
+   "모두 static 메서드라서 인스턴스 없이 Factory.createLink로 부른다",
+   "모두 Factory 안에서 new ListLink처럼 구체적인 클래스를 만든다"
+  ],
+  "ans": 0,
+  "exp": "세 메서드는 추상적인 공장에서 부품이나 제품을 만들 때 쓰는 메서드예요. 모두 추상 메서드이고, 실제 생성은 Factory의 하위 클래스에 맡겨요(subclass responsibility). 다만 <b>메서드 이름과 시그니처</b>만은 여기에서 확실하게 정해져 있어요."
+ },
+ {
+  "n": 346,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Main 클래스가 import하는 패키지와 사용하는 클래스에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "listfactory 패키지만 import하고, ListLink·ListTray·ListPage를 직접 만든다",
+   "아무 패키지도 import하지 않고, 모든 클래스를 직접 정의해서 쓴다",
+   "factory 패키지만 import하고, 구체적인 부품·제품·공장은 전혀 쓰지 않는다",
+   "factory와 listfactory를 모두 import하고, 상황에 따라 골라서 쓴다"
+  ],
+  "ans": 2,
+  "exp": "Main은 <code>import factory.*;</code>만 해요. 추상적인 공장을 사용해 추상적인 부품을 만들고 추상적인 제품을 조립해요. <b>구체적인 부품·제품·공장은 전혀 이용하지 않아요.</b> 구체적인 공장의 클래스 이름은 명령줄 인수(args[1])로 받아요."
+ },
+ {
+  "n": 347,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "ListTray의 makeHTML에서 각 Item을 HTML로 만들 때 쓴 방법은?",
+  "choices": [
+   "switch 문으로 caption 값을 보고 출력할 태그를 하나씩 고른다",
+   "item이 ListLink인지 ListTray인지 instanceof로 확인해 나눠 처리한다",
+   "Item의 실제 종류를 따지지 않고 item.makeHTML()을 호출한다",
+   "모든 Item을 문자열로 바꾼 뒤 &lt;li&gt; 태그만 앞뒤에 붙인다"
+  ],
+  "ans": 2,
+  "exp": "변수 item이 ListLink인지 ListTray인지 신경 쓸 필요 없이 <code>item.makeHTML()</code>만 부르면 돼요. 교안은 item의 실제 내용을 조사해서 switch문이나 if문을 쓰는 프로그램을 작성해선 <b>안 된다</b>고 강조해요. 어떻게 처리할지는 item이라는 인스턴스 자신이 알고 있어요. 이것이 객체지향의 장점이에요.",
+  "code": "for (Item item: tray) {\n    sb.append(item.makeHTML());\n}"
+ },
+ {
+  "n": 348,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "ListPage의 makeHTML에서 for 문을 &lt;ul&gt;…&lt;/ul&gt; 사이에 둔 이유는?",
+  "choices": [
+   "안에서 append되는 item.makeHTML()의 결과가 &lt;li&gt;로 시작하기 때문에",
+   "DivPage와 똑같은 HTML이 나오도록 맞추기 위해서",
+   "&lt;ul&gt; 태그가 없으면 Files.writeString이 파일을 만들지 못하기 때문에",
+   "title과 author도 for 문 안에서 함께 출력해야 하기 때문에"
+  ],
+  "ans": 0,
+  "exp": "for 문 안에서 append되는 item.makeHTML()의 출력은 &lt;ul&gt; 안에 들어가는 것을 전제로 해요. ListLink와 ListTray의 makeHTML은 반드시 <b>&lt;li&gt; 태그가 바깥쪽</b>에 와요. 교안은 이를 ‘볼트’와 ‘너트’에 비유하며, 같은 공장의 부품끼리 잘 결합하도록 만들어진다고 해요."
+ },
+ {
+  "n": 349,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "divfactory 패키지에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "&lt;div&gt;와 CSS로 디자인한 또 다른 구체적인 공장으로, Main은 고치지 않는다",
+   "DivFactory를 쓰려면 Main의 import를 divfactory로 바꿔야 한다",
+   "listfactory를 상속해서 &lt;ul&gt; 대신 &lt;div&gt;만 바꾼 하위 패키지이다",
+   "Factory에 createDiv 메서드를 새로 추가해야만 쓸 수 있다"
+  ],
+  "ans": 0,
+  "exp": "listfactory가 &lt;ul&gt;을 쓴 디자인이라면, divfactory는 &lt;div&gt;와 CSS를 쓴 디자인이에요. DivFactory·DivLink·DivTray·DivPage는 각각 Factory·Link·Tray·Page의 하위 클래스예요. <code>javac Main.java divfactory/DivFactory.java</code> 후 <code>java Main div.html divfactory.DivFactory</code>로 실행하면 돼요. Main은 그대로예요."
+ },
+ {
+  "n": 350,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "DivTray의 makeHTML이 만드는 HTML 모양으로 옳은 것은?",
+  "choices": [
+   "<code>&lt;li&gt;표제</code> 다음 <code>&lt;ul&gt;</code> 안에 항목들을 넣고, 마지막에 <code>&lt;/li&gt;</code>로 닫기",
+   "<code>&lt;h1&gt;표제&lt;/h1&gt;</code> 다음 <code>&lt;hr&gt;</code>로 항목 사이를 하나씩 구분",
+   "<code>&lt;div class=\"LINK\"&gt;</code> 하나 안에 표제와 항목들을 한 줄로 모두",
+   "<code>&lt;p&gt;&lt;b&gt;표제&lt;/b&gt;&lt;/p&gt;</code> 뒤 <code>&lt;div class=\"TRAY\"&gt;</code>에 항목"
+  ],
+  "ans": 3,
+  "exp": "DivTray는 <code>&lt;p&gt;&lt;b&gt;caption&lt;/b&gt;&lt;/p&gt;</code>를 쓰고 <code>&lt;div class=\"TRAY\"&gt;</code>로 Item들을 감싸요. &lt;li&gt;와 &lt;ul&gt;로 감싸는 것은 ListTray예요. DivLink는 <code>&lt;div class=\"LINK\"&gt;&lt;a href=…&gt;</code>를 만들어요. (Java로 실행해 그림 8-7과 같은 결과를 확인했어요.)"
+ },
+ {
+  "n": 351,
+  "ch": 5,
+  "lv": 1,
+  "t": "mc",
+  "q": "Abstract Factory 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "AbstractProduct: Link·Tray·Page · AbstractFactory: Factory · ConcreteFactory: ListFactory",
+   "AbstractProduct: ListLink·ListTray·ListPage · AbstractFactory: ListFactory · ConcreteFactory: Factory",
+   "AbstractProduct: Item · AbstractFactory: Main · ConcreteFactory: ListPage·DivPage",
+   "AbstractProduct: Factory · AbstractFactory: Link·Tray·Page · ConcreteFactory: Main·ListFactory"
+  ],
+  "ans": 0,
+  "exp": "AbstractProduct(추상적인 제품)는 Link·Tray·Page, AbstractFactory(추상적인 공장)는 Factory, Client(의뢰자)는 Main이에요. ConcreteProduct(구체적인 제품)는 ListLink·ListTray·ListPage와 DivLink·DivTray·DivPage, ConcreteFactory(구체적인 공장)는 ListFactory와 DivFactory예요."
+ },
+ {
+  "n": 352,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Client 역할에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Factory와 Link·Tray·Page의 API만 쓰고, 구체적인 것은 모른다",
+   "그림 8-9의 클래스 다이어그램에서 가장 중심에 크게 그려진다",
+   "ConcreteFactory를 직접 new 해서 구체적인 부품을 하나씩 만든다",
+   "AbstractProduct를 구현해서 실제 HTML을 만드는 역할을 맡는다"
+  ],
+  "ans": 0,
+  "exp": "Client 역은 AbstractFactory 역과 AbstractProduct 역의 인터페이스(API)만 사용해 작업해요. 구체적인 부품이나 제품이나 공장에 관해서는 몰라요. 예제에서는 Main이 이 역할을 맡았고, 그림 8-9에서는 Client 역을 생략했어요."
+ },
+ {
+  "n": 353,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘구체적인 공장을 새로 추가하는 것은 간단하다’는 말의 뜻으로 옳은 것은?",
+  "choices": [
+   "Factory 클래스 한 개만 고치면 모든 부품이 자동으로 생긴다",
+   "기존 구체적인 공장을 복사하고 이름만 바꾸면 끝난다",
+   "어떤 클래스를 만들고 어떤 메서드를 구현해야 하는지가 분명하다",
+   "Main에 if 문을 하나 추가하는 것만으로 새 공장이 동작한다"
+  ],
+  "ans": 2,
+  "exp": "새 공장을 추가하려면 Factory·Link·Tray·Page의 하위 클래스를 만들고 각각의 추상 메서드를 구현하면 돼요. 즉 factory 패키지 클래스의 추상적인 부분을 구체화하는 일이에요. 아무리 구체적인 공장을 추가하거나 버그를 고쳐도 <b>추상적인 공장이나 Main을 수정할 필요는 전혀 없어요.</b>"
+ },
+ {
+  "n": 354,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "factory 패키지에 이미지를 나타내는 부품 Picture를 새로 추가할 때 생기는 일은?",
+  "choices": [
+   "Picture는 Item의 하위 클래스가 될 수 없으므로 추가할 수 없다",
+   "이미 있는 구체적인 공장 전부를 Picture에 대응하도록 고쳐야 한다",
+   "Picture 클래스 하나만 추가하면 기존 공장은 고칠 필요가 없다",
+   "Main만 고치면 되고 구체적인 공장들은 그대로 둬도 된다"
+  ],
+  "ans": 1,
+  "exp": "부품을 새로 추가하는 것은 어려워요. 예를 들어 listfactory라면 ListFactory에 createPicture 메서드를 추가하고, ListPicture 클래스를 새로 만들어야 해요. divfactory도 마찬가지예요. <b>이미 만들어진 구체적인 공장이 많을수록</b> 수정은 힘든 작업이 돼요."
+ },
+ {
+  "n": 355,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "Abstract Factory와 관련된 패턴 설명으로 옳은 것은?",
+  "choices": [
+   "Builder와 Abstract Factory는 완전히 같은 패턴이다",
+   "Abstract Factory는 Composite를 만들 수 없다",
+   "Factory Method와는 아무 관련이 없다",
+   "구체적인 공장은 Singleton이 되는 경우가 있다"
+  ],
+  "ans": 3,
+  "exp": "관련 패턴에서 Abstract Factory의 <b>구체적인 공장은 Singleton</b>이 되는 경우가 있다고 해요. 또 제품이나 부품을 만드는 부분은 Factory Method가 되는 경우가 있고, 만들어지는 제품은 Composite가 되는 경우가 있어요. Builder는 단계적으로 큰 인스턴스를 만들고, Abstract Factory는 API가 정해진 추상 부품을 조합해 복잡한 인스턴스를 만들어요."
+ },
+ {
+  "n": 356,
+  "ch": 5,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘보강: 인스턴스를 만드는 다양한 방법’에서 소개한 세 가지가 아닌 것은?",
+  "choices": [
+   "newInstance",
+   "getInstance",
+   "clone",
+   "new"
+  ],
+  "ans": 1,
+  "exp": "교안은 Java에서 인스턴스를 만드는 방법으로 <b>new</b>(클래스 이름을 소스에 적어야 함), <b>clone</b>(Prototype처럼 이미 있는 인스턴스를 바탕으로, 생성자는 호출되지 않음), <b>newInstance</b>(Class의 인스턴스를 바탕으로 만듦)를 소개해요. getInstance는 Singleton에서 쓰는 메서드 이름일 뿐 Java가 인스턴스를 만드는 방법은 아니에요."
+ },
+ {
+  "n": 357,
+  "ch": 5,
+  "lv": 3,
+  "t": "mc",
+  "q": "<code>Something obj = new Something();</code>과 비교했을 때 getFactory 방식(newInstance)의 차이는?",
+  "choices": [
+   "이미 있는 인스턴스의 필드를 그대로 복사한 새 인스턴스가 만들어진다",
+   "같은 클래스의 인스턴스는 프로그램 전체에서 단 하나만 만들어진다",
+   "생성자가 호출되지 않으므로 필드가 초기화되지 않은 채로 만들어진다",
+   "클래스 이름을 소스에 적지 않고, 실행할 때 문자열로 정할 수 있다"
+  ],
+  "ans": 3,
+  "exp": "new를 쓰려면 클래스 이름(Something)을 소스 안에 기술해야 해요. newInstance는 Class의 인스턴스를 바탕으로 만들기 때문에, 예제처럼 <b>명령줄에서 받은 문자열</b>로 어떤 구체적인 공장을 만들지 정할 수 있어요. 생성자가 호출되지 않는 것은 clone의 특징이에요."
+ },
+ {
+  "n": 358,
+  "ch": 5,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 8-1] Tray 클래스(리스트 8-3)에서는 tray 필드가 protected로 정의되어 있어 하위 클래스에서 참조할 수 있어요. 이것을 private으로 바꾸면 어떤 장점과 단점이 있을까요?",
+  "answer": "장점: 하위 클래스(ListTray, DivTray)가 tray 필드에 직접 의존하지 않게 된다.\n       Tray 안에서 항목을 담는 방식(List → 배열 등)을 바꿔도 하위 클래스에 영향이 없다.\n       즉 상위 클래스와 하위 클래스의 결합이 약해진다.\n단점: 하위 클래스가 tray를 직접 읽을 수 없으므로,\n       항목을 꺼낼 수 있는 메서드(예: getItems(), iterator())를 Tray에 따로 만들어야 한다.\n       그대로 private으로만 바꾸면 ListTray의 for (Item item: tray)에서\n       \"tray has private access in Tray\" 컴파일 에러가 난다.",
+  "kw": [
+   "하위 클래스가 의존하지 않음",
+   "내부 구현 변경",
+   "결합이 약해짐",
+   "접근 메서드 필요",
+   "컴파일 에러"
+  ],
+  "exp": "protected는 편리하지만 하위 클래스가 상위 클래스의 내부 구조를 알게 만들어요. Java로 바꿔 보니 ListTray에서 <code>tray has private access in Tray</code> 컴파일 에러가 났어요. 캡슐화(결합 약화)와 편의성 사이의 선택이에요."
+ },
+ {
+  "n": 359,
+  "ch": 5,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 8-2] 예제의 Factory 클래스(리스트 8-5)에 ‘Naver(https://www.naver.com/)의 링크만으로 구성된 페이지를 만드는 구상 메서드’ <code>public Page createNaverPage()</code>를 정의하세요(페이지의 저자와 제목은 모두 \"Naver\"). 이때 구체적인 공장이나 구체적인 부품은 어떻게 수정해야 할까요?",
+  "answer": "public Page createNaverPage() {\n    Link link = createLink(\"Naver\", \"https://www.naver.com/\");\n    Page page = createPage(\"Naver\", \"Naver\");\n    page.add(link);\n    return page;\n}\n\n// Factory(추상적인 공장)에 구상 메서드로 추가한다.\n// 안에서는 추상 메서드 createLink, createPage만 사용하므로\n// 구체적인 공장(ListFactory, DivFactory)이나 구체적인 부품은 전혀 수정할 필요가 없다.",
+  "kw": [
+   "createLink",
+   "createPage",
+   "page.add",
+   "구체적인 공장 수정 불필요",
+   "추상 메서드만 사용"
+  ],
+  "exp": "추상 메서드만 조합해서 만든 메서드라서 어떤 구체적인 공장에서도 그대로 동작해요. DivFactory로 실행해 보니 Naver 링크 하나가 담긴 페이지가 만들어졌어요(Java로 확인). Template Method처럼 ‘추상적인 단계로 짠 구체적인 처리’예요."
+ },
+ {
+  "n": 360,
+  "ch": 5,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 8-3] ListLink 클래스(리스트 8-8)의 생성자는 상위 클래스의 생성자를 호출할 뿐이에요. 특별한 처리가 필요 없다면, 왜 굳이 ListLink의 생성자를 정의했을까요?",
+  "answer": "Java에서 생성자는 상속되지 않기 때문이다.\n상위 클래스 Link에는 인수 (String caption, String url)을 받는 생성자만 있고,\n인수 없는 생성자가 없다.\nListLink에 생성자를 정의하지 않으면 컴파일러가 인수 없는 기본 생성자를 만들고\n그 안에서 super()를 부르려 하지만, Link에는 그런 생성자가 없어서 컴파일 에러가 난다.\n또 ListFactory에서 new ListLink(caption, url)로 만들려면 이 생성자가 필요하다.",
+  "kw": [
+   "생성자는 상속되지 않음",
+   "Link(String, String)",
+   "기본 생성자",
+   "super",
+   "컴파일 에러"
+  ],
+  "exp": "ListLink의 생성자를 지워 보니 <code>constructor Link in class Link cannot be applied to given types</code> 컴파일 에러가 났어요(Java로 확인). 메서드는 상속되지만 생성자는 상속되지 않는다는 점이 핵심이에요."
+ },
+ {
+  "n": 361,
+  "ch": 5,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 8-4] Page 클래스(리스트 8-4)는 Tray 클래스(리스트 8-3)와 비슷한 기능을 해요. 그런데 왜 Page 클래스를 Tray 클래스의 하위 클래스로 만들지 않았을까요?",
+  "answer": "Page는 ‘부품’이 아니라 부품을 모아 완성한 ‘제품’이기 때문이다.\nTray는 Item의 하위 클래스라서 다른 Tray 안에 add될 수 있다.\nPage를 Tray의 하위 클래스로 만들면 Page도 Item이 되어\nTray나 다른 Page 안에 넣을 수 있게 되는데, 이는 의도와 맞지 않는다.\n또 Page에는 파일로 출력하는 output처럼 부품에는 없는 기능이 있다.\n비슷한 코드가 있다는 이유만으로 상속하지 않고, ‘무엇인가(is-a)’를 기준으로 설계한 것이다.",
+  "kw": [
+   "부품이 아니라 제품",
+   "Item",
+   "Tray에 넣을 수 있게 됨",
+   "output",
+   "is-a"
+  ],
+  "exp": "상속은 코드 재사용이 아니라 ‘~는 ~의 일종이다’라는 관계를 나타낼 때 써야 해요. Page가 Tray의 일종이라면 쟁반 위에 페이지를 올릴 수 있다는 뜻이 되는데, 그건 이상하죠."
+ },
+ {
+  "n": 362,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Composite 패턴의 부제로 알맞은 것은?",
+  "choices": [
+   "그릇과 내용물을 동일시한다",
+   "단순한 창구를 만든다",
+   "관련 부품을 조합하여 제품을 만든다",
+   "알고리즘을 모두 바꾼다"
+  ],
+  "ans": 0,
+  "exp": "Part 11 Composite의 부제는 ‘그릇과 내용물을 동일시한다’예요. ‘관련 부품을 조합하여 제품을 만든다’는 Abstract Factory, ‘단순한 창구를 만든다’는 Facade, ‘알고리즘을 모두 바꾼다’는 Strategy예요."
+ },
+ {
+  "n": 363,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "composite라는 낱말의 뜻으로 알맞은 것은?",
+  "choices": [
+   "다리, 연결",
+   "혼합물, 복합물",
+   "조정자, 중재자",
+   "건물의 정면"
+  ],
+  "ans": 1,
+  "exp": "composite는 ‘혼합물’, ‘복합물’이라는 뜻이에요. 그릇과 내용물을 동일시해서 재귀적인 구조를 만드는 패턴이에요. ‘건물의 정면’은 facade, ‘조정자’는 mediator, ‘다리’는 bridge예요."
+ },
+ {
+  "n": 364,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안이 Composite를 설명하며 든 ‘디렉터리 엔트리’의 의미로 옳은 것은?",
+  "choices": [
+   "디렉터리 크기를 저장해 두는 숨겨진 파일을 가리킨다",
+   "파일 시스템에서 디렉터리를 만들 때 쓰는 명령어 이름이다",
+   "디렉터리와 파일을 합친 말로, 둘을 같은 종류로 본다",
+   "디렉터리 안의 첫 번째 파일만을 가리키는 특별한 이름이다"
+  ],
+  "ans": 2,
+  "exp": "디렉터리와 파일은 서로 다르지만, 둘 다 ‘디렉터리 안에 넣을 수 있는 것’이에요. 그래서 둘을 합쳐 ‘디렉터리 엔트리’라고 부르기도 해요. 이 이름으로 <b>디렉터리와 파일을 같은 종류로 간주(동일시)</b>하는 거예요. 어떤 디렉터리 안을 차례로 조사할 때 하위 디렉터리든 파일이든 ‘디렉터리 엔트리’로 다룰 수 있어요."
+ },
+ {
+  "n": 365,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "예제 프로그램의 클래스와 역할을 바르게 짝지은 것은?",
+  "choices": [
+   "Entry: 둘을 동일시하는 추상 클래스 · File: 파일 · Directory: 디렉터리",
+   "Entry: 동작 테스트용 · File: 파일 · Directory: 디렉터리 · Main: 동일시",
+   "Entry: 파일 · File: 디렉터리 · Directory: 둘을 동일시하는 인터페이스",
+   "Entry: 디렉터리 · File: 둘을 동일시하는 추상 클래스 · Directory: 파일"
+  ],
+  "ans": 0,
+  "exp": "표 11-1이에요. Entry는 File과 Directory를 동일시하는 추상 클래스, File은 파일을 나타내는 클래스, Directory는 디렉터리를 나타내는 클래스, Main은 동작 테스트용 클래스예요."
+ },
+ {
+  "n": 366,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Entry 클래스의 두 printList 메서드에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "printList(String)은 public, printList()는 private으로 숨겨져 있다",
+   "이름이 같은 메서드가 둘이면 컴파일 에러가 나므로 하나는 꼭 지워야 한다",
+   "printList()는 추상 메서드이고 printList(String)은 구현되어 있다",
+   "printList()는 public, printList(String)은 protected인 오버로드"
+  ],
+  "ans": 3,
+  "exp": "인수 없는 printList()와 인수 있는 printList(String)처럼 이름은 같고 인수가 다른 메서드를 두는 것을 <b>오버로드(다중정의)</b>라고 해요. 호출할 때 인수의 형에 따라 알맞은 것이 선택돼요. printList()는 public으로 공개되고, printList(String)은 protected로 Entry의 하위 클래스에서만 쓰도록 되어 있어요. printList()는 구현되어 있고 printList(String)이 추상 메서드예요.",
+  "code": "public void printList() {\n    printList(\"\");\n}\n\nprotected abstract void printList(String prefix);"
+ },
+ {
+  "n": 367,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Entry의 toString이 쓰인 방식에 대해 교안이 말한 패턴은?",
+  "choices": [
+   "Factory Method — toString이 새 Entry 인스턴스를 만들어서 돌려준다",
+   "Template Method — 하위 클래스가 구현할 메서드를 toString이 부른다",
+   "Singleton — toString의 결과를 하나만 만들어 두고 모두 함께 쓴다",
+   "Strategy — toString의 출력 형식을 실행 중에 다른 것으로 바꾼다"
+  ],
+  "ans": 1,
+  "exp": "toString은 <code>getName() + \" (\" + getSize() + \")\"</code>를 돌려줘요. getName과 getSize는 추상 메서드지만 하위 클래스가 구현하기를 기대하며 toString에서 호출하고 있어요. 교안은 이것을 <b>Template Method 패턴</b>이라고 짚어요."
+ },
+ {
+  "n": 368,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "File 클래스의 printList(prefix)에서 <code>prefix + \"/\" + this</code>가 동작하는 방식은?",
+  "choices": [
+   "this 대신 객체의 메모리 주소가 숫자로 출력된다",
+   "this를 문자열에 이으면 컴파일 에러가 나서 toString을 직접 불러야 한다",
+   "this는 항상 \"File\"이라는 클래스 이름 문자열로 바뀌어 출력된다",
+   "문자열과 객체를 +로 이으면 그 객체의 toString이 자동으로 호출된다"
+  ],
+  "ans": 3,
+  "exp": "문자열과 객체를 +로 이으면 자동으로 그 객체의 toString이 호출돼요(Java 언어의 사양). 그래서 <code>prefix + \"/\" + this</code>, <code>prefix + \"/\" + this.toString()</code>, <code>prefix + \"/\" + toString()</code>은 모두 같아요. Entry의 toString을 쓰므로 ‘/vi (10000)’처럼 나와요."
+ },
+ {
+  "n": 369,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "File 클래스가 추상 클래스가 아닌 이유는?",
+  "choices": [
+   "상위 클래스 Entry의 추상 메서드를 모두 구현했기 때문에",
+   "name과 size 필드가 private으로 선언되어 있기 때문에",
+   "Directory 클래스 안에 들어갈 수 있기 때문에",
+   "생성자에서 이름과 크기를 함께 받기 때문에"
+  ],
+  "ans": 0,
+  "exp": "File은 상위 클래스 Entry에서 선언된 추상 메서드(getName, getSize, printList(String))를 <b>모두 구현</b>했으므로 추상 클래스가 아니에요. Link나 Tray가 makeHTML을 구현하지 않아 추상 클래스로 남은 것과 비교해 보세요."
+ },
+ {
+  "n": 370,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Directory 클래스에 크기를 나타내는 size 필드가 없는 이유는?",
+  "choices": [
+   "size 필드는 Entry 클래스에 이미 선언되어 있어서 상속받기 때문에",
+   "디렉터리의 크기는 언제나 0이라서 저장할 필요가 없기 때문에",
+   "private 필드는 하나만 둘 수 있다는 Java의 규칙이 있기 때문에",
+   "디렉터리의 크기는 안에 든 엔트리 크기를 그때그때 계산해서 구하기 때문에"
+  ],
+  "ans": 3,
+  "exp": "Directory에는 name과 directory 두 필드만 있어요. 크기를 나타내는 필드가 없는 이유는 디렉터리의 크기를 <b>동적으로 계산해서</b> 구하기 때문이에요. getSize가 directory의 요소를 하나씩 꺼내 크기를 모두 더한 값을 돌려줘요."
+ },
+ {
+  "n": 371,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "<code>private List&lt;Entry&gt; directory = new ArrayList&lt;&gt;();</code>에서 &lt;&gt;에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "타입 파라미터를 생략했으므로 아무 객체나 넣을 수 있는 리스트가 된다",
+   "비어 있는 리스트라는 뜻이므로 나중에 add를 할 수 없게 된다",
+   "다이아몬드 연산자로, 컴파일러가 &lt;Entry&gt;로 추론해 준다",
+   "Java 21 이후에만 쓸 수 있는 특별한 문법으로 성능이 더 빠르다"
+  ],
+  "ans": 2,
+  "exp": "우변에서 타입 파라미터가 &lt;Entry&gt;가 아니라 &lt;&gt;로 되어 있지만, Java 컴파일러가 ArrayList&lt;Entry&gt;라고 올바르게 추론해 주므로 문제없어요. &lt;&gt;는 그 모양 때문에 <b>다이아몬드 연산자</b>라고 해요."
+ },
+ {
+  "n": 372,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Directory의 getSize에서 <code>size += entry.getSize();</code>가 중요한 이유는?",
+  "choices": [
+   "entry가 File일 때만 크기를 더하고 Directory는 건너뛰기 때문에",
+   "instanceof로 entry 종류를 확인한 뒤 서로 다른 메서드를 불러서",
+   "entry가 File이든 Directory든 같은 getSize로 크기를 얻어서",
+   "Directory의 크기는 언제나 첫 번째 entry의 크기와 같기 때문에"
+  ],
+  "ans": 2,
+  "exp": "entry는 File의 인스턴스일지도, Directory의 인스턴스일지도 몰라요. 두 경우 모두 <b>동일한 메서드 getSize로 크기를 얻을 수 있어요.</b> 이것이 Composite의 특징인 ‘그릇과 내용물을 같은 것으로 본다’는 의미예요. 나중에 Entry의 하위 클래스가 새로 생겨도 getSize를 구현하므로 Directory는 고칠 필요가 없어요.",
+  "code": "@Override\npublic int getSize() {\n    int size = 0;\n    for (Entry entry: directory) {\n        size += entry.getSize();\n    }\n    return size;\n}"
+ },
+ {
+  "n": 373,
+  "ch": 8,
+  "lv": 3,
+  "t": "mc",
+  "q": "entry가 Directory일 때 entry.getSize()를 부르면 일어나는 일은?",
+  "choices": [
+   "무한 반복에 빠지므로 Directory 안에는 Directory를 넣을 수 없다",
+   "바로 아래 파일 크기만 더하고, 하위 디렉터리는 계산에서 무시한다",
+   "디렉터리는 크기가 없으므로 곧바로 0을 돌려주고 안은 보지 않는다",
+   "안의 엔트리 크기를 더하고, 하위 디렉터리에서 다시 getSize가 불린다"
+  ],
+  "ans": 3,
+  "exp": "entry가 Directory면 디렉터리 안의 엔트리 크기를 하나하나 더해요. 그 안에 또 디렉터리가 있으면 다시 하위 디렉터리의 getSize를 호출해요. 이렇게 재귀적으로 getSize가 호출돼요. 교안은 <b>Composite의 재귀적 구조가 그대로 getSize의 재귀적 호출에 대응</b>한다고 해요."
+ },
+ {
+  "n": 374,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Directory의 add 메서드에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "entry가 Directory일 때만 추가하고, File이면 예외를 던진다",
+   "entry의 크기를 계산해서 Directory의 size 필드에 더해 둔다",
+   "entry를 복사한 새 인스턴스를 만들어서 directory에 추가한다",
+   "entry가 File인지 Directory인지 조사하지 않고 그대로 추가한다"
+  ],
+  "ans": 3,
+  "exp": "add는 디렉터리 안에 파일이나 디렉터리를 추가해요. 인수로 받은 entry가 Directory 인스턴스인지 File 인스턴스인지 <b>조사하지 않은 채</b> <code>directory.add(entry);</code>로 추가해요. 파일과 디렉터리를 동일시한 ‘디렉터리 엔트리’로서 추가하는 거예요."
+ },
+ {
+  "n": 375,
+  "ch": 8,
+  "lv": 3,
+  "t": "mc",
+  "q": "Directory의 add는 <code>return this;</code>로 Entry를 돌려줘요. <code>rootdir.add(bindir).add(tmpdir);</code>처럼 이어 쓰면 어떻게 되나요?",
+  "choices": [
+   "rootdir 안에 bindir와 tmpdir가 차례로 들어가 정상 동작한다",
+   "반환 타입이 Entry이고 Entry에는 add가 없어서 컴파일 에러가 난다",
+   "실행 중에 ClassCastException이 나서 프로그램이 멈춘다",
+   "bindir 안에 tmpdir이 들어가서 /root/bin/tmp 구조가 만들어진다"
+  ],
+  "ans": 1,
+  "exp": "add는 자기 자신(this)을 돌려주지만 반환 타입이 <b>Entry</b>예요. Entry에는 add가 선언되어 있지 않으므로 <code>.add(tmpdir)</code>에서 ‘cannot find symbol’ 컴파일 에러가 나요(Java로 확인). 그래서 예제 Main도 add를 한 줄씩 따로 불러요. add를 어디에 둘지는 교안의 ‘add는 어디에 두어야 할까’와 이어지는 이야기예요."
+ },
+ {
+  "n": 376,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Directory의 printList(prefix)가 자식 엔트리에게 넘기는 prefix는?",
+  "choices": [
+   "<code>prefix + \"/\" + name</code>",
+   "<code>prefix</code> 그대로",
+   "<code>prefix + \"/\" + this</code>",
+   "<code>\"/\" + name</code>"
+  ],
+  "ans": 0,
+  "exp": "Directory는 먼저 <code>prefix + \"/\" + this</code>로 자신을 출력하고, 안의 엔트리마다 <code>entry.printList(prefix + \"/\" + name)</code>을 불러요. 그래서 경로가 /root → /root/bin → /root/bin/vi처럼 한 단계씩 길어져요. printList도 getSize처럼 재귀적으로 호출되고, entry가 File인지 Directory인지 조사하지 않아요.",
+  "code": "@Override\nprotected void printList(String prefix) {\n    System.out.println(prefix + \"/\" + this);\n    for (Entry entry: directory) {\n        entry.printList(prefix + \"/\" + name);\n    }\n}"
+ },
+ {
+  "n": 377,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Main의 첫 번째 printList 결과에서 /root의 크기는?",
+  "choices": [
+   "10000",
+   "0",
+   "31500",
+   "30000"
+  ],
+  "ans": 3,
+  "exp": "처음에는 bin 안에 vi(10000)와 latex(20000)만 있으므로 bin은 30000, tmp와 usr는 0이에요. 그래서 /root는 <b>30000</b>이에요. 사용자 파일을 추가한 뒤 두 번째 출력에서는 usr가 1500이 되어 /root가 31500이 돼요(그림 11-2, Java로 확인)."
+ },
+ {
+  "n": 378,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "사용자 파일을 추가한 뒤 두 번째 출력에서 <code>/root/usr/dojun</code>의 크기는?",
+  "choices": [
+   "900",
+   "1500",
+   "400",
+   "500"
+  ],
+  "ans": 0,
+  "exp": "dojun 디렉터리에는 game.doc(400)와 junk.mail(500)이 있으므로 크기는 <b>900</b>이에요. youngjin은 diary.html(100)+Composite.java(200)=300, gildong은 memo.tex(300)=300이라서 usr는 300+300+900=1500이에요."
+ },
+ {
+  "n": 379,
+  "ch": 8,
+  "lv": 1,
+  "t": "mc",
+  "q": "Composite 패턴의 등장인물과 예제 클래스를 바르게 짝지은 것은?",
+  "choices": [
+   "Leaf: Entry · Composite: Directory · Component: File · Client: Main",
+   "Leaf: Directory · Composite: File · Component: Main · Client: Entry",
+   "Leaf: File · Composite: Entry · Component: Directory · Client: Main",
+   "Leaf: File · Composite: Directory · Component: Entry · Client: Main"
+  ],
+  "ans": 3,
+  "exp": "Leaf(잎)는 ‘내용물’로 그 안에 다른 것을 넣을 수 없어요(File). Composite(복합체)는 ‘그릇’으로 Leaf나 Composite를 넣을 수 있어요(Directory). Component는 Leaf와 Composite를 동일시하기 위한 공통 상위 클래스예요(Entry). Client(의뢰자)는 사용자예요(Main)."
+ },
+ {
+  "n": 380,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "‘복수와 단수 동일시하기’의 예로 교안이 든 것은?",
+  "choices": [
+   "Database와 HtmlWriter를 PageMaker 하나로 감싸서 쓰기",
+   "여러 입력 테스트를 모아 InputTest 하나로 다루기",
+   "같은 글자 인스턴스를 공유해서 여러 번 다시 쓰기",
+   "버튼과 텍스트 필드가 중재자에게만 상태를 보고하기"
+  ],
+  "ans": 1,
+  "exp": "Composite 패턴은 그릇과 내용물을 동일시하는데, 이를 <b>복수와 단수의 동일시</b>라고 부를 수도 있어요. 여러 개를 모아서 마치 하나처럼 다루는 거예요. 여러 입력 테스트를 모아 InputTest로 만들고, 출력 테스트를 모아 OutputTest로 만들고, 둘을 합쳐 InputOutputTest까지 만들 수 있어요. 그래픽 툴에서 도형들을 묶어 ‘그룹’을 만드는 것도 같은 예예요."
+ },
+ {
+  "n": 381,
+  "ch": 8,
+  "lv": 3,
+  "t": "mc",
+  "q": "‘add는 어디에 두어야 할까’에 대한 교안의 설명으로 옳은 것은?",
+  "choices": [
+   "add는 Client에 두고 Client가 직접 트리를 만들게 하는 것이 정답이다",
+   "예제는 Directory에, GoF 책은 Component에 두고 Leaf는 오류 처리",
+   "add는 어디에 두든 결과가 같으므로 고민할 필요가 없다고 말했다",
+   "add는 반드시 Leaf에 두어야 하며, Composite에 두면 재귀 호출이 끊어진다"
+  ],
+  "ans": 1,
+  "exp": "예제에서는 디렉터리 엔트리를 추가할 수 있는 것이 디렉터리뿐이라서 add를 Directory(Composite)에 두었고, 이 판단은 타당해요. GoF 책에서는 자식을 조작하는 메서드를 Component에서 정의하는데, 그 경우 Leaf에 자식 조작 요청이 오면 <b>오류 처리</b>가 필요해요. 결국 ‘Entry 클래스란 무엇인가?’라는 질문, 즉 그 클래스의 <b>책무</b>를 정하는 일이에요."
+ },
+ {
+  "n": 382,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "교안이 ‘재귀적 구조는 모든 장면에서 등장한다’며 든 예가 아닌 것은?",
+  "choices": [
+   "윈도 시스템의 자식 윈도",
+   "문장의 글머리 기호 항목",
+   "매크로 명령을 모은 매크로 명령",
+   "싱글톤으로 만든 설정 파일"
+  ],
+  "ans": 3,
+  "exp": "윈도 시스템에서 윈도 안에 자식 윈도를 갖는 것, 문장의 글머리 기호 항목 안에 다시 항목이 포함되는 것, 명령을 모아 매크로 명령을 만들고 그 매크로를 모아 다시 매크로를 만드는 것이 예로 나와요. 일반적으로 <b>트리 구조로 된 데이터 구조</b>는 Composite에 해당해요. 설정 파일을 하나만 두는 건 Singleton 이야기예요."
+ },
+ {
+  "n": 383,
+  "ch": 8,
+  "lv": 2,
+  "t": "mc",
+  "q": "Composite와 관련된 패턴 설명으로 옳은 것은?",
+  "choices": [
+   "Composite는 Abstract Factory와 함께 쓸 수 없다",
+   "Visitor는 Composite를 돌아다니며 처리하는 데 사용한다",
+   "Command는 Composite를 쓰면 매크로 명령을 만들 수 없다",
+   "Decorator는 그릇과 내용물을 서로 다른 것으로 구분한다"
+  ],
+  "ans": 1,
+  "exp": "Command(Part 22)로 ‘매크로 명령’을 만들 때 Composite가 사용돼요. Visitor(Part 13)는 Composite를 돌아다니며 처리하는 데 써요. Decorator(Part 12)는 장식 틀과 내용물을 동일시하는데, Composite가 그릇(Composite)과 내용(Leaf)을 Component로 동일시하는 것과 닮았어요. 또 Abstract Factory가 만드는 제품이 Composite가 되기도 해요."
+ },
+ {
+  "n": 384,
+  "ch": 8,
+  "lv": 2,
+  "t": "self",
+  "q": "[교안 문제 11-1] 파일 시스템 이외에 Composite 패턴이 적합한 예를 생각해 보세요. 무엇이 Leaf이고 무엇이 Composite인지도 함께 적어 보세요.",
+  "answer": "예시 (아무거나 2~3개)\n- 메뉴: 메뉴 항목(Leaf)과 하위 메뉴(Composite). 하위 메뉴 안에 다시 메뉴가 들어간다.\n- HTML 문서(DOM): 텍스트(Leaf)와 태그 요소(Composite). <div> 안에 <div>가 들어간다.\n- 회사 조직도: 사원(Leaf)과 부서(Composite). 부서 안에 팀(부서)이 들어간다.\n- 그래픽 툴의 도형: 원·삼각형(Leaf)과 그룹(Composite).\n- 테스트 묶음: 개별 테스트(Leaf)와 테스트 묶음(Composite).\n\n공통점: ‘그릇 안에 내용물도, 더 작은 그릇도 넣을 수 있는’ 트리 구조이고,\n그릇과 내용물을 같은 메서드(예: getSize, draw, run)로 다룰 수 있다.",
+  "kw": [
+   "Leaf",
+   "Composite",
+   "트리 구조",
+   "같은 메서드",
+   "재귀"
+  ],
+  "exp": "교안 본문의 윈도 시스템, 글머리 기호, 매크로 명령, 테스트 묶음, 도형 그룹도 모두 좋은 답이에요. ‘그릇 안에 그릇’이 들어가는지, 그릇과 내용물을 같은 방식으로 다룰 수 있는지 확인해 보세요."
+ },
+ {
+  "n": 385,
+  "ch": 8,
+  "lv": 3,
+  "t": "self",
+  "q": "[교안 문제 11-2] 예제 프로그램에 Entry의 (하위 클래스의) 인스턴스로부터 전체 경로를 얻는 기능을 추가하려고 해요. 예를 들어 File의 인스턴스에서 <code>\"/root/usr/youngjin/Composite.java\"</code> 같은 문자열을 얻고 싶어요. 예제 프로그램의 어떤 클래스를 어떻게 바꾸면 될까요?",
+  "answer": "// Entry: 부모 디렉터리를 기억하는 필드와 전체 경로를 만드는 메서드를 추가\npublic abstract class Entry {\n    protected Entry parent;\n\n    public String getFullName() {\n        StringBuilder fullname = new StringBuilder();\n        Entry entry = this;\n        do {\n            fullname.insert(0, entry.getName());\n            fullname.insert(0, \"/\");\n            entry = entry.parent;\n        } while (entry != null);\n        return fullname.toString();\n    }\n    ...\n}\n\n// Directory: add에서 부모를 설정\npublic Entry add(Entry entry) {\n    directory.add(entry);\n    entry.parent = this;\n    return this;\n}",
+  "kw": [
+   "parent",
+   "getFullName",
+   "entry.parent = this",
+   "insert(0",
+   "Entry",
+   "Directory"
+  ],
+  "exp": "부모를 따라 올라가며 이름을 앞에 붙이면 전체 경로가 돼요. Java로 실행해 보니 Composite.java 파일은 <code>/root/usr/youngjin/Composite.java</code>, youngjin 디렉터리는 <code>/root/usr/youngjin</code>을 돌려줬어요. getFullName을 Entry에 두었기 때문에 File과 Directory 모두에서 그대로 쓸 수 있어요."
+ },
+ {
+  "n": 386,
+  "ch": 14,
+  "lv": 2,
+  "t": "mc",
+  "q": "Factory Method와 Abstract Factory를 비교한 설명으로 옳은 것은?",
+  "choices": [
+   "두 패턴은 모두 clone으로 기존 인스턴스를 복사해서 새 인스턴스를 만든다",
+   "Abstract Factory는 하위 클래스를 쓰지 않고 if 문으로 만들 대상을 고른다",
+   "Factory Method는 제품 하나를, Abstract Factory는 부품 묶음을 만든다",
+   "Factory Method는 공장을 여러 개 두고, Abstract Factory는 공장을 하나만 둔다"
+  ],
+  "ans": 2,
+  "exp": "Factory Method는 ‘무엇을 만들지’를 하위 클래스에 맡기는 메서드 하나가 핵심이에요. Abstract Factory는 Link·Tray·Page처럼 <b>서로 잘 맞물려야 하는 부품들</b>을 한 공장에서 세트로 만들어요. 그래서 교안도 Abstract Factory 안의 생성 부분이 Factory Method가 되는 경우가 있다고 해요."
+ },
+ {
+  "n": 387,
+  "ch": 14,
+  "lv": 2,
+  "t": "mc",
+  "q": "Builder와 Abstract Factory를 비교한 설명으로 옳은 것은?",
+  "choices": [
+   "Builder는 단계적으로 큰 것을, Abstract Factory는 부품을 조합해 만든다",
+   "Builder는 부품을 공유하고, Abstract Factory는 부품을 매번 복사해서 만든다",
+   "Builder와 Abstract Factory는 이름만 다를 뿐 등장인물이 완전히 같다",
+   "Builder는 하위 클래스가 없고, Abstract Factory는 하위 클래스가 하나뿐이다"
+  ],
+  "ans": 0,
+  "exp": "교안의 관련 패턴 설명이에요. Abstract Factory는 인터페이스(API)가 정해져 있는 추상적인 부품을 조합해 복잡한 구조를 가진 인스턴스를 만들어요. Builder는 Director가 순서를 정해 <b>단계적으로</b> 큰 인스턴스를 만들어요."
+ },
+ {
+  "n": 388,
+  "ch": 14,
+  "lv": 3,
+  "t": "mc",
+  "q": "Abstract Factory 예제의 Item·Link·Tray와 Composite의 Entry·File·Directory를 짝지은 것으로 옳은 것은?",
+  "choices": [
+   "Item ↔ Directory(Composite), Link ↔ Entry(Component), Tray ↔ File(Leaf)",
+   "Item ↔ File(Leaf), Link ↔ Directory(Composite), Tray ↔ Entry(Component)",
+   "Item ↔ Entry(Component), Link ↔ File(Leaf), Tray ↔ Directory(Composite)",
+   "서로 구조가 달라서 짝지을 수 없다"
+  ],
+  "ans": 2,
+  "exp": "Tray는 Link나 Tray를 담을 수 있는 그릇이고, Link는 아무것도 담지 못하는 내용물이에요. 둘을 Item으로 동일시하고, ListTray의 makeHTML은 <code>item.makeHTML()</code>을 재귀적으로 불러요. 그래서 Abstract Factory가 만드는 제품이 <b>Composite가 되는 경우가 있다</b>는 관련 패턴 설명이 바로 이 예제예요."
+ },
+ {
+  "n": 389,
+  "ch": 14,
+  "lv": 2,
+  "t": "mc",
+  "q": "Composite와 Decorator를 비교한 설명으로 옳은 것은?",
+  "choices": [
+   "둘 다 인스턴스를 하나만 만드는 생성 패턴이다",
+   "Composite는 그릇과 내용물을, Decorator는 장식 틀과 내용물을 동일시한다",
+   "Composite는 단방향, Decorator는 양방향으로 통신하는 패턴이다",
+   "Composite는 그릇과 내용물을 구분하고, Decorator는 둘을 동일시한다"
+  ],
+  "ans": 1,
+  "exp": "Composite는 그릇(Composite 역)과 내용(Leaf 역)을 Component 역으로 동일시해요. Decorator는 장식 틀과 내용물을 동일시해요. 둘 다 ‘같은 타입으로 보이게 해서 재귀적으로 겹쳐 쓴다’는 아이디어를 공유해요."
  }
 ];
